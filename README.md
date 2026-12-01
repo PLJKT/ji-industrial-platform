@@ -35,7 +35,7 @@ password before serving the data.
 | --- | --- | --- |
 | Overview | Whole-system data snapshot: eight derived KPIs, a nine-module register table, four comparison charts, and a live attention panel | derived |
 | Industrial registry | One asset-centric register: each vacant plot joins its owner name, business industry, contact, zone, building type, building area, location identification, survey status, motive, ask price, pressure and KYC, plus matched demand | assets, owners, demands |
-| Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map | commercial |
+| Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey of 30 Nov – 1 Dec 2026 | commercial |
 | Data validation | Field verification queue for every record not yet surveyed — industrial assets and commercial plots on two separate queues: planned date, person in charge, result, evidence in register format, completion score and compressed JPG photo proof | assets, commercial, validations |
 | Service revenue | Paid services sold through the one-stop office, and survey leads | deals, leads |
 | ~~Water & waste~~ | Hidden from navigation in this release. The plants / metrics register, efficiency indicator framework and readings view are kept in the code and data for future re-enablement | plants, metrics (retained) |
@@ -250,6 +250,47 @@ collection (`STATE.commercial`), so their count, area totals and survey queue ne
 - **Scope note.** The dashboard's occupancy pie (Kosong / Booking / Sold / Lost) is computed on a
   different field of another layer; it is not the ownership status carried here, so the two
   numbers are not compared in this view.
+
+### Survey results — 30 Nov and 1 Dec 2026
+
+The commercial register now carries the field team's own answers, entered on the spot and imported
+verbatim. The register has a second tab, **Survey results** (`?v=commercial`, tab *survey*), so the
+source register and the answers can be read side by side instead of overwriting each other.
+
+- **Source.** `Comercial Land Survey/Survey form.xlsx`, sheet *Data Survey*: 15 columns, 142 rows —
+  one row per commercial plot, the same count as the register. Plus 311 site photographs in 58
+  plot folders across five sectors (City Walk / Education Park, Green Market, Hollywood Arcade,
+  Hollywood Boulevard, Trace). Both files were read on 1 Dec 2026.
+- **Row matching.** Each workbook row was matched to a register record on sector + normalised block
+  and number: 136 rows matched exactly, and the 6 rows whose number is a placeholder (`000`, `001`,
+  `0011`, two rows sharing `B19-01`) were matched to the nearest record in the same block. Every
+  one of the 142 pairs sits within 76 m of its register centroid; the median distance is 0 m.
+- **Answers are copied, never inferred.** `Availability` (Kosong / Sedang Digunakan / Disewakan),
+  `Owner Intent`, `Condition`, `Floors`, `Power`, `Water`, `Wastewater`, `Price`, `Service Charge`,
+  `Notes`, `PIC` and `Last Verified` are stored as written, in `srv*` fields, and shown in the
+  drawer's *Survey findings* card. A blank cell stays blank on screen — a dash means the question
+  could not be answered, not a zero and not a "no". 67 of 142 plots were answered; 83 left
+  *Availability* blank, 86 left *Condition* blank.
+- **Two derivations only.** `Condition` is mapped onto the existing code (Good → A, Fair → B,
+  Poor → C) so it lines up with the register's condition chip, and `Price` free text is also parsed
+  into a range (`50jt - 70jt per tahun` → Rp 50,000,000 – 70,000,000 per year) for sorting; the
+  original sentence is kept beside it. The one row that quotes a sale and a rent price in the same
+  cell (`harga jual : 1,2M, harga sewa : 32/tahun`) is left unparsed on purpose.
+- **Service charge stays text.** The field is filled with a template ("rata-rata listrik dan air:
+  500-1jt/bulan … IPL: 660/bulan") that mixes electricity, water and the estate's IPL into one
+  sentence, and the unit of `IPL: 660` is not stated. Only 3 rows are numerically clean; the other
+  29 are shown as written rather than guessed.
+- **Survey flag.** For commercial plots the flag now follows the recorded visit: a row with a
+  `Last Verified` date reads Yes even when it has no Data validation record, because the visit
+  happened and is dated. Industrial assets keep the stricter rule (flag derived from the validation
+  page only).
+- **Photos.** 280 of the 311 photographs are attributed to 57 plots and counted in the *Pics*
+  column; the remaining 31 sit in folders that are not a single plot (sector-level shots, one
+  `Blok B19 - No. 01` folder whose number appears twice in the workbook). Photograph dates and
+  coordinates were taken from the on-image GPS Map Camera watermark where present; the WhatsApp
+  copies carry no EXIF, so no date or coordinate was invented for them.
+- **Rebuild marker.** `LS_KEY` moved to `ji_platform_v15`, so every browser re-seeds once and
+  cannot keep the v14 commercial rows without the survey fields.
 
 ## Estate regulations
 

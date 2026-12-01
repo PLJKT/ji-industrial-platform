@@ -415,6 +415,19 @@ Four changes landed together; all of them are visible on Overview as new or re-s
    `dummy` code; the service page lost its ten `Sample` rows and the demo banners. `LS_KEY` moved to
    `ji_platform_v14` so an existing browser cannot replay the old 203-plot seed.
 
+5. **Commercial field survey imported.** `Survey form.xlsx` (142 rows, 15 columns) was matched
+   to the 142 commercial records on sector + block + number (136 exact, 6 by nearest centroid in
+   the same block), and every answer is stored verbatim in new `srv*` fields
+   (`srvAvail`, `srvIntent`, `srvCond`, `srvFloors`, `srvPower`, `srvWater`, `srvWw`, `srvPrice`,
+   `srvSc`, `srvNotes`, `srvPic`, `srvVerified`, `srvPriceLo`, `srvPriceHi`, `photos`).
+   `viewCommercial()` gained a tab bar (`TAB.commercial`, *register* / *survey*) and a new
+   `commSurveyHtml()` table; the drawer gained a *Survey findings* card inside
+   `commercialDetailExtra()`. `applySurvey()` now keeps `survey = yes` for a commercial row that
+   carries `srvVerified`, instead of resetting it to the validation-record result. `LS_KEY` moved
+   to `ji_platform_v15`. Two derivations only: Condition Good/Fair/Poor → A/B/C, and a parsed
+   price range; service charge stays as written.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
-commercial 142 / 7,806 m² / 17,865.5 m²; owners 171; validation 330 (188 + 142); service revenue
+commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
+condition A) and 280 site photos on 57 plots; owners 171; validation 330 (188 + 142); service revenue
 Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82 clauses in 7 parts.
