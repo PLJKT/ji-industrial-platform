@@ -9,7 +9,7 @@ Bilingual English (default) and Indonesian, purpose-built for internal operating
 
 A single-page static system. No server, no database; the only account is the local sign-in described
 below. Records live in the browser's
-`localStorage` under the key `ji_platform_v13`; the language choice lives under `ji_lang`.
+`localStorage` under the key `ji_platform_v14`; the language choice lives under `ji_lang`.
 Data can be exported to a JSON snapshot and re-imported on another device. Validation photos are
 browser-local Blobs in IndexedDB and travel with the browser profile, not with the JSON snapshot.
 
@@ -47,14 +47,14 @@ password before serving the data.
 The Overview is a live snapshot, not a narrative cover page. Every number is recomputed from
 `STATE` on each render, so the screen always matches the registers, queues and service data behind it:
 
-- A snapshot strip records the generation time in WIB, the total count across the nine stored
-  collections, and the commercial seed version. It also states the provenance boundary: registers
-  carry real estate data, while service contracts and leads are format samples.
-- Eight KPIs: industrial plots 203 (344,717 m² land / 69,817 m² building), commercial plots 142
-  (7,806 m² land / 17,865.5 m² building), total land 352,523 m² plus 87,682.5 m² building, owners 185
-  with all 203 plots linked, validation coverage 0% (0 surveyed of 345), open demand 0, booked service
-  revenue Rp 775.3 m (5 active / 2 delivered / 10 contracts), and 22 commercial plots carrying source
-  gaps (47 flags).
+- A snapshot strip records the generation time in WIB, the total count across the stored
+  collections, and the commercial seed version. It also states the provenance boundary: every
+  collection now carries real records — the two property registers come from the estate workbooks,
+  the service ledger from four October 2026 invoices — and no format sample remains.
+- Eight KPIs: industrial plots 188 (862,796 m² land / 306,549 m² building), commercial plots 142
+  (7,806 m² land / 17,865.5 m² building), total land 870,602 m² plus 324,414.5 m² building, owners 171
+  with all 188 plots linked, validation coverage 0% (0 surveyed of 330), open demand 0, booked service
+  revenue Rp 235.5 m (4 invoices / 4 tenants), and 22 commercial plots carrying source gaps (47 flags).
 - A nine-row module table with record counts and a snapshot line per module: Industrial registry,
   Owners, Commercial registry (including the Owner 114 / GBC 20 / Belum BAST 8 split), Data validation,
   Demand, Service revenue (booked and quoted value), Water & waste (retained but hidden), Glossary,
@@ -62,8 +62,8 @@ The Overview is a live snapshot, not a narrative cover page. Every number is rec
   Demand lands directly on the Demand tab.
 - Four charts: records by register, commercial ownership, land and building area by register, and
   validation status by register.
-- A needs-attention panel with three data-quality items: 345 validation records still pending, 22
-  commercial plots with source gaps, and 203 industrial plots with no verification date.
+- A needs-attention panel with three data-quality items: 330 validation records still pending, 22
+  commercial plots with source gaps, and 92 industrial plots with no PIC on the source list.
 
 The old workstream cards, three-phase roadmap and asset-status pie are removed. The snapshot is
 current-state only; plans and marketing copy do not belong on this page.
@@ -113,7 +113,7 @@ machinery & automation, electronics & electrical, chemicals, automotive componen
 furniture, building materials, logistics & warehousing, trade & distribution, services &
 consulting, finance & investment, private individual and other.
 
-Each asset row also carries two bilingual Yes/No statuses. **Location identification** is derived from the resolved road coordinate: Yes when the record has a road-level pin, No when the road is still pending. **Survey** is derived, not typed: it reads the result recorded on the Data validation page and is Yes only when that asset's validation record is set to Surveyed, so a register row can never claim a site visit that the validation page has not recorded. Nothing is editable in the asset record: the field renders as a read-only chip with a "set in Data validation" hint. The register starts from zero — all 203 rows read No, including the 3 that the ledger screenshots marked yellow as verified, because a tick in a spreadsheet is not a recorded field visit: those rows keep their Last verified date and are queued like the rest, and each one reads Yes only after its validation result is set to Surveyed.
+Each asset row also carries two bilingual Yes/No statuses. **Location identification** is derived from the resolved road coordinate: Yes when the record has a road-level pin, No when the road is still pending. **Survey** is derived, not typed: it reads the result recorded on the Data validation page and is Yes only when that asset's validation record is set to Surveyed, so a register row can never claim a site visit that the validation page has not recorded. Nothing is editable in the asset record: the field renders as a read-only chip with a "set in Data validation" hint. The register starts from zero — all 188 rows read No, including the rows whose predecessor workbook carried a tick, because a tick in a spreadsheet is not a recorded field visit: those rows are queued like the rest and each one reads Yes only after its validation result is set to Surveyed.
 
 The asset detail drawer embeds a Google Maps frame only when the record's location is
 identified: the frame pins that single asset by its stored coordinates, and a link opens the
@@ -177,8 +177,11 @@ m³/day in delivery. No solid-waste plant capacity record has been reported yet;
 indicators exist in the framework and reading form, with capacity rows to be added when the waste plant
 register is supplied.
 
-Seed register: 203 vacant plots from the 17 Nov 2026 workbook, matched to 185 unique owner records
-(one owner can hold several plots). Land area and owner contact are carried over where the workbook
+Seed register: 188 vacant plots from the 1 Dec 2026 tenant workbook (seven *kawasan* sheets: KIJ 1
+95 rows, KIJ 2 52, KIJ 3 7, KIJ 5 12, KIJ 6 3, KIJ 7 3, UKM 17), matched to 171 unique owner records
+(one owner can hold several plots). Every row is either an empty building (164) or empty land (24);
+billing is active on 184 and on hold on 4. The register carries a PIC name and phone where the
+workbook has one (96 rows name a PIC, 84 a phone number, 92 name nobody). Land area and owner contact are carried over where the workbook
 has them; 194 plots carry a recorded land area (344,717 m² total, whole square metres rounded half up) and 9 plots leave the area blank
 because the workbook has none. Building area, building type and zone are filled from the 11 ledger
 screenshots, anchored by block + land area: 141 plots carry a built-up area (69,817 m² total) and 62
@@ -191,10 +194,8 @@ with 21 Dummy format readings for 2026-10 (flow, energy, compliance, removal, re
 dose, unit cost) so the hidden utility table, filters and KPI aggregations can be tested before real
 metered data is loaded.
 
-`deals`, `leads` and `metrics` carry a **Data source** flag: `Real` (`Nyata`) for actual
-registered records and `Dummy` for a format sample. The 10 seeded contracts, 10 seeded survey leads and
-21 seeded utility readings are all `Dummy` — their plant names, values and scores exist only to
-demonstrate the table, filter and field format and are not real; signed agreements, real
+`deals`, `leads` and `metrics` carry a **Data source** flag, and only `Real` (`Nyata`) is in use: the
+three collections ship empty, so nothing on screen is a format sample. Signed agreements, real
 respondents and metered readings are entered with `Real`. KPI cards and dashboard aggregates count
 every visible record in the register regardless of its source flag; the flag marks provenance, not inclusion.
 
@@ -207,7 +208,7 @@ hazardous waste, estate management, people, supply chain, and finance and insura
 
 The **Commercial registry** (`?v=commercial`) holds the estate's commercial plots in their own
 collection (`STATE.commercial`), so their count, area totals and survey queue never mix with the
-203 industrial assets.
+188 industrial assets.
 
 - **Source.** The live estate dashboard *Kavling Komersial* layer
   (`GBC_Sales/Kavling_Commercial_Sold_V2_View`, the ArcGIS feature layer behind
@@ -250,12 +251,70 @@ collection (`STATE.commercial`), so their count, area totals and survey queue ne
   different field of another layer; it is not the ownership status carried here, so the two
   numbers are not compared in this view.
 
+## Estate regulations
+
+`?v=estate` — menu *Estate management*. A working digest of the **Estate Regulations, English revision,
+revised January 2023** (52 pages), kept clause by clause so every line can be checked against the source.
+
+- **Navigation.** Seven part chips (Part I–VII) jump to the section cards; each card lists its clauses as
+  an ordered list with the clause letter, the English text, the Indonesian text and the source page.
+  In total 82 clauses across seven parts: introduction, general provisions, safety and environment,
+  traffic, technical, building coefficients, water / wastewater and solid waste.
+- **Important contacts.** Ten rows from Part I.B: Security (021) 2947 1000, Tenant Relations
+  (021) 893 4321 / 0800 170 8090, Firefighters (021) 893 4900, Cikarang Listrindo, Bekasi Power, PLN,
+  the Jababeka police sector, Bekasi city police, the Marketing Gallery and the billing portal.
+- **Service charge lines.** The seven cost lines of Part II.A clause 12 (a–g): estate maintenance charge,
+  estate improvement programme, connection / deposit / monthly utilities, clean water, wastewater,
+  domestic waste and waste transport, each with what it is charged on.
+- **Scope discipline.** Only text found in the 52-page source is shown. Items that circulate verbally —
+  18:00 street lighting, rooftop solar, EV charging stations, six-monthly air testing — were searched in
+  the full text and are absent, so they are deliberately not written into the page.
+
+## Service revenue
+
+`?v=services` — two tabs over the same October 2026 cycle.
+
+**Rate card (4 items).** Rates are read off four real invoices and converted at the **Rp 16,000 per US$**
+rate printed on them, so every figure on the page can be traced back to a bill:
+
+| Charge item | Unit | US¢ | Rp | Charged on |
+|---|---|---|---|---|
+| Maintenance charge | m² | 7.49 | 1,198.4 / m² | billed area × one month |
+| Clean water | m³ | 84 | 13,440 / m³ | metered m³, exempt from PPN |
+| Wastewater treatment | m³ | 84 | 13,440 / m³ | water m³ × 0.85 index |
+| Waste hauling | m³ | 3.50 printed | 56,000 / m³ billed | hauled m³, TOB and kavling only |
+
+An asset-type matrix (kavling, SFB, TOB, SIB, COB, SMH, plus the UKM plots) shows which lines apply to
+which building type; waste hauling appears only on the TOB and kavling invoices. Four notes sit under
+the matrix: the waste-rate discrepancy, the maintenance-charge billing basis, the 30 m³ reference water
+volume on SIB/SFB, and how PPN and PPh 23 are computed.
+
+**Monthly billing (4 invoices).** Issued 2 October 2026, all due 2 November 2026:
+
+| Invoice | Tenant | Type | Billed area | Selling value | PPN | PPh 23 | Total due |
+|---|---|---|---|---|---|---|---|
+| 26/10/0107 | Samsung Electronics Indonesia | kavling | 100,245 m² | 228,259,304 | 18,952,466 | 3,445,903 | 243,765,867 |
+| 26/10/0277 | Ichitec Dynamic | TOB | 864 m² | 2,813,530 | 223,741 | 0 | 3,037,271 |
+| 26/10/1004 | Ratu Berlian | SIB | 700 m² | 1,584,800 | 129,976 | 0 | 1,714,776 |
+| 26/10/0191 | Speed Young | SFB | 1,741 m² | 2,832,334 | 267,205 | 48,582 | 3,050,957 |
+
+Cycle totals: selling value **235,489,968**, PPN **19,573,388**, PPh 23 **3,494,485**, total due
+**251,568,871**. Every invoice carries 13 fields (invoice number, tenant, building type, billed area,
+the four charge columns, selling value, PPN, PPh 23, total due, due date) and a second table lists the
+line items with quantity, unit, unit rate, amount and PPN treatment, reconciling to the selling value.
+
+**Two open questions are flagged on the page rather than smoothed over.** The waste line prints
+3.50 US¢ but is billed at Rp 56,000 per m³ — a 100× gap against the 3.50 × 16,000 the other lines
+imply — so the ledger follows what was actually charged and asks Billing to confirm. The SIB and SFB
+invoices both charge Rp 403,200 of clean water (= 30 m³ × 13,440) while their meter columns print 21 m³
+and 0 m³, so the page records a 30 m³ reference volume.
+
 ## Data validation
 
 The **Data validation** page (`?v=validation`) records the field check of each asset that is not yet
 surveyed. It is derived from the register, not a second register:
 
-- **Automatic enrolment.** Every register record gets a validation record on load (`syncValidations`): the 203 industrial assets and the 142 commercial plots, so the page always holds one row per record on the queue it belongs to. New records added through a form are enrolled on the next save. The industrial register starts from zero: on the first load after this build every result is returned to `Pending` (one-time, `resetSurveyOnce`), which also clears the
+- **Automatic enrolment.** Every register record gets a validation record on load (`syncValidations`): the 188 industrial assets and the 142 commercial plots, so the page always holds one row per record on the queue it belongs to. New records added through a form are enrolled on the next save. The industrial register starts from zero: on the first load after this build every result is returned to `Pending` (one-time, `resetSurveyOnce`), which also clears the
   three results that the earlier build had carried over from hand-ticked rows. Evidence, photos,
   findings and dates already recorded on this page are kept. Records are never deleted when an asset
   is surveyed, so the visit history stays visible.
@@ -278,7 +337,7 @@ surveyed. It is derived from the register, not a second register:
   IndexedDB (`ji_validation_photos`); the record keeps only `{id, w, h, bytes}`. This keeps the
   5 MB localStorage quota for the register itself. Photos can be removed individually; unsaved field
   edits survive an upload or delete.
-- **Two queues, one page.** Segment tabs at the top of the page (`Industrial registry 203` /
+- **Two queues, one page.** Segment tabs at the top of the page (`Industrial registry 188` /
   `Commercial registry 142`) switch the queue. Each segment keeps its own KPIs, filters and columns:
   the industrial queue greps by zone and building type, the commercial queue by ownership and plot
   code, and neither list can show a record from the other register. The evidence sheet follows the
@@ -296,7 +355,7 @@ surveyed. It is derived from the register, not a second register:
 - **Storage.** `STATE.validations[]` with one record per register record: `asset_id`, `seg`
   (`ind` or `com`), `plannedDate`, `pic`,
   `outcome`, `checkedAt`, `findings`, `evidence{}`, `photos[]`, `updatedAt`. Local storage key
-  `ji_platform_v13`. Photo blobs are browser-local and are not part of the exported JSON, which
+  `ji_platform_v14`. Photo blobs are browser-local and are not part of the exported JSON, which
   carries the metadata only.
 
 ## Run locally

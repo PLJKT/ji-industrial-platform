@@ -6,7 +6,7 @@ must not be broken, and how to test and publish a change.
 
 ## 1. Shape of the build
 
-One file, `index.html` (~568 KB), no build step, no package manager, no server, no test runner in CI.
+One file, `index.html` (~613 KB), no build step, no package manager, no server, no test runner in CI.
 Everything is inline: CSS in one `<style>` block, data in a JS seed, application code in one
 `<script>` block wrapped in an IIFE. The only external calls are the chart and map libraries
 (ECharts 5.5.0, Leaflet 1.9.4, markercluster 1.5.3) pulled from jsDelivr at runtime.
@@ -33,7 +33,7 @@ Navigate by banner, never by line number.
 | --- | --- |
 | `APP` | The three dictionaries: `STR` string table, `ENUM` code groups, `GLOSS` term definitions |
 | `STATE & HELPERS` | `LS_KEY`, `COMM_SEED_VERSION`, `DV_SEG_KEY`, `LANG`, `STATE`, `VIEW`, `TAB`, `PAGE`, `FILTER`, `dvSegPref`, `setDvSeg`, and `t`, `E`, `tl`, `gl`, `fmt*` (`fmtInt`, `fmtDec`, `fmtArea`, `fmtDate`, `fmtTime`, `fmtStamp`, `fmtDur`), `uid`, `nextAssetId` |
-| `SEED DATA` | `seedData()` — the 203-plot industrial register (`REAL_ASSETS`), the 142-plot commercial register (`REAL_COMMERCIAL`), 185 owners, dummy service samples |
+| `SEED DATA` | `seedData()` — the 188-plot industrial register (`REAL_ASSETS`), the 142-plot commercial register (`REAL_COMMERCIAL`), 171 owners, the four October 2026 service invoices; `deals`, `leads` and `metrics` ship empty |
 | `STORAGE` | `loadData()`, `save()` — read, migrate, seed-on-first-run |
 | `SHARED UI` | `openDrawer`, `closeDrawer`, `toast`, `chipFor`, `paginate`, `pagerHtml`, `filterRows`, `termLine` |
 | `METRICS` / `DASHBOARD` | `kpis()` (booked vs quoted service value) and `viewDashboard()` — the whole-system snapshot: eight computed KPIs, a nine-module table, four comparison charts and the attention list |
@@ -56,7 +56,7 @@ Navigate by banner, never by line number.
 industrial register is never widened by commercial plots, and every join, KPI and queue keys off
 `asset_id`, which is `JI-CKR-26-nnnn` for assets and `JI-CML-26-nnnn` for commercial records. Nothing is derived at rest — views compute joins, KPIs and scores at render time.
 
-The store key is `ji_platform_v13` (`LS_KEY`). **Bump the version digit whenever a stored shape
+The store key is `ji_platform_v14` (`LS_KEY`). **Bump the version digit whenever a stored shape
 changes meaning** — a new collection, a renamed field, a new enum code that old records cannot
 carry — so every browser reseeds instead of reading a half-migrated record. A bump is a one-line
 change plus the note in `README.md`; the current value must be stated there.
@@ -166,7 +166,7 @@ itself.
 Outcome codes live in `ENUM.voutcome` (`pending`, `scheduled`, `surveyed`, `blocked`, `mismatch`).
 
 **Enrolment.** `syncValidations(state)` is idempotent and gives every register record a record — all
-203 assets and all 142 commercial plots — whatever its register flag says — the flag is derived from here, so record existence cannot depend on it. It
+188 assets and all 142 commercial plots — whatever its register flag says — the flag is derived from here, so record existence cannot depend on it. It
 canonicalises the array, adds a blank record for every asset without one, backfills evidence keys /
 photo arrays / outcome, then `applySurvey`, and returns the number added. It runs from `loadData`,
 the seed branch, the reset path, `importJson`, `saveForm`, `viewValidation`, `openValidation` and
@@ -184,7 +184,7 @@ this instead.
 **Evidence set.** `valFields(seg)` returns the template for the queue: `E_TYPES.asset.fields` minus
 `VAL_SKIP` (`asset_id`, `survey`, `verified` — those live in the schedule block), 37 fields today,
 and `E_TYPES.commercial.fields` minus the same three (37 of the 40 identity-first template) when
-`seg === 'com'`. `dvSegTabs` switches the page between the 203 industrial records and the 142
+`seg === 'com'`. `dvSegTabs` switches the page between the 188 industrial records and the 142
 commercial plots; `emptyEvidence(seg)`, `newValidation(assetId, seg)`, `valScore`, `valEvidenceN`
 and the drawer all read `rec.seg` so one page serves both queues.
 
@@ -295,7 +295,7 @@ Two pitfalls worth remembering:
 2. `python extract_js.py`, then `node --check check.js`.
 3. Bump `LS_KEY` if the stored shape changed, and update the key in `README.md`.
 4. Local smoke on `8123`: the edited view plus the drawer it opens.
-5. On Overview, check the eight KPIs and nine module rows against `localStorage.ji_platform_v13`
+5. On Overview, check the eight KPIs and ten module rows against `localStorage.ji_platform_v14`
    counts, confirm all four charts draw, and switch to ID — no literal `d.*` / `nav.*` keys should
    appear and the Demand row must open on its own tab.
 6. `test_dv.html` harness `?t=A` and `?t=B` when the validation page is affected.
@@ -350,7 +350,7 @@ boundary — the data is already readable by anyone who opens the file.
 ## 12. Access log
 
 `localStorage.ji_access_log` holds a flat array, newest first, capped at `ACCESS_MAX = 300` entries.
-It sits beside `ji_platform_v13` and is never merged into `STATE`, so `save()`, the JSON export and
+It sits beside `ji_platform_v14` and is never merged into `STATE`, so `save()`, the JSON export and
 the import path leave it alone; clearing the register seed does not clear it either.
 
 One entry is `{at, tz, ev, user, role, sid, dur?}`:
@@ -389,3 +389,32 @@ adding an event means a new code there and a row in `ACT_LABEL`.
 - The validation queue's segment preference (`ji_dv_seg`) and the validation records themselves are
   browser-local like the register. Export/import carries the records, but not the UI preference or
   the photos.
+
+## 15. Change log — 1 December 2026
+
+Four changes landed together; all of them are visible on Overview as new or re-scoped rows.
+
+1. **Estate management.** New view `?v=estate`, data in `estate_block.js` (`ESTATE_META`,
+   `ESTATE_CONTACTS`, `ESTATE_CHARGES`, `ESTATE_PARTS` — seven parts, 82 clauses, EN/ID, with source
+   page numbers), rendered by `viewEstate()`. Sidebar entry under *Operations*. Overview row
+   “Estate management · 82 records · 7 parts · 82 clauses in the 2023 revision”.
+2. **Industrial register replaced.** The seed now holds 188 vacant plots from `Data Tenant Kosong.xlsx`
+   (seven kawasan sheets), replacing the 203-plot workbook. New per-row fields: `debtor` (Debtor a/c),
+   `bstatus` (gedung / lahan), `tstatus` (aktif / tunda), `pic` and `pic2`, with the phone number kept in
+   `contact`. `zone` gained `kij7`. 171 owners replace 185. `viewAssets()` was rewritten: 12 columns,
+   four KPIs, filters for zone, building type, building status, billing status and land range, plus six
+   sorts. The “all assets on one map” panel was removed: the new sheet carries no coordinates, so every
+   row would sit at `geo = pending`.
+3. **Service revenue rebuilt from invoices.** Module-level constants `SERVICE_FX` (16,000),
+   `SERVICE_ITEMS` (4 charge items and their Rp rates) and `SERVICE_INVOICES` (4 invoices with line
+   items, DPP, PPN, PPh 23, due date, VA). They are declared **outside** `seedData()` — the view reads
+   them directly, and a nested `const` would raise a ReferenceError in the view. `viewServices()` now
+   has two tabs, `rates` and `billing`.
+4. **All dummy data removed.** `seedData()` returns `deals: []`, `leads: []`, `metrics: []`; the
+   `DUMMY_*` constants and the `deal` / `lead` record templates are gone; `ENUM.source` no longer has a
+   `dummy` code; the service page lost its ten `Sample` rows and the demo banners. `LS_KEY` moved to
+   `ji_platform_v14` so an existing browser cannot replay the old 203-plot seed.
+
+Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
+commercial 142 / 7,806 m² / 17,865.5 m²; owners 171; validation 330 (188 + 142); service revenue
+Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82 clauses in 7 parts.
