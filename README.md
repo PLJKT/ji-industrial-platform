@@ -35,7 +35,7 @@ password before serving the data.
 | --- | --- | --- |
 | Overview | Whole-system data snapshot: eight derived KPIs, a nine-module register table, four comparison charts, and a live attention panel | derived |
 | Industrial registry | One asset-centric register: each vacant plot joins its owner name, business industry, contact, zone, building type, building area, location identification, survey status, motive, ask price, pressure and KYC, plus matched demand | assets, owners, demands |
-| Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey of 30 Nov – 1 Dec 2026 | commercial |
+| Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey of 30 Nov – 1 Dec 2026 (67 plots answered, queue synced) | commercial |
 | Data validation | Field verification queue for every record not yet surveyed — industrial assets and commercial plots on two separate queues: planned date, person in charge, result, evidence in register format, completion score and compressed JPG photo proof | assets, commercial, validations |
 | Service revenue | Paid services sold through the one-stop office, and survey leads | deals, leads |
 | ~~Water & waste~~ | Hidden from navigation in this release. The plants / metrics register, efficiency indicator framework and readings view are kept in the code and data for future re-enablement | plants, metrics (retained) |
@@ -280,10 +280,11 @@ source register and the answers can be read side by side instead of overwriting 
   500-1jt/bulan … IPL: 660/bulan") that mixes electricity, water and the estate's IPL into one
   sentence, and the unit of `IPL: 660` is not stated. Only 3 rows are numerically clean; the other
   29 are shown as written rather than guessed.
-- **Survey flag.** For commercial plots the flag now follows the recorded visit: a row with a
-  `Last Verified` date reads Yes even when it has no Data validation record, because the visit
-  happened and is dated. Industrial assets keep the stricter rule (flag derived from the validation
-  page only).
+- **Survey flag and queue.** For commercial plots the flag follows the recorded visit: an imported
+  row with a `Last Verified` date reads Yes. The same import fills the matching Data validation
+  record — result *Surveyed*, check date, PIC and the field team's own note — so the queue and the
+  dashboard agree: 67 surveyed, 0 scheduled, 263 pending across both registers. Industrial assets
+  keep the stricter rule and are untouched.
 - **Photos.** 280 of the 311 photographs are attributed to 57 plots and counted in the *Pics*
   column; the remaining 31 sit in folders that are not a single plot (sector-level shots, one
   `Blok B19 - No. 01` folder whose number appears twice in the workbook). Photograph dates and

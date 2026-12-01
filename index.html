@@ -3292,6 +3292,15 @@ function syncValidations(state) {
     if (!Array.isArray(v.photos)) v.photos = [];
     if (!v.outcome) v.outcome = 'pending';
     Object.keys(emptyEvidence(v.seg)).forEach((k) => { if (v.evidence[k] == null) v.evidence[k] = ''; });
+    if (v.seg === 'com') {
+      const c = (state.commercial || []).find((x) => x.asset_id === v.asset_id);
+      if (c && c.srvVerified) {
+        v.outcome = 'surveyed';
+        if (!v.checkedAt) v.checkedAt = c.srvVerified;
+        if (!v.pic) v.pic = c.srvPic || '';
+        if (!v.findings) v.findings = c.srvNotes || 'Field survey imported';
+      }
+    }
   });
   applySurvey(state);
   return added;
