@@ -436,7 +436,24 @@ Four changes landed together; all of them are visible on Overview as new or re-s
    grew from 636 KB to 2.53 MB; `localStorage` stays at 570 KB because the covers are file
    constants, not state.
 
+7. **Second pass on the survey data (accuracy re-check).** Every one of the 142 pairs was re-read
+   from the workbook and compared field by field. Two real errors and one omission came out:
+   (a) `Last Verified` is **two different things** — the visit date on the 67 answered rows, and a
+   **planned date** (4 Jan – 17 Mar 2027) on the other 73. Only the visit dates had been kept, so
+   the schedule was lost and the dashboard read `0 scheduled`; `srvPlan` now holds those 73 dates
+   and `syncValidations()` pushes them into the queue as *Scheduled* with `plannedDate`.
+   (b) The two `D16 · 000` rows carry status `No` ("nobody was there") — their date had also been
+   dropped, and `applySurvey()` was keyed on `srvVerified`, which would have mislabelled them as
+   surveyed. `srvStatus` now keeps the form's own Yes/No, and the flag follows it.
+   (c) Matching was rebuilt: 26 sector + block groups each hold exactly as many rows as records;
+   unique numbers are locked first, the rest assigned by shortest coordinate distance. 14 pairs
+   moved, all placeholders. `srvPlot` keeps the form's own `Blok` / `No.` so a register `000` that
+   is actually `01` on the building can still be tied to its photograph. `LS_KEY` moved to
+   `ji_platform_v17`. Re-checked after the pass: 142 records, 67 Yes / 2 No / 73 planned,
+   73 scheduled in the queue, 67 surveyed, 190 pending.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
-condition A) and 280 site photos on 57 plots; owners 171; validation 330 (188 + 142); service revenue
-Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82 clauses in 7 parts.
+condition A), 73 with a planned visit date, 2 visited but not completed, and 280 site photos on 57
+plots; owners 171; validation 330 (188 + 142) split 67 surveyed / 73 scheduled / 190 pending;
+service revenue Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82 clauses in 7 parts.

@@ -261,10 +261,17 @@ source register and the answers can be read side by side instead of overwriting 
   one row per commercial plot, the same count as the register. Plus 311 site photographs in 58
   plot folders across five sectors (City Walk / Education Park, Green Market, Hollywood Arcade,
   Hollywood Boulevard, Trace). Both files were read on 1 Dec 2026.
-- **Row matching.** Each workbook row was matched to a register record on sector + normalised block
-  and number: 136 rows matched exactly, and the 6 rows whose number is a placeholder (`000`, `001`,
-  `0011`, two rows sharing `B19-01`) were matched to the nearest record in the same block. Every
-  one of the 142 pairs sits within 76 m of its register centroid; the median distance is 0 m.
+- **Row matching.** Rows were grouped by sector and block first: all 26 groups hold exactly the
+  same number of rows as register records, so no row can be left over. Inside each group a unique
+  block + number pair is locked first, and the remaining rows — the placeholders `000` / `001` /
+  `0011` and the duplicated `B19-01` — are assigned by shortest coordinate distance (the form's
+  Google Maps pin against the register lat/lon). 14 pairs changed hands under this rule, all of them
+  placeholders in A5A, A5B, B2 and B01/B1; every pair sits within 76 m, median 0 m. Re-checked 1 Dec
+  2026 against the workbook, row by row.
+- **The form's own plot number is kept.** Several register records carry a placeholder number (`000`)
+  while the building is painted `01` (D16-01, B18-01, B19-02). The workbook's `Blok` / `No.` is stored
+  in `srvPlot` and shown as *form 01* beside the register lot, and in the drawer as *Plot on the field
+  form*, so the photograph and the lot can be tied together without editing the ledger id.
 - **Answers are copied, never inferred.** `Availability` (Kosong / Sedang Digunakan / Disewakan),
   `Owner Intent`, `Condition`, `Floors`, `Power`, `Water`, `Wastewater`, `Price`, `Service Charge`,
   `Notes`, `PIC` and `Last Verified` are stored as written, in `srv*` fields, and shown in the
@@ -280,11 +287,20 @@ source register and the answers can be read side by side instead of overwriting 
   500-1jt/bulan … IPL: 660/bulan") that mixes electricity, water and the estate's IPL into one
   sentence, and the unit of `IPL: 660` is not stated. Only 3 rows are numerically clean; the other
   29 are shown as written rather than guessed.
-- **Survey flag and queue.** For commercial plots the flag follows the recorded visit: an imported
-  row with a `Last Verified` date reads Yes. The same import fills the matching Data validation
-  record — result *Surveyed*, check date, PIC and the field team's own note — so the queue and the
-  dashboard agree: 67 surveyed, 0 scheduled, 263 pending across both registers. Industrial assets
-  keep the stricter rule and are untouched.
+- **Survey flag and queue.** For commercial plots the flag follows the form's own status column:
+  `Yes` (67) reads survey = yes, `No` (2) reads no. The same import fills the matching Data
+  validation record — result *Surveyed*, check date, PIC and the field team's own note — so the
+  queue and the dashboard agree: 67 surveyed, 73 scheduled, 190 pending across both registers.
+  Industrial assets keep the stricter rule and are untouched.
+- **The other 73 rows are a schedule, not a blank.** `Last Verified` on those rows holds a future
+  date, 4 Jan – 17 Mar 2027, with a blank status and no PIC: the team has planned the visit but not
+  made it. Those dates are stored in `srvPlan` (column *Planned visit*, drawer row *Planned visit*)
+  and pushed into the queue as *Scheduled* with the same `plannedDate`. Before this pass only the 67
+  visited dates survived, which is why the dashboard used to read 0 scheduled.
+- **Two visits that did not complete.** The two `D16 · 000` rows carry status `No` with a 30 Nov
+  2026 date and the note "nobody was there, so I could not ask". Their date is kept, the status
+  shows *No — not completed* in the drawer, and the queue stays pending rather than claiming a
+  result.
 - **Photos.** 280 of the 311 photographs are attributed to 57 plots and counted in the *Pics*
   column; the remaining 31 sit in folders that are not a single plot (sector-level shots, one
   `Blok B19 - No. 01` folder whose number appears twice in the workbook). Photograph dates and
