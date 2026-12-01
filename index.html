@@ -1964,9 +1964,9 @@ function commSurveyHtml(all, f) {
   const cols = [
     { w: '14%', label: t('c.srv.plot') }, { w: '7%', label: t('c.srv.cond') },
     { w: '11%', label: t('c.srv.avail') }, { w: '12%', label: t('c.srv.intent') },
-    { w: '6%', label: t('c.srv.floors') }, { w: '13%', label: t('c.srv.price') },
+    { w: '6%', label: t('c.srv.floors') }, { w: '12%', label: t('c.srv.price') },
     { w: '11%', label: t('c.srv.sc') }, { w: '8%', label: t('c.srv.power') },
-    { w: '8%', label: t('c.srv.plan') }, { w: '6%', label: t('c.srv.verified') },
+    { w: '8%', label: t('c.srv.plan') }, { w: '7%', label: t('c.srv.verified') },
     { w: '4%', label: t('c.srv.pics') },
   ];
   const body = rows.map((c) => {
@@ -1982,7 +1982,7 @@ function commSurveyHtml(all, f) {
       <td class="num">${dash(String(c.srvFloors || '').replace(/\.0$/, ''))}</td><td>${dash(tidy(c.srvPrice, 34))}</td>
       <td>${dash(tidy(c.srvSc, 30))}</td><td>${dash(c.srvPower)}</td>
       <td class="mono">${dash(c.srvPlan)}</td>
-      <td class="mono">${dash(c.srvVerified)}${c.srvStatus === 'No' ? '<div class="osub">No</div>' : ''}</td>
+      <td class="mono" style="font-size:10.5px;white-space:nowrap">${dash(c.srvVerified)}${c.srvStatus === 'No' ? '<div class="osub">No</div>' : ''}</td>
       <td class="num">${fmtInt(c.photos || 0)}</td></tr>`;
   }).join('') || emptyRow(cols.length);
   return `<div class="dv-kpis" style="margin-top:0">
