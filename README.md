@@ -282,7 +282,7 @@ rate printed on them, so every figure on the page can be traced back to a bill:
 | Maintenance charge | m² | 7.49 | 1,198.4 / m² | billed area × one month |
 | Clean water | m³ | 84 | 13,440 / m³ | metered m³, exempt from PPN |
 | Wastewater treatment | m³ | 84 | 13,440 / m³ | water m³ × 0.85 index |
-| Waste hauling | m³ | 3.50 printed | 56,000 / m³ billed | hauled m³, TOB and kavling only |
+| Waste hauling | m³ | 350 (printed 3.50) | 56,000 / m³ | hauled m³, TOB and kavling only |
 
 An asset-type matrix (kavling, SFB, TOB, SIB, COB, SMH, plus the UKM plots) shows which lines apply to
 which building type; waste hauling appears only on the TOB and kavling invoices. Four notes sit under
@@ -303,11 +303,12 @@ Cycle totals: selling value **235,489,968**, PPN **19,573,388**, PPh 23 **3,494,
 the four charge columns, selling value, PPN, PPh 23, total due, due date) and a second table lists the
 line items with quantity, unit, unit rate, amount and PPN treatment, reconciling to the selling value.
 
-**Two open questions are flagged on the page rather than smoothed over.** The waste line prints
-3.50 US¢ but is billed at Rp 56,000 per m³ — a 100× gap against the 3.50 × 16,000 the other lines
-imply — so the ledger follows what was actually charged and asks Billing to confirm. The SIB and SFB
-invoices both charge Rp 403,200 of clean water (= 30 m³ × 13,440) while their meter columns print 21 m³
-and 0 m³, so the page records a 30 m³ reference volume.
+**Two open questions are flagged on the page rather than smoothed over.** The waste line prints 3.50
+under the invoice's US¢ column, but the amount charged is Rp 56,000 per m³ — that is US$ 3.50 × 16,000,
+i.e. 350 US¢, a hundred times a cents reading — so the card carries the billed rate (350 US¢ = Rp 56,000)
+and asks Billing to correct the printed figure. The SIB and SFB invoices both charge Rp 403,200 of clean
+water (= 30 m³ × 13,440) while their meters read 21 m³ and 0 m³, and both take 0.85 × 30 m³ = 25.5 m³ of
+wastewater, so the line items show 30 m³ with the meter reading in a note.
 
 ## Data validation
 
