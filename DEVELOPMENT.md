@@ -427,6 +427,15 @@ Four changes landed together; all of them are visible on Overview as new or re-s
    to `ji_platform_v15`. Two derivations only: Condition Good/Fair/Poor → A/B/C, and a parsed
    price range; service charge stays as written.
 
+6. **Cover photographs embedded.** `COMM_PHOTOS` (57 entries, asset id → 480 px JPEG data URL)
+   sits at top level, between `seedData()` and the storage section — not inside `seedData()`, which
+   would make it a function-local and invisible to `commercialDetailExtra()`. The drawer appends a
+   *Cover photograph* card after the survey fields; the image toggles a `.zoom` class for a
+   full-screen view. Covers were selected outside the app: keyword match for the 27 photos with
+   descriptive filenames, and a hand-picked façade frame for the 30 WhatsApp folders. Page size
+   grew from 636 KB to 2.53 MB; `localStorage` stays at 570 KB because the covers are file
+   constants, not state.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
 condition A) and 280 site photos on 57 plots; owners 171; validation 330 (188 + 142); service revenue

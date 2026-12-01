@@ -290,6 +290,15 @@ source register and the answers can be read side by side instead of overwriting 
   `Blok B19 - No. 01` folder whose number appears twice in the workbook). Photograph dates and
   coordinates were taken from the on-image GPS Map Camera watermark where present; the WhatsApp
   copies carry no EXIF, so no date or coordinate was invented for them.
+- **One cover per plot, inside the file.** Each of the 57 plots also carries a single 480 px
+  cover photograph — a 360 × 480 or 480 × 360 JPEG at quality 55, about 23 KB, 1.32 MB for the
+  set — held in the `COMM_PHOTOS` constant and shown in the drawer's *Cover photograph* card;
+  clicking it opens the same image full-screen. The constant sits outside `seedData()`, so the
+  covers never enter `localStorage` and cannot push the register towards the 5 MB quota. Cover
+  choice is visual, not automatic: 27 plots have descriptive filenames (*Tampak Depan*, *Nomor
+  Bangunan*, *Plang Alamat*) and take that shot; the 30 WhatsApp folders with no description were
+  reviewed frame by frame and the façade shot picked by hand. Original photographs are never
+  copied into the page — the 311 originals stay in `Comercial Land Survey` on the Box backup.
 - **Rebuild marker.** `LS_KEY` moved to `ji_platform_v15`, so every browser re-seeds once and
   cannot keep the v14 commercial rows without the survey fields.
 
