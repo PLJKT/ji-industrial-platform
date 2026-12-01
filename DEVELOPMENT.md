@@ -452,8 +452,21 @@ Four changes landed together; all of them are visible on Overview as new or re-s
    `ji_platform_v17`. Re-checked after the pass: 142 records, 67 Yes / 2 No / 73 planned,
    73 scheduled in the queue, 67 surveyed, 190 pending.
 
+8. **Third pass: photo evidence, cover shots, service-charge unit.** The owner confirmed two
+   readings and asked for the photographs to be re-checked. (a) `IPL: 660/bulan` is **thousands of
+   rupiah**; 28 rows were relabelled in place to `660k/bulan` and `600k-700k/bulan`, the survey note
+   now spells out `660k = Rp 660,000 a month`, and nothing else in the string changed.
+   (b) The `Pics` count had been taken from `os.listdir`, so 25 WhatsApp `Salinan …` copies were
+   counted twice, and 20 estate-level shots were counted against no record; 13 records were fixed
+   and `JI-CML-26-0085` gained the six frames of `Blok B19 - No. 01`. Attributed total is 266 on 58
+   plots. (c) All 58 cover photographs were re-picked frame by frame — the façade shot, never an
+   interior, a car park or a street-only frame — and redrawn at 480 px long edge / quality 72 with
+   `ImageOps.exif_transpose` applied first, because the phone's portrait shots were coming out
+   sideways. `COMM_PHOTOS` holds 58 entries, 1.82 MB. `LS_KEY` moved to `ji_platform_v18`.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
-condition A), 73 with a planned visit date, 2 visited but not completed, and 280 site photos on 57
-plots; owners 171; validation 330 (188 + 142) split 67 surveyed / 73 scheduled / 190 pending;
-service revenue Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82 clauses in 7 parts.
+condition A), 73 with a planned visit date, 2 visited but not completed, and 266 photographs on 58
+plots with 58 covers; owners 171; validation 330 (188 + 142) split 67 surveyed / 73 scheduled /
+190 pending; service revenue Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82 clauses in
+7 parts.

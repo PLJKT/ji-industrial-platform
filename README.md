@@ -258,9 +258,10 @@ verbatim. The register has a second tab, **Survey results** (`?v=commercial`, ta
 source register and the answers can be read side by side instead of overwriting each other.
 
 - **Source.** `Comercial Land Survey/Survey form.xlsx`, sheet *Data Survey*: 15 columns, 142 rows —
-  one row per commercial plot, the same count as the register. Plus 311 site photographs in 58
-  plot folders across five sectors (City Walk / Education Park, Green Market, Hollywood Arcade,
-  Hollywood Boulevard, Trace). Both files were read on 1 Dec 2026.
+  one row per commercial plot, the same count as the register. Plus 311 photographs in 65 folders:
+  58 plot folders across five sectors (City Walk / Education Park, Green Market, Hollywood Arcade,
+  Hollywood Boulevard, Trace) and seven sector-level folders that belong to no single plot. Both
+  files were read on 1 Dec 2026.
 - **Row matching.** Rows were grouped by sector and block first: all 26 groups hold exactly the
   same number of rows as register records, so no row can be left over. Inside each group a unique
   block + number pair is locked first, and the remaining rows — the placeholders `000` / `001` /
@@ -283,10 +284,12 @@ source register and the answers can be read side by side instead of overwriting 
   into a range (`50jt - 70jt per tahun` → Rp 50,000,000 – 70,000,000 per year) for sorting; the
   original sentence is kept beside it. The one row that quotes a sale and a rent price in the same
   cell (`harga jual : 1,2M, harga sewa : 32/tahun`) is left unparsed on purpose.
-- **Service charge stays text.** The field is filled with a template ("rata-rata listrik dan air:
-  500-1jt/bulan … IPL: 660/bulan") that mixes electricity, water and the estate's IPL into one
-  sentence, and the unit of `IPL: 660` is not stated. Only 3 rows are numerically clean; the other
-  29 are shown as written rather than guessed.
+- **Service charge is quoted in thousands.** The field holds a template ("rata-rata listrik dan air:
+  500-1jt/bulan … IPL: 660/bulan") that mixes electricity, water and the estate's IPL in one
+  sentence. The team confirmed the unit on 1 Dec 2026: the IPL figure is thousands of rupiah, so
+  29 rows now read `IPL: 660k/bulan` or `IPL: 600k-700k/bulan` while the rest of the sentence stays
+  untouched; the survey note above the table spells out `660k = Rp 660,000 a month`. Prices in
+  `jt` (juta) are untouched. No row is converted to a single number.
 - **Survey flag and queue.** For commercial plots the flag follows the form's own status column:
   `Yes` (67) reads survey = yes, `No` (2) reads no. The same import fills the matching Data
   validation record — result *Surveyed*, check date, PIC and the field team's own note — so the
@@ -301,22 +304,26 @@ source register and the answers can be read side by side instead of overwriting 
   2026 date and the note "nobody was there, so I could not ask". Their date is kept, the status
   shows *No — not completed* in the drawer, and the queue stays pending rather than claiming a
   result.
-- **Photos.** 280 of the 311 photographs are attributed to 57 plots and counted in the *Pics*
-  column; the remaining 31 sit in folders that are not a single plot (sector-level shots, one
-  `Blok B19 - No. 01` folder whose number appears twice in the workbook). Photograph dates and
-  coordinates were taken from the on-image GPS Map Camera watermark where present; the WhatsApp
-  copies carry no EXIF, so no date or coordinate was invented for them.
-- **One cover per plot, inside the file.** Each of the 57 plots also carries a single 480 px
-  cover photograph — a 360 × 480 or 480 × 360 JPEG at quality 55, about 23 KB, 1.32 MB for the
-  set — held in the `COMM_PHOTOS` constant and shown in the drawer's *Cover photograph* card;
-  clicking it opens the same image full-screen. The constant sits outside `seedData()`, so the
-  covers never enter `localStorage` and cannot push the register towards the 5 MB quota. Cover
-  choice is visual, not automatic: 27 plots have descriptive filenames (*Tampak Depan*, *Nomor
-  Bangunan*, *Plang Alamat*) and take that shot; the 30 WhatsApp folders with no description were
-  reviewed frame by frame and the façade shot picked by hand. Original photographs are never
-  copied into the page — the 311 originals stay in `Comercial Land Survey` on the Box backup.
-- **Rebuild marker.** `LS_KEY` moved to `ji_platform_v15`, so every browser re-seeds once and
-  cannot keep the v14 commercial rows without the survey fields.
+- **Photos.** 266 photographs belong to 58 plots and are counted in the *Pics* column, one number
+  per plot taken from the folder itself. The other 45 of the 311 are not counted: 25 are WhatsApp
+  `Salinan …` copies of a frame already in the same folder, 20 are estate-level shots (street,
+  parking, entrance) sitting in the sector folders. The `Blok B19 - No. 01` folder, which the
+  workbook number could not match on its own, is attached to `JI-CML-26-0085` — the second
+  `No. 001` row — because that row's note says the tenant forbade interior shots, which is exactly
+  what its six exterior frames are. Photograph dates and coordinates were taken from the on-image
+  GPS Map Camera watermark where present; the WhatsApp copies carry no EXIF, so no date or
+  coordinate was invented for them.
+- **One cover per plot, inside the file.** Each of the 58 plots also carries a single 480 px
+  cover photograph — a 480 px long-edge JPEG at quality 72, about 32 KB, 1.82 MB for the set —
+  held in the `COMM_PHOTOS` constant and shown in the drawer's *Cover photograph* card; clicking
+  it opens the same image full-screen. The constant sits outside `seedData()`, so the covers never
+  enter `localStorage` and cannot push the register towards the 5 MB quota. Cover choice is visual,
+  not automatic: all 58 folders were reviewed frame by frame on 1 Dec 2026 and the façade shot
+  picked for each, never an interior, a car park or a street-only frame. EXIF orientation is
+  applied before drawing, so the phone's portrait shots stand upright. Original photographs are
+  never copied into the page — the originals stay in `Comercial Land Survey` on the Box backup.
+- **Rebuild marker.** `LS_KEY` moved to `ji_platform_v18`, so every browser re-seeds once and
+  cannot keep the v17 commercial rows with the older photo counts.
 
 ## Estate regulations
 
