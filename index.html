@@ -942,18 +942,18 @@ const STR = {
   'x.scope.ind': ['The 188 vacant industrial plots priced at market: land at the Bekasi industrial average, buildings at replacement cost, rent inside the Jababeka warehouse range. No industrial row carries a price, so every rate below is an external anchor.', 'Seluruh 188 kavling industri kosong dinilai dengan harga pasar: tanah memakai rata-rata industri Bekasi, bangunan memakai biaya pengganti, sewa di dalam rentang gudang Jababeka. Tidak ada baris industri yang menyimpan harga, jadi setiap tarif di bawah adalah acuan eksternal.'],
   'x.scope.com': ['The 30 confirmed vacant commercial units priced at market: land and buildings from ruko sales and rents around Jababeka. The commercial register carries no price either.', 'Tiga puluh unit komersial yang terkonfirmasi kosong dinilai dengan harga pasar: tanah dan bangunan dari transaksi serta sewa ruko di sekitar Jababeka. Register komersial juga tidak menyimpan harga.'],
   'x.note.market': ['This is the value of the stock, not a receipt of the estate: every plot has a recorded owner. It sizes the prize and the basis for a fee, not a cash inflow.', 'Ini nilai stok, bukan penerimaan kawasan: setiap kavling punya pemilik tercatat. Angka ini mengukur besar peluang dan dasar penetapan fee, bukan arus kas masuk.'],
-  'x.k.val': ['Market value', 'Nilai pasar'],
+  'x.k.val': ['Sale value at market', 'Nilai jual pada harga pasar'],
   'x.k.valFoot': ['Land {land} + buildings {bld} · {avg} per {u}', 'Tanah {land} + bangunan {bld} · {avg} per {u}'],
   'x.unit.plot': ['plot', 'kavling'],
   'x.unit.unit': ['unit', 'unit'],
-  'x.k.rent': ['Market rent, a year', 'Sewa pasar, setahun'],
+  'x.k.rent': ['Lease at market rent, a year', 'Sewa pada harga pasar, setahun'],
   'x.k.rentFoot': ['Rp {r} per m² per month on {b} m² built', 'Rp {r} per m² per bulan atas {b} m² terbangun'],
-  'x.k.yield': ['Gross yield', 'Imbal hasil bruto'],
+  'x.k.yield': ['Gross yield at market', 'Imbal hasil bruto pada pasar'],
   'x.k.yieldFoot': ['Annual rent over market value, before cost and vacancy', 'Sewa setahun atas nilai pasar, sebelum biaya dan kekosongan'],
-  'x.k.pay': ['Years of rent to equal value', 'Tahun sewa menyamai nilai'],
+  'x.k.pay': ['Gross yield at a quarter', 'Imbal hasil bruto pada seperempat'],
   'x.k.yrs': ['years', 'tahun'],
-  'x.k.payFoot': ['Value over annual rent — a pricing signal, not a payback plan', 'Nilai atas sewa setahun — sinyal harga, bukan rencana pengembalian'],
-  'x.col.item': ['Charge item', 'Pos'],
+  'x.k.payFoot': ['Same value, a quarter of the market rent', 'Nilai sama, sewa pasar seperempatnya'],
+  'x.col.item': ['Item', 'Pos'],
   'x.col.basis': ['Basis', 'Dasar'],
   'x.col.qty': ['Quantity', 'Kuantitas'],
   'x.col.rate': ['Rate', 'Tarif'],
@@ -968,6 +968,16 @@ const STR = {
   'x.b.rent': ['Built area × 12 months at the market rent', 'Luas bangunan × 12 bulan pada sewa pasar'],
   'x.b.yield': ['Annual rent over market value', 'Sewa setahun atas nilai pasar'],
   'x.bridge': ['How the value is built', 'Bagaimana nilai dibentuk'],
+  'x.sale.title': ['Sale — what the stock fetches at market', 'Jual — nilai stok pada harga pasar'],
+  'x.sale.note': ['Land and buildings at market rates', 'Tanah dan bangunan pada tarif pasar'],
+  'x.lease.title': ['Lease — four discounts against the market rent', 'Sewa — empat tingkat diskon atas sewa pasar'],
+  'x.lease.note': ['Rent goes to the owner, not to service revenue', 'Sewa masuk ke pemilik, bukan ke pendapatan layanan'],
+  'x.leaseNote': ['Every 25 points of discount removes a quarter of the annual rent and doubles the years it takes to reach value. A discount buys occupancy; it does not add revenue.', 'Setiap 25 poin diskon menghapus seperempat sewa setahun dan menggandakan tahun untuk mencapai nilai. Diskon membeli keterisian; tidak menambah pendapatan.'],
+  'x.scen.ofMarket': ['of market', 'dari pasar'],
+  'x.col.scen': ['Share of market rent', 'Porsi sewa pasar'],
+  'x.col.rentRate': ['Rent Rp/m²/month', 'Sewa Rp/m²/bulan'],
+  'x.col.forgone': ['Given up a year', 'Hilang setahun'],
+  'x.col.yearsShort': ['Years to value', 'Tahun ke nilai'],
   'x.bridgeNote': ['Market rates applied to register areas', 'Tarif pasar diterapkan pada luas register'],
   'x.ownerNote': ['Owners are recorded per plot, so this is the value of the stock under management, not a receivable of the estate.', 'Pemilik tercatat per kavling, jadi ini nilai stok yang dikelola, bukan piutang kawasan.'],
   'x.ev.title': ['Market anchors', 'Acuan pasar'],
@@ -1007,7 +1017,7 @@ const STR = {
   'x.a.bld': ['Build cost', 'Biaya bangunan'],
   'x.a.rent': ['Market rent', 'Sewa pasar'],
   'x.assumpFoot': ['Defaults: Rp 3 m land, Rp 2.8 m build, Rp 60 k rent per m² (industrial); Rp 18 m, Rp 8 m, Rp 45 k (commercial)', 'Default: Rp 3 juta tanah, Rp 2,8 juta bangunan, Rp 60 ribu sewa per m² (industri); Rp 18 juta, Rp 8 juta, Rp 45 ribu (komersial)'],
-  'x.compare': ['Industrial stock {iv} at {iy}% gross yield; commercial {cv} at {cy}%. The commercial value sits in land and frontage, not in rent.', 'Stok industri {iv} pada imbal hasil bruto {iy}%; komersial {cv} pada {cy}%. Nilai komersial terletak pada tanah dan depan jalan, bukan pada sewa.'],
+  'x.compare': ['Industrial stock {iv} yields {iy}% at market rent and {iq}% at a quarter of it; commercial {cv} yields {cy}% and {cq}%. Land, not rent, carries both.', 'Stok industri {iv} memberi {iy}% pada sewa pasar dan {iq}% pada seperempatnya; komersial {cv} memberi {cy}% dan {cq}%. Tanah, bukan sewa, yang menopang keduanya.'],
   's.scope.ind': ['All 188 industrial plots are vacant in the 1 Dec 2026 tenant list; billing is active on 184 and on hold on 4. The maintenance charge follows the area the invoice bills — land on the Kavling line, building on the rest. Water, wastewater and waste follow built floor area, so a plot with no building recovers maintenance only.', 'Seluruh 188 kavling industri kosong pada daftar penyewa 1 Des 2026; tagihan aktif pada 184 dan ditunda pada 4. Biaya pemeliharaan mengikuti luas yang ditagihkan faktur — tanah pada baris Kavling, bangunan pada sisanya. Air, air limbah, dan sampah mengikuti luas lantai terbangun, sehingga kavling tanpa bangunan hanya memulihkan pemeliharaan.'],
   's.scope.com': ['Only the 30 plots the field team found empty (Kosong) between 30 Nov and 1 Dec 2026 are in the model. The 29 plots seen in use already pay, so their utilities are not new recovery; the 83 plots with no answer sit outside the model and are valued below.', 'Hanya 30 kavling yang ditemukan kosong oleh tim lapangan antara 30 Nov dan 1 Des 2026 yang masuk model. 29 kavling yang terlihat dipakai sudah membayar, sehingga utilitasnya bukan pemulihan baru; 83 kavling tanpa jawaban berada di luar model dan dinilai di bawah.'],
   's.scope.vacant': ['Confirmed vacant', 'Terkonfirmasi kosong'],
@@ -2520,7 +2530,7 @@ function viewTx(seg) {
     ${kpiCard(t('x.k.val'), fmtRpShort(S.value), t('x.k.valFoot', { land: fmtRpShort(S.landVal), bld: fmtRpShort(S.bldVal), avg: fmtRpShort(S.n ? S.value / S.n : 0), u: t(seg === 'ind' ? 'x.unit.plot' : 'x.unit.unit') }), 't')}
     ${kpiCard(t('x.k.rent'), fmtRpShort(S.rent), t('x.k.rentFoot', { r: fmtInt(seg === 'ind' ? A.indRent : A.comRent), b: fmtArea(S.bld) }), 'r')}
     ${kpiCard(t('x.k.yield'), pct(S.yield, 1), t('x.k.yieldFoot'), '')}
-    ${kpiCard(t('x.k.pay'), fmtDec(S.rent ? S.value / S.rent : 0, 1) + ' ' + t('x.k.yrs'), t('x.k.payFoot'), '')}
+    ${kpiCard(t('x.k.pay'), pct(S.yield * 0.25, 1), t('x.k.payFoot'), '')}
   </div>`;
 
   /* value build */
@@ -2539,13 +2549,31 @@ function viewTx(seg) {
     row(t('x.line.land'), t('x.b.land'), S.land, 'm²', rateTxt(pl), S.landVal),
     row(t('x.line.bld'), t('x.b.bld'), S.bld, 'm²', rateTxt(pb), S.bldVal),
     `<tr style="border-top:2px solid #E1DCD3"><td colspan="2"><b>${esc(t('x.line.value'))}</b></td><td class="num">—</td><td class="num">—</td><td class="num"><b>${fmtRpShort(S.value)}</b></td></tr>`,
-    row(t('x.line.rent'), t('x.b.rent'), S.bld, 'm²', rateTxt(rt) + '/mo', S.rent),
-    `<tr><td>${esc(t('x.line.yield'))}</td><td><span class="osub" style="font-size:11.5px">${esc(t('x.b.yield'))}</span></td><td class="num">—</td><td class="num">—</td><td class="num"><b>${pct(S.yield, 1)}</b></td></tr>`,
   ].join('');
   html += `<div class="card flat" style="margin-bottom:16px">
-    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.bridge'))}</h3><span class="hint">${esc(t('x.bridgeNote'))}</span></div>
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.sale.title'))}</h3><span class="hint">${esc(t('x.sale.note'))}</span></div>
     ${tableHtml(vCols, body, '', 1020)}
     <div class="help" style="padding:0 20px 14px;line-height:1.7">${esc(t('x.ownerNote'))}</div></div>`;
+
+  /* lease scenarios */
+  const scCols = [
+    { w: '20%', label: t('x.col.scen') }, { w: '16%', label: t('x.col.rentRate'), align: 'right' },
+    { w: '20%', label: t('x.col.rentYr'), align: 'right' }, { w: '12%', label: t('x.col.yld'), align: 'right' },
+    { w: '15%', label: t('x.col.yearsShort'), align: 'right' }, { w: '17%', label: t('x.col.forgone'), align: 'right' },
+  ];
+  const scBody = [1, 0.75, 0.5, 0.25].map((sc) => {
+    const r = rt * sc, ann = S.rent * sc, y = S.value ? ann / S.value * 100 : 0, yrs = ann ? S.value / ann : 0;
+    const fg = S.rent - ann, lab = Math.round(sc * 100) + '%';
+    const bar = `<div style="height:3px;background:#EFECE5;margin-top:4px;max-width:86px"><div style="height:3px;background:#B98A2E;width:${sc * 100}%"></div></div>`;
+    return `<tr><td><b>${lab}</b> <span class="osub" style="font-size:11.5px">${esc(t('x.scen.ofMarket'))}</span>${bar}</td>
+      <td class="num mono">${fmtInt(r)}</td><td class="num"><b>${fmtRpShort(ann)}</b></td>
+      <td class="num mono">${pct(y, 1)}</td><td class="num">${fmtDec(yrs, 1)} <span class="mono">${esc(t('x.k.yrs'))}</span></td>
+      <td class="num">${fg ? fmtRpShort(fg) : '—'}</td></tr>`;
+  }).join('');
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.lease.title'))}</h3><span class="hint">${esc(t('x.lease.note'))}</span></div>
+    <div style="padding:6px 0">${tableHtml(scCols, scBody, '', 1040)}</div>
+    <div class="help" style="padding:0 20px 14px;line-height:1.7">${esc(t('x.leaseNote'))}</div></div>`;
 
   /* market evidence */
   const evRows = seg === 'ind' ? [
@@ -2616,8 +2644,8 @@ function viewTx(seg) {
 
   /* cross-segment comparison */
   html += `<div class="card flat" style="padding:14px 20px"><div class="hint" style="line-height:1.8">${esc(t('x.compare', {
-    iv: fmtRpShort(seg === 'ind' ? S.value : other.value), iy: fmtDec(seg === 'ind' ? S.yield : other.yield, 1),
-    cv: fmtRpShort(seg === 'ind' ? other.value : S.value), cy: fmtDec(seg === 'ind' ? other.yield : S.yield, 1),
+    iv: fmtRpShort(seg === 'ind' ? S.value : other.value), iy: fmtDec(seg === 'ind' ? S.yield : other.yield, 1), iq: fmtDec((seg === 'ind' ? S.yield : other.yield) * 0.25, 1),
+    cv: fmtRpShort(seg === 'ind' ? other.value : S.value), cy: fmtDec(seg === 'ind' ? other.yield : S.yield, 1), cq: fmtDec((seg === 'ind' ? other.yield : S.yield) * 0.25, 1),
   }))}</div></div>`;
 
   el('view').innerHTML = html;

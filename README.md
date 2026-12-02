@@ -454,11 +454,16 @@ empty `price`; every commercial row carries `priceUnit=tot` and an empty price t
 system values the stock, so the layer applies market rates to the register areas and prints that
 statement on the page: the value base is external evidence, not the register.
 
+The layer is split in two, because a sale and a lease answer different questions:
+
 ```
 sale value   = land m² × land Rp/m² + built m² × build Rp/m²
 annual rent  = built m² × rent Rp/m²/month × 12
 gross yield  = annual rent / sale value
 years to pay = sale value / annual rent
+
+lease at a discount d:  rent d × market, income d × full rent, yield d × full yield,
+                        years to value ÷ d, rent given up (1 − d) × full rent
 ```
 
 **Default rates and their anchors**
@@ -484,6 +489,28 @@ Rp 389 m a year, against a Rp 380 m listing.
 | Gross yield | 6.4% | 3.6% |
 | Years of rent to equal value | 15.6 | 28.1 |
 | Average per unit | Rp 18.33 bn | Rp 2.42 bn |
+
+**Sale** is one number per segment — what the stock fetches if sold at market. **Lease** is four
+scenarios, because the deal that fills a vacant unit is rarely done at the asking rent. Each 25-point
+discount is a quarter of the annual rent gone, and the years-to-value stretch in proportion:
+
+| Industrial lease | Rent Rp/m²/mo | Income a year | Gross yield | Years to value | Given up a year |
+|---|---|---|---|---|---|
+| 100% of market | 60,000 | Rp 220.72 bn | 6.4% | 15.6 | — |
+| 75% | 45,000 | Rp 165.54 bn | 4.8% | 20.8 | Rp 55.18 bn |
+| 50% | 30,000 | Rp 110.36 bn | 3.2% | 31.2 | Rp 110.36 bn |
+| 25% | 15,000 | Rp 55.18 bn | 1.6% | 62.5 | Rp 165.54 bn |
+
+| Commercial lease | Rent Rp/m²/mo | Income a year | Gross yield | Years to value | Given up a year |
+|---|---|---|---|---|---|
+| 100% of market | 45,000 | Rp 2.58 bn | 3.6% | 28.1 | — |
+| 75% | 33,750 | Rp 1.93 bn | 2.7% | 37.5 | Rp 644.6 m |
+| 50% | 22,500 | Rp 1.29 bn | 1.8% | 56.2 | Rp 1.29 bn |
+| 25% | 11,250 | Rp 644.6 m | 0.9% | 112.4 | Rp 1.93 bn |
+
+The point of the four cases: a discount buys occupancy, it does not add revenue. At a quarter of
+market rent the industrial stock yields 1.6% on a Rp 3.45 tn value — the tenant is being paid to stand
+on the land. Lease income also accrues to the owner, not to the service revenue of the estate.
 
 Read as a portfolio: industrial value sits on land, which is 75% of the total, and the rent is thin
 against it. Commercial value is carried by land and frontage, and its rent yield is lower still, so a

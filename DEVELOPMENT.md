@@ -650,3 +650,29 @@ tn buildings), rent Rp 220.72 bn, 6.4%, 15.6 years, Rp 18.33 bn per plot; commer
 1,904.5 m² land and 4,775 m² built → Rp 72.48 bn (34.28 + 38.20), rent Rp 2.58 bn, 3.6%, 28.1 years,
 Rp 2.42 bn per unit; layer buttons read Rp 1.29 bn/mo and Rp 3.45 tn; commercial recovery reads
 "not priced". Both tables and every KPI were checked in EN and ID with no console errors.
+
+## 2026-12-02 (later still) — Sale and lease split, lease at four discounts
+
+One value number and one rent number were hiding a decision. The layer now separates the exit from the
+income, and puts the income under four prices instead of assuming the asking rent clears.
+
+1. **Two cards, not one.** `x.bridge` became the sale card (land, buildings, total, owner note, no rent
+   rows), and a new lease card carries `scCols` with four rows generated from `[1, 0.75, 0.5, 0.25]`.
+   KPI row follows: sale value, lease at market rent, gross yield at market, gross yield at a quarter.
+2. **Each row is derived, not typed.** rent = market rate × share; income = full rent × share;
+   yield = income / sale value; years = value / income; given up = full rent − income. The 100% row
+   shows a dash in the given-up column instead of Rp 0.
+3. **A bar in the first cell** is 86px wide and fills to the share, so the four rows read as a fade
+   without a chart component. Track `#EFECE5`, fill `#B98A2E`, matching the card palette.
+4. **Wording.** Sale card hint "Land and buildings at market rates"; lease hint "Rent goes to the
+   owner, not to service revenue"; a closing line under the table says every 25 points of discount
+   removes a quarter of the rent and doubles the years to value. `x.col.item` dropped "Charge" because
+   the sale card charges nothing.
+5. **Compare line** now carries both ends: industrial 6.4% at market and 1.6% at a quarter, commercial
+   3.6% and 0.9%, closing on "land, not rent, carries both".
+
+Numbers to check, industrial: 60,000 / 45,000 / 30,000 / 15,000 per m² per month; Rp 220.72 / 165.54 /
+110.36 / 55.18 bn a year; 6.4 / 4.8 / 3.2 / 1.6%; 15.6 / 20.8 / 31.2 / 62.5 years; given up — /
+55.18 / 110.36 / 165.54 bn. Commercial: 45,000 / 33,750 / 22,500 / 11,250; Rp 2.58 bn / 1.93 / 1.29 /
+644.6 m; 3.6 / 2.7 / 1.8 / 0.9%; 28.1 / 37.5 / 56.2 / 112.4 years; given up — / 644.6 m / 1.29 bn /
+1.93 bn. Both languages, both segments, no console errors.
