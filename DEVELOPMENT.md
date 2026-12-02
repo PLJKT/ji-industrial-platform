@@ -496,6 +496,30 @@ Four changes landed together; all of them are visible on Overview as new or re-s
    compared directly with *Survey findings*. Verified by walking all 58 plots: every grid holds
    exactly the *Photos* number of cells, the cover card is present for all 58, and 0 mismatches.
 
+11. **Commercial validation queue reads the survey form.** *Planned survey* became *Survey date*,
+    driven by the source workbook instead of a blank `plannedDate`: 67 plots marked Yes show the real
+    visit date (`srvVerified`, falling back to `checkedAt`), the 2 marked No show the attempted visit
+    labelled *visited, not completed*, and the 73 unvisited plots show the 2027 window labelled
+    *planned*. *Done* and *Proof* were replaced by *Photos*, the real frame count of that plot
+    (`COMM_PHOTOS[aid].length`), so a row can never read 0 photos for a plot whose frames are
+    embedded. KPI 4 became *Photographs 266* with the foot *58 plots with photographs*, and the
+    completion-band filter became a photo filter (58 with photos / 84 without). `valDrawer` hands off
+    to `valDrawerCom`, which renders a read-only survey summary, the plot's photo grid (same viewer)
+    and four editable queue fields — date, person in charge, result, notes — with no evidence block
+    and no IndexedDB upload. `saveValidation` hands off to `saveValidationCom`, which writes the
+    date, PIC and notes back onto the commercial record (`srvPlan` / `checkedAt` / `srvPic` /
+    `srvNotes`) and re-runs `applySurvey`, so the Commercial register's Survey results tab shows the
+    same date. Why the old columns never moved: `valScore` is 50% evidence coverage + 30% schedule
+    (date, PIC, result, one third each) + 20% at least one uploaded photo; the commercial rows have
+    an empty evidence block and zero `rec.photos`, so every row scored exactly 20% and *Proof* read
+    0 — a score about the drawer's own paperwork, not about the field visit. The industrial queue
+    keeps that scoring, its *Done* / *Proof* columns and its upload form, because it still records
+    evidence by hand. Verified before release: KPIs 75 / 73 / 67 / 266 (58 plots); date coverage
+    67 actual + 2 attempted + 73 planned + 0 blank; column widths 10 + 13 + 10 + 15 + 8 + 6 + 11 + 8
+    + 7 + 12 = 100; the 0003 drawer shows 6 frames, 2026-12-01 and Ribat with no upload control;
+    changing 0084 from 2027-01-04 to 2027-02-01 moved the Commercial survey row to 2027-02-01 and
+    was set back; photo filter returns 58 / 84 / 142 rows; no console errors on the full-site pass.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
 condition A), 73 with a planned visit date, 2 visited but not completed, and 266 photographs on 58

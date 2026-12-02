@@ -529,7 +529,7 @@ const STR = {
   'v.dashboard.title': ['System data snapshot', 'Snapshot data sistem'],
   'v.dashboard.sub': ['Every register, validation queue, estate rule and service invoice in one view, computed live from the stored state.', 'Setiap register, antrean validasi, aturan kawasan, dan tagihan layanan dalam satu tampilan, dihitung langsung dari data tersimpan.'],
   'v.validation.title': ['Data validation', 'Validasi data'],
-  'v.validation.sub': ['One row per record that is not yet surveyed — industrial assets and commercial plots on separate queues: planned visit, person in charge, result, evidence in register format and photo proof.', 'Satu baris per catatan yang belum disurvei — aset industri dan kavling komersial pada antrean terpisah: rencana kunjungan, penanggung jawab, hasil, bukti dalam format register, dan bukti foto.'],
+  'v.validation.sub': ['Two queues, one fieldwork record: the real or planned visit date, who went, the result, and the photographs held for that plot. The commercial queue reads straight from the survey form, so it matches the Commercial register and its Survey results tab.', 'Dua antrean, satu catatan lapangan: tanggal kunjungan nyata atau rencana, siapa yang pergi, hasilnya, dan foto yang tersimpan untuk kavling tersebut. Antrean komersial dibaca langsung dari formulir survei, sehingga sama dengan register komersial dan tab hasil surveinya.'],
 
   'dv.note': ['Every asset queued here comes from the register automatically, and the register\'s Survey column is read back from this page: it reads Yes only when the result below is Surveyed. Completion = 50% evidence coverage + 30% schedule and result + 20% photo proof.', 'Setiap aset di antrean ini berasal dari register secara otomatis, dan kolom Survey pada register dibaca kembali dari halaman ini: Yes hanya bila hasil di bawah adalah Surveyed. Penyelesaian = 50% cakupan bukti + 30% jadwal dan hasil + 20% bukti foto.'],
   'dv.kpi.queue': ['In queue', 'Dalam antrean'],
@@ -542,10 +542,25 @@ const STR = {
   'dv.kpi.avgFoot': ['rows already at 100%', 'baris sudah 100%'],
   'dv.f.result': ['Result', 'Hasil'],
   'dv.f.comp': ['Completion', 'Penyelesaian'],
+  'dv.f.withPhotos': ['With photos', 'Ada foto'],
+  'dv.f.noPhotos': ['Without photos', 'Tanpa foto'],
   'dv.f.zero': ['Not started (0%)', 'Belum mulai (0%)'],
   'dv.f.part': ['In progress 1–99%', 'Sedang berjalan 1–99%'],
   'dv.f.done': ['Complete (100%)', 'Lengkap (100%)'],
   'dv.col.plan': ['Planned survey', 'Rencana survei'],
+  'dv.col.sdate': ['Survey date', 'Tanggal survei'],
+  'dv.date.actual': ['surveyed', 'disurvei'],
+  'dv.date.attempted': ['visited, not completed', 'dikunjungi, belum selesai'],
+  'dv.date.planned': ['planned', 'rencana'],
+  'dv.kpi.photo': ['Photographs', 'Foto'],
+  'dv.kpi.photoFoot': ['plots with photographs', 'unit memiliki foto'],
+  'dv.com.edit': ['Queue entry', 'Entri antrean'],
+  'dv.com.fromForm': ['Read from the survey form. The Commercial register and its Survey results tab show the same answers.',
+    'Dibaca dari formulir survei. Register komersial dan tab hasil survei menampilkan jawaban yang sama.'],
+  'dv.com.dateHelp': ['While the result is Surveyed this is the actual visit date; otherwise it is the planned date. It is written back to the register.',
+    'Selama hasilnya Surveyed ini tanggal kunjungan aktual; jika tidak, ini tanggal rencana. Nilainya ditulis kembali ke register.'],
+  'dv.com.editHelp': ['Saved to the survey record, so the Survey results tab shows the same note.',
+    'Disimpan ke catatan survei, sehingga tab hasil survei menampilkan catatan yang sama.'],
   'dv.col.pic': ['Person in charge', 'Penanggung jawab'],
   'dv.col.result': ['Result', 'Hasil'],
   'dv.col.comp': ['Completion', 'Penyelesaian'],
@@ -606,7 +621,7 @@ const STR = {
   'c.commLand': ['Land total', 'Total luas tanah'],
   'c.commBuild': ['Building total', 'Total luas bangunan'],
   'c.commNote': ['Commercial plots are a separate collection from the 203 industrial assets; survey and validation run on their own queue. Areas are stored exactly as the source layer reports them, including .5 m² fractions.', 'Kavling komersial adalah koleksi terpisah dari 203 aset industri; survei dan validasi berjalan pada antrean sendiri. Luas disimpan persis seperti yang dilaporkan layer sumber, termasuk pecahan ,5 m².'],
-  'dv.noteCom': ['This queue mirrors the Commercial registry automatically: every visit, evidence field and photo is stored against its JI-CML record, survives a reload and travels with the JSON export. The registry reads Survey = Yes only when the result here is Surveyed.', 'Antrean ini mencerminkan Register komersial secara otomatis: setiap kunjungan, kolom bukti dan foto disimpan pada catatan JI-CML-nya, tetap ada setelah muat ulang dan ikut dalam ekspor JSON. Register membaca Survey = Yes hanya bila hasil di sini adalah Surveyed.'],
+  'dv.noteCom': ['This queue is the same field survey seen from the validation side: the date is the real visit date (or the planned one), the photo count is the number of frames held for that plot, and the answers come from the Commercial register without being copied. Saving a date, a surveyor or a result writes it back, so both pages always agree.', 'Antrean ini adalah survei lapangan yang sama dilihat dari sisi validasi: tanggalnya tanggal kunjungan nyata (atau rencana), jumlah foto adalah jumlah bingkai untuk kavling itu, dan jawabannya berasal dari register komersial tanpa disalin. Menyimpan tanggal, petugas atau hasil akan menuliskannya kembali, sehingga kedua halaman selalu sama.'],
   'c.commFlag': ['Source gap', 'Celah data'],
   'c.commMapAll': ['All commercial plots', 'Semua kavling komersial'],
   'c.tab.register': ['Register', 'Register'],
@@ -3525,15 +3540,19 @@ function viewValidationCom() {
   const comMap = new Map((STATE.commercial || []).map((c) => [c.asset_id, c]));
   const all = STATE.validations.filter((v) => comMap.has(v.asset_id)).map((v) => {
     const a = comMap.get(v.asset_id);
-    return { rec: v, a, name: a.ownerName || '', score: valScore(v).total, plan: v.plannedDate || '', ph: (v.photos || []).length, upd: v.updatedAt || '' };
+    const seen = (a.srvStatus === 'Yes' || a.srvStatus === 'No') ? (a.srvVerified || v.checkedAt || '') : '';
+    const date = seen || v.plannedDate || a.srvPlan || '';
+    const dateK = seen ? (a.srvStatus === 'No' ? 'attempted' : 'actual') : (date ? 'planned' : '');
+    const shots = (typeof COMM_PHOTOS !== 'undefined' && COMM_PHOTOS[v.asset_id]) ? COMM_PHOTOS[v.asset_id].length : 0;
+    return { rec: v, a, name: a.ownerName || '', score: valScore(v).total, plan: v.plannedDate || '',
+      date, dateK, shots, pic: a.srvPic || v.pic || '', upd: v.updatedAt || '' };
   });
   const f = FILTER.validation || {};
   let rows = all;
   if (f.ownership) rows = rows.filter((r) => r.a.ownership === f.ownership);
   if (f.outcome) rows = rows.filter((r) => (r.rec.outcome || 'pending') === f.outcome);
-  if (f.comp === 'zero') rows = rows.filter((r) => r.score === 0);
-  else if (f.comp === 'done') rows = rows.filter((r) => r.score >= 100);
-  if (f.comp === 'part') rows = rows.filter((r) => r.score > 0 && r.score < 100);
+  if (f.shots === 'yes') rows = rows.filter((r) => r.shots > 0);
+  else if (f.shots === 'no') rows = rows.filter((r) => r.shots === 0);
   rows = applyBounds(rows, f, (r, fl) => (fl === 'land' ? r.a.land : r[fl]));
   const q = (f.q || '').toLowerCase().trim();
   if (q) rows = rows.filter((r) => [r.a.asset_id, r.a.code, r.a.sector, r.name, r.a.blok, r.plan, r.rec.pic, r.rec.findings].some((x) => String(x == null ? '' : x).toLowerCase().includes(q)));
@@ -3543,16 +3562,16 @@ function viewValidationCom() {
   const queued = all.filter((r) => r.a.survey !== 'yes').length;
   const sched = all.filter((r) => r.plan).length;
   const marked = all.filter((r) => r.rec.outcome === 'surveyed').length;
-  const avg = all.length ? Math.round(all.reduce((s, r) => s + r.score, 0) / all.length) : 0;
-  const at100 = all.filter((r) => r.score >= 100).length;
+  const shotUnits = (typeof COMM_PHOTOS !== 'undefined') ? Object.keys(COMM_PHOTOS).length : 0;
+  const shotTotal = (typeof COMM_PHOTOS !== 'undefined') ? Object.keys(COMM_PHOTOS).reduce((s, k) => s + COMM_PHOTOS[k].length, 0) : 0;
 
   const cols = [
-    { w: '10%', label: 'ID' }, { w: '11%', label: t('c.code') }, { w: '9%', label: t('c.sector') },
-    { w: '13%', label: t('c.ownerName') }, { w: '8%', label: t('c.ownership') },
+    { w: '10%', label: 'ID' }, { w: '13%', label: t('c.code') }, { w: '10%', label: t('c.sector') },
+    { w: '15%', label: t('c.ownerName') }, { w: '8%', label: t('c.ownership') },
     { w: '6%', label: t('F.land'), align: 'right' },
-    { w: '8%', label: t('dv.col.plan') }, { w: '8%', label: t('dv.col.pic') },
-    { w: '8%', label: t('dv.col.result') }, { w: '8%', label: t('dv.col.done') },
-    { w: '11%', label: t('dv.col.proof') },
+    { w: '11%', label: t('dv.col.sdate') }, { w: '8%', label: t('dv.col.pic') },
+    { w: '7%', label: t('dv.col.result') },
+    { w: '12%', label: t('dv.col.photo') },
   ];
   const p = paginate('validation', rows, 12);
   const body = p.slice.map((r) => `<tr data-entity="validation" data-id="${esc(r.a.asset_id)}">
@@ -3561,25 +3580,24 @@ function viewValidationCom() {
       <td><div class="oname">${esc(r.name || '—')}</div><div class="osub">${esc(r.a.blok || '')} ${esc(r.a.nomor || '')}</div></td>
       <td>${ownChip(r.a.ownership)}</td>
       <td class="num">${r.a.land === '' || r.a.land == null ? '—' : fmtArea(r.a.land)}</td>
-      <td class="date">${esc(fmtDate(r.plan))}</td>
-      <td>${esc(r.rec.pic || '—')}</td>
+      <td class="date">${r.date ? esc(fmtDate(r.date)) + '<div class="osub" style="font-size:10px">' + esc(t('dv.date.' + r.dateK)) + '</div>' : '—'}</td>
+      <td>${esc(r.pic || '—')}</td>
       <td>${valChip(r.rec.outcome || 'pending')}</td>
-      <td>${valBar(r.score)}</td>
-      <td>${fmtInt(r.ph || 0)}${r.upd ? ' · ' + esc(fmtDate(r.upd)) : ''}</td></tr>`).join('') || emptyRow(cols.length);
+      <td class="num">${r.shots ? fmtInt(r.shots) : '—'}</td></tr>`).join('') || emptyRow(cols.length);
 
   el('view').innerHTML = dvSegTabs('com') + `<div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div>${esc(t('dv.noteCom'))}</div></div>
   <div class="dv-kpis">
     ${kpiCard(t('dv.kpi.queue'), fmtInt(queued), t('dv.kpi.queueFoot'), '')}
     ${kpiCard(t('dv.kpi.scheduled'), fmtInt(sched), t('dv.kpi.scheduledFoot'), '')}
     ${kpiCard(t('dv.kpi.surveyed'), fmtInt(marked), t('dv.kpi.surveyedFoot'), 't')}
-    ${kpiCard(t('dv.kpi.avg'), pct(avg, 0), t('dv.kpi.avgFoot', { n: fmtInt(at100) }), 'r')}
+    ${kpiCard(t('dv.kpi.photo'), fmtInt(shotTotal), fmtInt(shotUnits) + ' ' + t('dv.kpi.photoFoot'), 't')}
   </div>
   <div class="card flat">
     <div class="toolbar">
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input data-q="validation" placeholder="${esc(t('c.search'))}" value="${esc(f.q || '')}"></div>
       <select data-sel="validation" data-f="ownership"><option value="">${esc(t('c.ownership'))}: ${esc(t('c.all'))}</option>${['Owner', 'GBC', 'Belum BAST'].map((s) => `<option value="${s}" ${f.ownership === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
       <select data-sel="validation" data-f="outcome"><option value="">${esc(t('dv.outcome'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.voutcome).map((k) => `<option value="${k}" ${f.outcome === k ? 'selected' : ''}>${esc(E('voutcome', k))}</option>`).join('')}</select>
-      <select data-sel="validation" data-f="comp"><option value="">${esc(t('dv.col.comp'))}: ${esc(t('c.all'))}</option><option value="zero" ${f.comp === 'zero' ? 'selected' : ''}>0%</option><option value="part" ${f.comp === 'part' ? 'selected' : ''}>1–99%</option><option value="done" ${f.comp === 'done' ? 'selected' : ''}>100%</option></select>
+      <select data-sel="validation" data-f="shots"><option value="">${esc(t('dv.col.photo'))}: ${esc(t('c.all'))}</option><option value="yes" ${f.shots === 'yes' ? 'selected' : ''}>${esc(t('dv.f.withPhotos'))}</option><option value="no" ${f.shots === 'no' ? 'selected' : ''}>${esc(t('dv.f.noPhotos'))}</option></select>
       <span class="count">${fmtInt(rows.length)} ${esc(t('c.total'))}</span>
     </div>
     ${tableHtml(cols, body, p.pager, 1180)}
@@ -3709,6 +3727,7 @@ function valDrawer(assetId) {
   const rec = STATE.validations.find((v) => v.asset_id === assetId);
   if (!a || !rec) return;
   const isCom = rec.seg === 'com';
+  if (isCom) return valDrawerCom(a, rec);
   const keepScroll = el('drawerBody') ? el('drawerBody').scrollTop : 0;
   const o = isCom ? (STATE.owners.find((x) => x.name === (a.ownerName || '')) || null) : (STATE.owners.find((x) => x.id === a.owner_id) || null);
   const s = valScore(rec);
@@ -3754,6 +3773,80 @@ function valDrawer(assetId) {
   paintPhotos(assetId);
 }
 
+/* The commercial queue is a read-only view of the field survey plus four editable queue
+   fields. Nothing is recomputed here: the date, the answers and the photographs all come
+   from the same records the Commercial register draws, so the two pages cannot disagree. */
+function valDrawerCom(a, rec) {
+  const aid = a.asset_id;
+  const shots = (typeof COMM_PHOTOS !== 'undefined' && COMM_PHOTOS[aid]) ? COMM_PHOTOS[aid] : [];
+  const seen = (a.srvStatus === 'Yes' || a.srvStatus === 'No') ? (a.srvVerified || rec.checkedAt || '') : '';
+  const date = seen || rec.plannedDate || a.srvPlan || '';
+  const kind = seen ? (a.srvStatus === 'No' ? t('dv.date.attempted') : t('dv.date.actual')) : (date ? t('dv.date.planned') : '');
+  const rows = [
+    ['c.srv.status', a.srvStatus === 'No' ? 'No — ' + t('c.srv.notDone') : (a.srvStatus || '')],
+    ['c.srv.avail', a.srvAvail], ['c.srv.intent', a.srvIntent], ['c.srv.cond', a.srvCond],
+    ['c.srv.floors', String(a.srvFloors == null ? '' : a.srvFloors).replace(/\.0$/, '')],
+    ['c.srv.price', Number(a.srvPriceLo) ? 'Rp ' + fmtInt(Number(a.srvPriceLo)) + (Number(a.srvPriceHi) > Number(a.srvPriceLo) ? ' – ' + fmtInt(Number(a.srvPriceHi)) : '') + ' ' + t('c.srv.perYear') : (a.srvPrice || '')],
+    ['c.srv.sc', a.srvSc],
+  ].filter((x) => String(x[1] == null ? '' : x[1]).trim());
+  const kv = rows.map((r) => '<div style="display:flex;justify-content:space-between;gap:18px;padding:6px 0;border-bottom:1px solid #EEEDE7;font-size:12.5px">'
+    + '<span style="color:var(--muted);flex:0 0 auto">' + esc(t(r[0])) + '</span>'
+    + '<b style="font-weight:600;text-align:right">' + esc(r[1]) + '</b></div>').join('');
+  const body = `<div data-vdrawer="${esc(aid)}">
+    <div class="card flat" style="border:1px solid var(--line);padding:12px 16px 8px">
+      <div class="card-head" style="padding:0 0 10px"><h3>${esc(t('c.srv.section'))}</h3>
+        <span class="hint">${date ? esc(fmtDate(date)) + (kind ? ' · ' + esc(kind) : '') : '—'}</span></div>
+      ${kv}
+      <div class="hint" style="margin-top:9px;font-size:11px;color:var(--muted)">${esc(t('dv.com.fromForm'))}</div>
+    </div>
+    ${shots.length ? `<div class="card flat" style="margin-top:14px;border:1px solid var(--line);padding:12px 16px 14px">
+      <div class="card-head" style="padding:0 0 8px"><h3>${esc(t('c.srv.all'))}</h3><span class="hint">${shots.length} ${esc(t('c.srv.photos'))}</span></div>
+      <div class="srv-grid">${shots.map((sp, k) => `<figure class="srv-cell"><img class="srv-thumb" src="${sp.u}" alt="${esc(sp.f)}" data-aid="${esc(aid)}" data-k="${k}" title="${esc(sp.f)}"><figcaption>${k + 1} · ${sp.w}×${sp.h}</figcaption></figure>`).join('')}</div>
+      <div class="hint" style="margin-top:9px;font-size:11px;color:var(--muted)">${esc(t('c.srv.zoomHint'))}</div>
+    </div>` : `<div class="hint" style="margin-top:12px">${esc(t('dv.noPhoto'))}</div>`}
+    <div class="fgrid" style="margin-top:18px">
+      <div class="formsec">${esc(t('dv.com.edit'))}</div>
+      <div class="field"><label>${esc(t('dv.col.sdate'))}</label><input data-vcore="checkedAt" type="date" value="${esc(date)}"><div class="help">${esc(t('dv.com.dateHelp'))}</div></div>
+      <div class="field"><label>${esc(t('dv.pic'))}</label><input data-vcore="pic" type="text" value="${esc(a.srvPic || rec.pic || '')}"></div>
+      <div class="field"><label>${esc(t('dv.outcome'))}</label><select data-vcore="outcome"><option value="">${esc(t('c.select'))}</option>${Object.keys(ENUM.voutcome).map((k) => `<option value="${k}" ${(rec.outcome || 'pending') === k ? 'selected' : ''}>${esc(E('voutcome', k))}</option>`).join('')}</select></div>
+      <div class="field full"><label>${esc(t('dv.findings'))}</label><textarea data-vcore="findings">${esc(a.srvNotes || rec.findings || '')}</textarea><div class="help">${esc(t('dv.com.editHelp'))}</div></div>
+    </div>
+  </div>`;
+  openDrawer(t('nav.validation') + ' · ' + aid, (a.ownerName || a.sector || '—') + ' · ' + (a.code || ''), body,
+    '<button class="btn" data-close="1">' + esc(t('c.close')) + '</button><button class="btn primary" data-vsave="' + esc(aid) + '">' + esc(t('c.save')) + '</button>');
+}
+
+/* One date field, two meanings: a Surveyed result makes it the actual visit date,
+   anything else makes it the planned date. The same value is written back into the
+   commercial record, so the Survey results tab shows the identical date. */
+function saveValidationCom(assetId) {
+  const rec = STATE.validations.find((v) => v.asset_id === assetId);
+  const a = (STATE.commercial || []).find((x) => x.asset_id === assetId);
+  if (!rec) return;
+  captureValInputs(rec);
+  const today = new Date().toISOString().slice(0, 10);
+  const d = String(rec.checkedAt || '').trim();
+  if (rec.outcome === 'surveyed') {
+    rec.checkedAt = d || today;
+    rec.plannedDate = '';
+    if (a) { a.srvStatus = 'Yes'; a.srvVerified = rec.checkedAt; a.srvPlan = ''; }
+  } else {
+    rec.plannedDate = d;
+    rec.checkedAt = '';
+    if (a && d) { a.srvPlan = d; if (a.srvStatus === 'Yes') a.srvStatus = ''; }
+  }
+  rec.updatedAt = today;
+  if (a) {
+    if (rec.pic) a.srvPic = rec.pic;
+    if (rec.findings) a.srvNotes = rec.findings;
+  }
+  applySurvey(STATE);
+  save();
+  closeDrawer();
+  renderView();
+  toast(t('dv.saved'));
+}
+
 /* read the open drawer back into the record, so a photo upload or delete does not
    throw away field edits that have not been saved yet */
 function captureValInputs(rec) {
@@ -3791,6 +3884,7 @@ function openValidation(assetId) {
 
 function saveValidation(assetId) {
   const rec = STATE.validations.find((v) => v.asset_id === assetId);
+  if (rec && rec.seg === 'com') return saveValidationCom(assetId);
   const a = STATE.assets.find((x) => x.asset_id === assetId) || (STATE.commercial || []).find((x) => x.asset_id === assetId);
   if (!rec || !a) return;
   captureValInputs(rec);
