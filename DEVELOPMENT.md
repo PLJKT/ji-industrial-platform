@@ -464,9 +464,27 @@ Four changes landed together; all of them are visible on Overview as new or re-s
    `ImageOps.exif_transpose` applied first, because the phone's portrait shots were coming out
    sideways. `COMM_PHOTOS` holds 58 entries, 1.82 MB. `LS_KEY` moved to `ji_platform_v18`.
 
+9. **All survey photographs embedded.** `COMM_PHOTOS` now holds every attributed frame, not one
+   cover: 58 keys → ordered arrays, 266 frames in total, the cover first and the folder's remaining
+   frames in filename order. Same pipeline as the covers — `ImageOps.exif_transpose`, `thumbnail`
+   to a 480 px long edge (never cropped), JPEG quality 70, `optimize`, progressive — 8.04 MB of
+   JPEG, 11.3 MB as base64, about 31 KB a frame. The drawer keeps the *Cover photograph* card and
+   adds an *All photographs* card: a three-column grid, each cell numbered with its pixel size,
+   either image toggling `.zoom` for a full-screen view (the toggle clears any other zoomed frame
+   first, so two images cannot stack). New CSS `.srv-grid` / `.srv-thumb` / `.srv-cell`; new i18n
+   key `c.srv.all` (All photographs / Semua foto). Page size 3.09 MB → 11.4 MB, still far inside
+   the GitHub Pages 1 GB published-site limit, so no paid tier is needed. `localStorage` unchanged
+   (570 KB): the photographs are file constants. Verification before release: 58 units, 266 frames,
+   every unit's frame count equals its `photos` field, every first frame equals the previously
+   approved cover, every payload decodes to a JPEG ≤480 px, no file sits outside its own folder,
+   12 random frames recomputed byte-for-byte from the originals matched, and 0 frames repeat inside
+   a single unit. 39 files in 20 groups are byte-identical across neighbouring plots (the same
+   entrance or access-road frame saved into each adjacent folder); they are kept where the folder
+   put them, so `Pics` still equals the folder count.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
 condition A), 73 with a planned visit date, 2 visited but not completed, and 266 photographs on 58
-plots with 58 covers; owners 171; validation 330 (188 + 142) split 67 surveyed / 73 scheduled /
-190 pending; service revenue Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82 clauses in
-7 parts.
+plots, all 266 embedded at 480 px; owners 171; validation 330 (188 + 142) split 67 surveyed / 73
+scheduled / 190 pending; service revenue Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82
+clauses in 7 parts.

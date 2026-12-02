@@ -313,15 +313,20 @@ source register and the answers can be read side by side instead of overwriting 
   what its six exterior frames are. Photograph dates and coordinates were taken from the on-image
   GPS Map Camera watermark where present; the WhatsApp copies carry no EXIF, so no date or
   coordinate was invented for them.
-- **One cover per plot, inside the file.** Each of the 58 plots also carries a single 480 px
-  cover photograph — a 480 px long-edge JPEG at quality 72, about 32 KB, 1.82 MB for the set —
-  held in the `COMM_PHOTOS` constant and shown in the drawer's *Cover photograph* card; clicking
-  it opens the same image full-screen. The constant sits outside `seedData()`, so the covers never
-  enter `localStorage` and cannot push the register towards the 5 MB quota. Cover choice is visual,
-  not automatic: all 58 folders were reviewed frame by frame on 1 Dec 2026 and the façade shot
-  picked for each, never an interior, a car park or a street-only frame. EXIF orientation is
-  applied before drawing, so the phone's portrait shots stand upright. Original photographs are
-  never copied into the page — the originals stay in `Comercial Land Survey` on the Box backup.
+- **All 266 photographs, inside the file.** Every frame that belongs to a plot is embedded — a
+  480 px long-edge JPEG at quality 70, about 31 KB each, 8.04 MB of JPEG (11.3 MB as base64) for
+  the full set — held in the `COMM_PHOTOS` constant as an ordered list per plot: the first entry is
+  the cover, the rest follow the folder's filename order. The drawer shows the *Cover photograph*
+  card first, then an *All photographs* grid of three columns, each frame numbered with its pixel
+  size; clicking the cover or any thumbnail opens that frame full-screen. The constant sits outside
+  `seedData()`, so photographs never enter `localStorage` and cannot push the register towards the
+  5 MB quota. The page as a whole is 11.4 MB. Cover choice is visual, not automatic: all 58 folders
+  were reviewed frame by frame on 1 Dec 2026 and the façade shot picked for each, never an interior,
+  a car park or a street-only frame. EXIF orientation is applied before drawing, so the phone's
+  portrait shots stand upright. Frames that are byte-identical across neighbouring plots — 39 files
+  in 20 groups, the same entrance or access-road shot saved into each adjacent folder — are left
+  where the folder put them rather than deleted, so *Pics* still equals the folder count. Only these
+  480 px derivatives are embedded; the originals stay in `Comercial Land Survey` on the Box backup.
 - **Rebuild marker.** `LS_KEY` moved to `ji_platform_v18`, so every browser re-seeds once and
   cannot keep the v17 commercial rows with the older photo counts.
 
