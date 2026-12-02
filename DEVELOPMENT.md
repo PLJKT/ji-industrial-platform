@@ -520,6 +520,32 @@ Four changes landed together; all of them are visible on Overview as new or re-s
     changing 0084 from 2027-01-04 to 2027-02-01 moved the Commercial survey row to 2027-02-01 and
     was set back; photo filter returns 58 / 84 / 142 rows; no console errors on the full-site pass.
 
+12. **Both queues on one behaviour; one date format.** The industrial queue was rebuilt to match the
+    commercial one. *Planned survey* became *Survey date* with the same three states (Surveyed and
+    Access blocked are real dates, anything else is the plan), *Completion* and *Done* / *Proof* were
+    dropped, and the fourth KPI became *Visits logged* — rows with a real visit date, currently 0 of
+    188, which is the honest state: no industrial visit has been recorded yet. The photo column went
+    with the upload; the industrial queue has no survey photographs. `VAL_SORTS` lost the two
+    completion keys and gained `dateAsc` / `dateDesc`, so both queues sort by survey date or by the
+    last update, and the default is earliest date first. The industrial drawer moved to
+    `valDrawerInd`: a read-only *Register summary* (owner, estate, block / lot, zone, building type
+    and status, land and building area) plus the same four editable fields as the commercial queue —
+    date, person in charge, result, notes — with no evidence sheet and no upload. `saveValidation`
+    now hands both segments to their own saver; `saveValidationInd` treats Surveyed and Access
+    blocked as real dates (writing `checkedAt`), anything else as the planned date
+    (`plannedDate`), then re-runs `applySurvey` so the register's Survey column follows the result.
+    The old evidence drawer code is left in place but unreachable. Dates are now printed through
+    `fmtDate` on the survey table (`srvPlan`, `srvVerified`), the commercial record drawer and the
+    Survey findings hint, so every page shows *30 Nov 2026* instead of a mix of ISO and long form;
+    the survey table's column widths were rebalanced to 14 / 7 / 9 / 12 / 6 / 11 / 10 / 8 / 10 / 9 / 4
+    = 100 and its minimum width raised to 1180 px so *HOLLYWOOD ARCADE* no longer truncates.
+    Verified: industrial KPIs 188 / 0 / 0 / 0, columns ID / Block / Owner / Zone / Land / Survey date
+    / PIC / Result / Register / Updated summing to 100, dated filter 0 / undated 188; setting row
+    0001 to 2027-03-01 with result Scheduled wrote `plannedDate` and rendered *01 Mar 2027 · planned*,
+    then returned to Pending; the commercial survey tab reads *04 Jan 2027*; the commercial queue
+    still reads 75 / 73 / 67 / 266 with 67 actual + 2 attempted + 73 planned; full-site pass and both
+    queue passes with no console errors.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
 condition A), 73 with a planned visit date, 2 visited but not completed, and 266 photographs on 58

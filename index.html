@@ -529,9 +529,9 @@ const STR = {
   'v.dashboard.title': ['System data snapshot', 'Snapshot data sistem'],
   'v.dashboard.sub': ['Every register, validation queue, estate rule and service invoice in one view, computed live from the stored state.', 'Setiap register, antrean validasi, aturan kawasan, dan tagihan layanan dalam satu tampilan, dihitung langsung dari data tersimpan.'],
   'v.validation.title': ['Data validation', 'Validasi data'],
-  'v.validation.sub': ['Two queues, one fieldwork record: the real or planned visit date, who went, the result, and the photographs held for that plot. The commercial queue reads straight from the survey form, so it matches the Commercial register and its Survey results tab.', 'Dua antrean, satu catatan lapangan: tanggal kunjungan nyata atau rencana, siapa yang pergi, hasilnya, dan foto yang tersimpan untuk kavling tersebut. Antrean komersial dibaca langsung dari formulir survei, sehingga sama dengan register komersial dan tab hasil surveinya.'],
+  'v.validation.sub': ['Two queues with one behaviour: every row carries the real or planned visit date, who went, the result and the photographs held for it. The commercial queue reads the field survey form, the industrial queue reads the register. Saving a date, a person or a result writes it back, so no two pages disagree.', 'Dua antrean dengan satu perilaku: setiap baris memuat tanggal kunjungan nyata atau rencana, siapa yang pergi, hasilnya, dan foto yang tersimpan. Antrean komersial dibaca dari formulir survei lapangan, antrean industri dari register. Menyimpan tanggal, petugas, atau hasil akan menulisnya kembali, sehingga tidak ada dua halaman yang berbeda.'],
 
-  'dv.note': ['Every asset queued here comes from the register automatically, and the register\'s Survey column is read back from this page: it reads Yes only when the result below is Surveyed. Completion = 50% evidence coverage + 30% schedule and result + 20% photo proof.', 'Setiap aset di antrean ini berasal dari register secara otomatis, dan kolom Survey pada register dibaca kembali dari halaman ini: Yes hanya bila hasil di bawah adalah Surveyed. Penyelesaian = 50% cakupan bukti + 30% jadwal dan hasil + 20% bukti foto.'],
+  'dv.note': ['Every asset queued here comes from the register automatically, and the register\'s Survey column is read back from this page: it reads Yes only when the result is Surveyed. The date is the real visit when one was paid and the planned date otherwise, and no completion score is shown — the queue reports what happened, not how full a form is.', 'Setiap aset di antrean ini berasal dari register secara otomatis, dan kolom Survey pada register dibaca kembali dari halaman ini: Yes hanya bila hasilnya Surveyed. Tanggal adalah kunjungan nyata bila sudah terjadi, jika tidak tanggal rencana, dan tidak ada skor penyelesaian — antrean melaporkan apa yang terjadi, bukan seberapa penuh formulirnya.'],
   'dv.kpi.queue': ['In queue', 'Dalam antrean'],
   'dv.kpi.queueFoot': ['not yet surveyed in the register', 'belum disurvei pada register'],
   'dv.kpi.scheduled': ['Scheduled', 'Sudah dijadwalkan'],
@@ -540,6 +540,17 @@ const STR = {
   'dv.kpi.surveyedFoot': ['marked Surveyed so far', 'ditandai Surveyed sejauh ini'],
   'dv.kpi.avg': ['Average completion', 'Rata-rata penyelesaian'],
   'dv.kpi.avgFoot': ['rows already at 100%', 'baris sudah 100%'],
+  'dv.kpi.visits': ['Visits logged', 'Kunjungan tercatat'],
+  'dv.kpi.visitsFoot': ['rows with a real visit date', 'baris dengan tanggal kunjungan nyata'],
+  'dv.f.date': ['Survey date', 'Tanggal survei'],
+  'dv.f.dated': ['Dated', 'Bertanggal'],
+  'dv.f.undated': ['Not dated', 'Tanpa tanggal'],
+  'dv.date.visit': ['actual visit', 'kunjungan nyata'],
+  'dv.ind.section': ['Register summary', 'Ringkasan register'],
+  'dv.ind.fromReg': ['Read from the register. The queue only adds the visit date, the person in charge, the result and the note.',
+    'Dibaca dari register. Antrean hanya menambahkan tanggal kunjungan, penanggung jawab, hasil, dan catatan.'],
+  's.dateAsc': ['Survey date, earliest first', 'Tanggal survei, paling awal'],
+  's.dateDesc': ['Survey date, latest first', 'Tanggal survei, paling akhir'],
   'dv.f.result': ['Result', 'Hasil'],
   'dv.f.comp': ['Completion', 'Penyelesaian'],
   'dv.f.withPhotos': ['With photos', 'Ada foto'],
@@ -1947,13 +1958,13 @@ function commercialDetailExtra(rec) {
     ['c.srv.priceRaw', rec.srvPrice],
     ['c.srv.sc', rec.srvSc],
     ['c.srv.pic', rec.srvPic], ['c.srv.status', rec.srvStatus === 'No' ? 'No — ' + t('c.srv.notDone') : rec.srvStatus],
-    ['c.srv.plan', rec.srvPlan], ['c.srv.verified', rec.srvVerified],
+    ['c.srv.plan', rec.srvPlan ? fmtDate(rec.srvPlan) : ''], ['c.srv.verified', rec.srvVerified ? fmtDate(rec.srvVerified) : ''],
     ['c.srv.photos', rec.photos ? String(rec.photos) : ''],
   ].filter((x) => String(x[1] == null ? '' : x[1]).trim() && !(x[0] === 'c.srv.priceRaw' && Number(rec.srvPriceLo))).filter((x) => String(x[1] == null ? '' : x[1]).trim());
   if (srvRows.length) {
     html += '<div class="card flat" style="margin-top:16px;border:1px solid var(--line)">'
       + '<div class="card-head" style="padding:14px 16px 0"><h3>' + esc(t('c.srv.section')) + '</h3>'
-      + '<span class="hint">' + esc(rec.srvVerified || rec.srvPlan || t('c.srv.date')) + '</span></div>'
+      + '<span class="hint">' + esc(fmtDate(rec.srvVerified || rec.srvPlan) === '—' ? t('c.srv.date') : fmtDate(rec.srvVerified || rec.srvPlan)) + '</span></div>'
       + '<div style="padding:6px 16px 14px"><dl class="kv">'
       + srvRows.map((x) => '<dt>' + esc(t(x[0])) + '</dt><dd>' + esc(x[1]) + '</dd>').join('')
       + '</dl></div></div>';
@@ -2010,10 +2021,10 @@ function commSurveyHtml(all, f) {
   const dash = (v) => { const x = String(v == null ? '' : v).trim(); return x ? esc(x) : '—'; };
   const cols = [
     { w: '14%', label: t('c.srv.plot') }, { w: '7%', label: t('c.srv.cond') },
-    { w: '11%', label: t('c.srv.avail') }, { w: '12%', label: t('c.srv.intent') },
-    { w: '6%', label: t('c.srv.floors') }, { w: '12%', label: t('c.srv.price') },
-    { w: '11%', label: t('c.srv.sc') }, { w: '8%', label: t('c.srv.power') },
-    { w: '8%', label: t('c.srv.plan') }, { w: '7%', label: t('c.srv.verified') },
+    { w: '9%', label: t('c.srv.avail') }, { w: '12%', label: t('c.srv.intent') },
+    { w: '6%', label: t('c.srv.floors') }, { w: '11%', label: t('c.srv.price') },
+    { w: '10%', label: t('c.srv.sc') }, { w: '8%', label: t('c.srv.power') },
+    { w: '10%', label: t('c.srv.plan') }, { w: '9%', label: t('c.srv.verified') },
     { w: '4%', label: t('c.srv.pics') },
   ];
   const body = rows.map((c) => {
@@ -2028,8 +2039,8 @@ function commSurveyHtml(all, f) {
       <td>${dash(c.srvCond)}</td><td>${dash(c.srvAvail)}</td><td>${dash(c.srvIntent)}</td>
       <td class="num">${dash(String(c.srvFloors || '').replace(/\.0$/, ''))}</td><td>${dash(tidy(c.srvPrice, 34))}</td>
       <td>${dash(tidy(c.srvSc, 30))}</td><td>${dash(c.srvPower)}</td>
-      <td class="mono">${dash(c.srvPlan)}</td>
-      <td class="mono" style="font-size:10.5px;white-space:nowrap">${dash(c.srvVerified)}${c.srvStatus === 'No' ? '<div class="osub">No</div>' : ''}</td>
+      <td class="mono">${fmtDate(c.srvPlan)}</td>
+      <td class="mono" style="font-size:10.5px;white-space:nowrap">${fmtDate(c.srvVerified)}${c.srvStatus === 'No' ? '<div class="osub">No</div>' : ''}</td>
       <td class="num">${fmtInt(c.photos || 0)}</td></tr>`;
   }).join('') || emptyRow(cols.length);
   return `<div class="dv-kpis" style="margin-top:0">
@@ -2046,7 +2057,7 @@ function commSurveyHtml(all, f) {
         <select data-sel="commercial" data-f="srvAvail"><option value="">${esc(t('c.srv.avail'))}: ${esc(t('c.all'))}</option>${['Kosong', 'Sedang Digunakan', 'Disewakan'].map((x) => `<option value="${esc(x)}" ${favail === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
         <span class="count" style="margin-left:auto;font-size:11.5px;color:var(--muted)">${fmtInt(rows.length)} / ${fmtInt(all.length)}</span>
       </div>
-      ${tableHtml(cols, body, '', 1100)}
+      ${tableHtml(cols, body, '', 1180)}
     </div>`;
 }
 
@@ -2180,7 +2191,7 @@ function viewServices() {
     </div>
     <div class="sec-head" style="margin-top:0"><p>${esc(t('s.descRates'))}</p></div>
     <div class="card flat"><div class="toolbar"><span class="count">${fmtInt(items.length)} ${esc(t('s.col.item'))} · ${esc(t('s.fxLine', { fx: fmtInt(SERVICE_FX) }))}</span></div>
-      ${tableHtml(cols, body, '', 1100)}</div>
+      ${tableHtml(cols, body, '', 1180)}</div>
     <div class="card flat" style="margin-top:16px">
       <div class="card-head" style="padding:16px 20px 0"><h3>${esc(t('s.matrix'))}</h3><span class="hint">${esc(t('s.matrixNote'))}</span></div>
       <div style="padding:8px 0 6px">${tableHtml(mCols, mRows, '', 900)}</div>
@@ -3509,9 +3520,8 @@ function regHint(k, a) {
 }
 
 const VAL_SORTS = {
-  compAsc: (a, b) => a.score - b.score,
-  compDesc: (a, b) => b.score - a.score,
-  planAsc: (a, b) => String(a.plan || '9999-12-31').localeCompare(String(b.plan || '9999-12-31')),
+  dateAsc: (a, b) => String(a.date || '9999-12-31').localeCompare(String(b.date || '9999-12-31')),
+  dateDesc: (a, b) => String(b.date || '0000-00-00').localeCompare(String(a.date || '0000-00-00')),
   updatedDesc: (a, b) => String(b.upd || '').localeCompare(String(a.upd || '')),
 };
 
@@ -3556,8 +3566,8 @@ function viewValidationCom() {
   rows = applyBounds(rows, f, (r, fl) => (fl === 'land' ? r.a.land : r[fl]));
   const q = (f.q || '').toLowerCase().trim();
   if (q) rows = rows.filter((r) => [r.a.asset_id, r.a.code, r.a.sector, r.name, r.a.blok, r.plan, r.rec.pic, r.rec.findings].some((x) => String(x == null ? '' : x).toLowerCase().includes(q)));
-  const sortKey = f.sort || 'compAsc';
-  rows = rows.slice().sort(VAL_SORTS[sortKey] || VAL_SORTS.compAsc);
+  const sortKey = f.sort || 'dateAsc';
+  rows = rows.slice().sort(VAL_SORTS[sortKey] || VAL_SORTS.dateAsc);
 
   const queued = all.filter((r) => r.a.survey !== 'yes').length;
   const sched = all.filter((r) => r.plan).length;
@@ -3614,35 +3624,36 @@ function viewValidation() {
   const all = STATE.validations.filter((v) => assetMap.has(v.asset_id)).map((v) => {
     const a = assetMap.get(v.asset_id);
     const o = ownerMap.get(a.owner_id) || null;
-    return { rec: v, a, o, name: o ? o.name : '', score: valScore(v).total, plan: v.plannedDate || '', ph: (v.photos || []).length, upd: v.updatedAt || '' };
+    /* Same three date states as the commercial queue: a completed visit shows the real
+       date, a blocked visit shows the attempted date, a future visit shows the plan. */
+    const dateK = v.outcome === 'surveyed' ? 'actual' : v.outcome === 'blocked' ? 'attempted' : (v.plannedDate ? 'planned' : '');
+    const date = dateK === 'planned' ? v.plannedDate : (v.checkedAt || v.plannedDate || '');
+    return { rec: v, a, o, name: o ? o.name : '', date: date || '', dateK, upd: v.updatedAt || '' };
   });
   const f = FILTER.validation || {};
   let rows = all;
   if (f.zone) rows = rows.filter((r) => r.a.zone === f.zone);
   if (f.btype) rows = rows.filter((r) => r.a.btype === f.btype);
   if (f.outcome) rows = rows.filter((r) => (r.rec.outcome || 'pending') === f.outcome);
-  if (f.comp === 'zero') rows = rows.filter((r) => r.score === 0);
-  else if (f.comp === 'done') rows = rows.filter((r) => r.score >= 100);
-  if (f.comp === 'part') rows = rows.filter((r) => r.score > 0 && r.score < 100);
+  if (f.date === 'yes') rows = rows.filter((r) => r.date);
+  else if (f.date === 'no') rows = rows.filter((r) => !r.date);
   rows = applyBounds(rows, f, (r, fl) => (fl === 'land' ? r.a.land : r[fl]));
   const q = (f.q || '').toLowerCase().trim();
-  if (q) rows = rows.filter((r) => [r.a.asset_id, r.name, r.a.blok, r.a.zone, r.plan, r.rec.pic, r.rec.findings].some((x) => String(x == null ? '' : x).toLowerCase().includes(q)));
-  const sortKey = f.sort || 'compAsc';
-  rows = rows.slice().sort(VAL_SORTS[sortKey] || VAL_SORTS.compAsc);
+  if (q) rows = rows.filter((r) => [r.a.asset_id, r.name, r.a.blok, r.a.zone, r.date, r.rec.pic, r.rec.findings].some((x) => String(x == null ? '' : x).toLowerCase().includes(q)));
+  const sortKey = f.sort || 'dateAsc';
+  rows = rows.slice().sort(VAL_SORTS[sortKey] || VAL_SORTS.dateAsc);
 
   const queued = all.filter((r) => r.a.survey !== 'yes').length;
-  const sched = all.filter((r) => r.plan).length;
+  const sched = all.filter((r) => r.dateK === 'planned').length;
   const marked = all.filter((r) => r.rec.outcome === 'surveyed').length;
-  const avg = all.length ? Math.round(all.reduce((s, r) => s + r.score, 0) / all.length) : 0;
-  const at100 = all.filter((r) => r.score >= 100).length;
+  const visits = all.filter((r) => r.dateK === 'actual' || r.dateK === 'attempted').length;
 
   const cols = [
-    { w: '11%', label: 'ID' }, { w: '6%', label: t('F.blok') }, { w: '15%', label: t('F.name') },
-    { w: '5%', label: t('F.zone') }, { w: '6%', label: t('F.land'), align: 'right' },
-    { w: '8%', label: t('dv.col.plan') },
-    { w: '10%', label: t('dv.col.pic') }, { w: '9%', label: t('dv.col.result') },
-    { w: '11%', label: t('dv.col.comp') }, { w: '6%', label: t('dv.col.photo'), align: 'right' },
-    { w: '7%', label: t('dv.col.updated') }, { w: '6%', label: t('dv.col.reg') },
+    { w: '11%', label: 'ID' }, { w: '11%', label: t('F.blok') }, { w: '16%', label: t('F.name') },
+    { w: '6%', label: t('F.zone') }, { w: '7%', label: t('F.land'), align: 'right' },
+    { w: '12%', label: t('dv.col.sdate') }, { w: '9%', label: t('dv.col.pic') },
+    { w: '10%', label: t('dv.col.result') },
+    { w: '7%', label: t('dv.col.reg') }, { w: '11%', label: t('dv.col.updated') },
   ];
   const p = paginate('validation', rows, 12);
   const body = p.slice.map((r) => `<tr data-entity="validation" data-id="${esc(r.a.asset_id)}">
@@ -3650,13 +3661,11 @@ function viewValidation() {
       <td><div class="oname">${esc(r.name || '—')}</div><div class="osub">${esc(r.a.owner_id || '—')}</div></td>
       <td class="mono">${esc(r.a.zone ? E('zone', r.a.zone) : '—')}</td>
       <td class="num">${fmtArea(r.a.land)}</td>
-      <td class="date">${esc(fmtDate(r.plan))}</td>
+      <td class="date">${r.date ? esc(fmtDate(r.date)) + '<div class="osub">' + esc(t(r.dateK === 'actual' ? 'dv.date.visit' : 'dv.date.' + r.dateK)) + '</div>' : '—'}</td>
       <td>${esc(r.rec.pic || '—')}</td>
       <td>${valChip(r.rec.outcome || 'pending')}</td>
-      <td>${valBar(r.score)}</td>
-      <td class="num">${r.ph ? fmtInt(r.ph) : '—'}</td>
-      <td class="date">${esc(r.upd ? fmtDate(r.upd) : '—')}</td>
-      <td>${chipFor('yesno', r.a.survey === 'yes' ? 'yes' : 'no')}</td></tr>`).join('') || emptyRow(cols.length);
+      <td>${chipFor('yesno', r.a.survey === 'yes' ? 'yes' : 'no')}</td>
+      <td class="date">${esc(r.upd ? fmtDate(r.upd) : '—')}</td></tr>`).join('') || emptyRow(cols.length);
 
   el('view').innerHTML = dvSegTabs('ind') + `<div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div>${esc(t('dv.note'))}</div></div>
   ${termLine(['fieldverify', 'survey', 'zone', 'btype'])}
@@ -3664,7 +3673,7 @@ function viewValidation() {
     ${kpiCard(t('dv.kpi.queue'), fmtInt(queued), t('dv.kpi.queueFoot'), '')}
     ${kpiCard(t('dv.kpi.scheduled'), fmtInt(sched), t('dv.kpi.scheduledFoot'), '')}
     ${kpiCard(t('dv.kpi.surveyed'), fmtInt(marked), t('dv.kpi.surveyedFoot'), 't')}
-    ${kpiCard(t('dv.kpi.avg'), pct(avg, 0), t('dv.kpi.avgFoot', { n: fmtInt(at100) }), 'r')}
+    ${kpiCard(t('dv.kpi.visits'), fmtInt(visits), t('dv.kpi.visitsFoot'), 'r')}
   </div>
   <div class="card flat">
     <div class="toolbar">
@@ -3678,8 +3687,8 @@ function viewValidation() {
       </div>
       <select data-sel="validation" data-f="zone"><option value="">${esc(t('a.filterZone'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.zone).map((s) => `<option value="${s}" ${f.zone === s ? 'selected' : ''}>${esc(E('zone', s))}</option>`).join('')}</select>
       <select data-sel="validation" data-f="btype"><option value="">${esc(t('a.filterType'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.btype).map((s) => `<option value="${s}" ${f.btype === s ? 'selected' : ''}>${esc(E('btype', s))}</option>`).join('')}</select>
+      <select data-sel="validation" data-f="date"><option value="">${esc(t('dv.f.date'))}: ${esc(t('c.all'))}</option><option value="yes" ${f.date === 'yes' ? 'selected' : ''}>${esc(t('dv.f.dated'))}</option><option value="no" ${f.date === 'no' ? 'selected' : ''}>${esc(t('dv.f.undated'))}</option></select>
       <select data-sel="validation" data-f="outcome"><option value="">${esc(t('dv.f.result'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.voutcome).map((s) => `<option value="${s}" ${f.outcome === s ? 'selected' : ''}>${esc(E('voutcome', s))}</option>`).join('')}</select>
-      <select data-sel="validation" data-f="comp"><option value="">${esc(t('dv.f.comp'))}: ${esc(t('c.all'))}</option><option value="zero" ${f.comp === 'zero' ? 'selected' : ''}>${esc(t('dv.f.zero'))}</option><option value="part" ${f.comp === 'part' ? 'selected' : ''}>${esc(t('dv.f.part'))}</option><option value="done" ${f.comp === 'done' ? 'selected' : ''}>${esc(t('dv.f.done'))}</option></select>
       <select data-sel="validation" data-f="sort" aria-label="${esc(t('s.label'))}">${Object.keys(VAL_SORTS).map((s) => `<option value="${s}" ${sortKey === s ? 'selected' : ''}>${esc(t('s.label'))}: ${esc(t('s.' + s))}</option>`).join('')}</select>
       <span class="count">${fmtInt(rows.length)} ${esc(t('c.total'))}</span>
     </div>
@@ -3728,6 +3737,8 @@ function valDrawer(assetId) {
   if (!a || !rec) return;
   const isCom = rec.seg === 'com';
   if (isCom) return valDrawerCom(a, rec);
+  return valDrawerInd(a, rec);
+  /* legacy evidence drawer below is no longer reachable */
   const keepScroll = el('drawerBody') ? el('drawerBody').scrollTop : 0;
   const o = isCom ? (STATE.owners.find((x) => x.name === (a.ownerName || '')) || null) : (STATE.owners.find((x) => x.id === a.owner_id) || null);
   const s = valScore(rec);
@@ -3816,6 +3827,69 @@ function valDrawerCom(a, rec) {
     '<button class="btn" data-close="1">' + esc(t('c.close')) + '</button><button class="btn primary" data-vsave="' + esc(aid) + '">' + esc(t('c.save')) + '</button>');
 }
 
+/* The industrial queue works the same way as the commercial one: a read-only summary of
+   what the register already holds, then the four fields a visit actually produces. No
+   evidence sheet and no upload, because nothing is typed twice. */
+function valDrawerInd(a, rec) {
+  const aid = a.asset_id;
+  const dateK = rec.outcome === 'surveyed' ? 'actual' : rec.outcome === 'blocked' ? 'attempted' : (rec.plannedDate ? 'planned' : '');
+  const date = dateK === 'planned' ? rec.plannedDate : (rec.checkedAt || rec.plannedDate || '');
+  const o = STATE.owners.find((x) => x.id === a.owner_id) || null;
+  const rows = [
+    ['F.name', o ? o.name : ''], ['F.kawasan', a.kawasan],
+    ['F.blok', a.blok], ['F.zone', a.zone ? E('zone', a.zone) : ''],
+    ['F.btype', a.btype ? E('btype', a.btype) : ''],
+    ['F.bstatus', a.bstatus ? E('bstatus', a.bstatus) : ''],
+    ['F.land', a.land ? fmtArea(a.land) + ' m²' : ''],
+    ['F.build', a.build ? fmtArea(a.build) + ' m²' : ''],
+  ].filter((x) => String(x[1] == null ? '' : x[1]).trim() && x[1] !== '—');
+  const kv = rows.map((r) => '<div style="display:flex;justify-content:space-between;gap:18px;padding:6px 0;border-bottom:1px solid #EEEDE7;font-size:12.5px">'
+    + '<span style="color:var(--muted);flex:0 0 auto">' + esc(t(r[0])) + '</span>'
+    + '<b style="font-weight:600;text-align:right">' + esc(r[1]) + '</b></div>').join('');
+  const body = `<div data-vdrawer="${esc(aid)}">
+    <div class="card flat" style="border:1px solid var(--line);padding:12px 16px 8px">
+      <div class="card-head" style="padding:0 0 10px"><h3>${esc(t('dv.ind.section'))}</h3>
+        <span class="hint">${date ? esc(fmtDate(date)) + (dateK ? ' · ' + esc(t(dateK === 'actual' ? 'dv.date.visit' : 'dv.date.' + dateK)) : '') : '—'}</span></div>
+      ${kv}
+      <div class="hint" style="margin-top:9px;font-size:11px;color:var(--muted)">${esc(t('dv.ind.fromReg'))}</div>
+    </div>
+    <div class="fgrid" style="margin-top:18px">
+      <div class="formsec">${esc(t('dv.com.edit'))}</div>
+      <div class="field"><label>${esc(t('dv.col.sdate'))}</label><input data-vcore="checkedAt" type="date" value="${esc(date)}"><div class="help">${esc(t('dv.com.dateHelp'))}</div></div>
+      <div class="field"><label>${esc(t('dv.pic'))}</label><input data-vcore="pic" type="text" value="${esc(rec.pic || '')}"></div>
+      <div class="field"><label>${esc(t('dv.outcome'))}</label><select data-vcore="outcome"><option value="">${esc(t('c.select'))}</option>${Object.keys(ENUM.voutcome).map((k) => `<option value="${k}" ${(rec.outcome || 'pending') === k ? 'selected' : ''}>${esc(E('voutcome', k))}</option>`).join('')}</select></div>
+      <div class="field full"><label>${esc(t('dv.findings'))}</label><textarea data-vcore="findings">${esc(rec.findings || '')}</textarea><div class="help">${esc(t('dv.findingsHelp'))}</div></div>
+    </div>
+  </div>`;
+  openDrawer(t('nav.validation') + ' · ' + aid, (o ? o.name : '—') + ' · ' + (a.kawasan || ''), body,
+    '<button class="btn" data-close="1">' + esc(t('c.close')) + '</button><button class="btn primary" data-vsave="' + esc(aid) + '">' + esc(t('c.save')) + '</button>');
+}
+
+/* A completed or blocked visit is a real date; anything else is the plan. The register's
+   derived Survey column is recomputed from the result, so the two pages agree. */
+function saveValidationInd(assetId) {
+  const rec = STATE.validations.find((v) => v.asset_id === assetId);
+  const a = STATE.assets.find((x) => x.asset_id === assetId);
+  if (!rec) return;
+  captureValInputs(rec);
+  const today = new Date().toISOString().slice(0, 10);
+  const d = String(rec.checkedAt || '').trim();
+  if (rec.outcome === 'surveyed' || rec.outcome === 'blocked') {
+    rec.checkedAt = d || today;
+    rec.plannedDate = '';
+    if (rec.outcome === 'surveyed' && a && !a.verified) a.verified = rec.checkedAt;
+  } else {
+    rec.plannedDate = d;
+    rec.checkedAt = '';
+  }
+  rec.updatedAt = today;
+  applySurvey(STATE);
+  save();
+  closeDrawer();
+  renderView();
+  toast(t('dv.saved'));
+}
+
 /* One date field, two meanings: a Surveyed result makes it the actual visit date,
    anything else makes it the planned date. The same value is written back into the
    commercial record, so the Survey results tab shows the identical date. */
@@ -3884,22 +3958,9 @@ function openValidation(assetId) {
 
 function saveValidation(assetId) {
   const rec = STATE.validations.find((v) => v.asset_id === assetId);
-  if (rec && rec.seg === 'com') return saveValidationCom(assetId);
-  const a = STATE.assets.find((x) => x.asset_id === assetId) || (STATE.commercial || []).find((x) => x.asset_id === assetId);
-  if (!rec || !a) return;
-  captureValInputs(rec);
-  const today = new Date().toISOString().slice(0, 10);
-  rec.updatedAt = today;
-  /* the register keeps a single Survey column, and it is derived from this result */
-  if (rec.outcome === 'surveyed') {
-    if (!rec.checkedAt) rec.checkedAt = today;
-    if (!a.verified) a.verified = rec.checkedAt;
-  }
-  applySurvey(STATE);
-  save();
-  closeDrawer();
-  renderView();
-  toast(t('dv.saved'));
+  if (!rec) return;
+  if (rec.seg === 'com') return saveValidationCom(assetId);
+  return saveValidationInd(assetId);
 }
 
 /* live completion while typing, without re-rendering the inputs under the cursor */

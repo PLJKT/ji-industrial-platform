@@ -36,7 +36,7 @@ password before serving the data.
 | Overview | Whole-system data snapshot: eight derived KPIs, a nine-module register table, four comparison charts, and a live attention panel | derived |
 | Industrial registry | One asset-centric register: each vacant plot joins its owner name, business industry, contact, zone, building type, building area, location identification, survey status, motive, ask price, pressure and KYC, plus matched demand | assets, owners, demands |
 | Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey of 30 Nov – 1 Dec 2026 (67 plots answered, queue synced) | commercial |
-| Data validation | Field verification queue for every record not yet surveyed — industrial assets and commercial plots on two separate queues: visit date (actual or planned), person in charge, result and photographs. The industrial queue keeps evidence-in-register-format scoring and compressed JPG uploads; the commercial queue reads the survey form and shows a read-only summary | assets, commercial, validations |
+| Data validation | Field verification queue for every record not yet surveyed — industrial assets and commercial plots on two separate queues: visit date (actual, attempted or planned), person in charge, result and photographs. Both queues are read-only views of what is already recorded — the commercial one of the field survey form, the industrial one of the register — plus the four fields a visit actually produces | assets, commercial, validations |
 | Service revenue | Paid services sold through the one-stop office, and survey leads | deals, leads |
 | ~~Water & waste~~ | Hidden from navigation in this release. The plants / metrics register, efficiency indicator framework and readings view are kept in the code and data for future re-enablement | plants, metrics (retained) |
 | Glossary | Regulatory and technical terms with definitions in both languages | 36 entries |
@@ -408,21 +408,20 @@ surveyed. It is derived from the register, not a second register:
   from the stored results (`applySurvey`): Yes only where a record reads `Surveyed`, No everywhere
   else. The column is read-only in the asset record and detail drawer, so the two views can never
   disagree.
-- **One date column, three states.** On the commercial queue the *Survey date* cell is not typed
-  here: it reads the survey form. A plot marked Yes shows the real visit date (`srvVerified`,
-  falling back to `checkedAt`), a plot marked No shows the attempted visit labelled *visited, not
-  completed*, and a plot not yet visited shows the planned 2027 window labelled *planned*. Saving a
-  date writes it back onto the commercial record (`srvPlan` or `checkedAt`), so the Commercial
-  register and its Survey results tab show the same value; the 142 rows currently read 67 actual,
-  2 attempted, 73 planned, 0 blank.
-- **Evidence in register format.** The evidence block reuses the asset register field list — same
-  keys, order and section headings (identity, physical, compliance, commercial, quality) — with
-  `asset_id`, `survey` and `verified` handled in the schedule block instead. Under each field the
-  current register value is shown as a reference hint (only where the register has a value), so a
-  surveyor can see what is being confirmed.
-- **Completion (industrial queue).** `50% evidence coverage + 30% schedule and result (date,
-  person, result, one third each) + 20% at least one photo`. A pre-filled register value on its own therefore never reads as
-  finished work; the drawer shows the three components and the total, updated live while typing.
+- **One date column, three states, both queues.** *Survey date* is never typed into the register.
+  On the commercial queue it reads the form: a plot marked Yes shows the real visit date
+  (`srvVerified`, falling back to `checkedAt`), a plot marked No shows the attempted visit labelled
+  *visited, not completed*, and an unvisited plot shows the planned 2027 window labelled *planned*.
+  Saving writes it back (`srvPlan` or `checkedAt`), so the Commercial register and its Survey results
+  tab show the same value; the 142 rows read 67 actual, 2 attempted, 73 planned, 0 blank. The
+  industrial queue uses the same three labels from its own record: *Surveyed* and *Access blocked*
+  are real dates, anything else is the plan. All 188 rows start blank, because no industrial visit
+  has been recorded yet — the queue reports that instead of inventing a schedule.
+- **No completion score.** The old score — `50% evidence coverage + 30% schedule + 20% photo` — is
+  gone from both queues. It measured how full the drawer's own form was, not what happened on site:
+  with an empty evidence block and no uploads every row sat at exactly 20%, which read as progress
+  while nothing had been visited. Four counts replace it: in queue, scheduled, result recorded, and
+  visits logged (rows with a real visit date).
 - **Photographs (commercial queue).** The *Photos* column is the number of frames actually held
   for that plot in `COMM_PHOTOS`, not a browser upload, so it cannot drift from the photographs the
   drawer shows: 266 frames across 58 plots, 84 plots with none. The fourth KPI reads *Photographs
@@ -433,26 +432,33 @@ surveyed. It is derived from the register, not a second register:
   grid with the full-screen viewer, then four editable queue fields — survey date, person in
   charge, result and notes. There is no evidence sheet and no upload on this queue, because nothing
   about the visit is typed twice.
-- **Photo evidence (industrial queue).** JPG only, unlimited count. Each file is redrawn on a canvas at 720 px on the
-  long side and re-encoded as JPEG (quality 0.62, typically 5–120 KB), then stored as a Blob in
-  IndexedDB (`ji_validation_photos`); the record keeps only `{id, w, h, bytes}`. This keeps the
-  5 MB localStorage quota for the register itself. Photos can be removed individually; unsaved field
-  edits survive an upload or delete.
+- **Photos.** Neither queue offers an upload. The commercial queue's *Photos* count and grid come
+  from the embedded `COMM_PHOTOS` set (266 frames / 58 plots), and the industrial queue carries no
+  photo column because no industrial survey photographs exist. The IndexedDB photo store and its
+  720 px JPEG pipeline remain in the file for old records but have no entry point.
 - **Two queues, one page.** Segment tabs at the top of the page (`Industrial registry 188` /
-  `Commercial registry 142`) switch the queue. Each segment keeps its own KPIs, filters and columns:
-  the industrial queue greps by zone and building type, the commercial queue by ownership and plot
-  code, and neither list can show a record from the other register. The evidence sheet follows the
-  segment too — the commercial queue fills the commercial template (sector / block / number, land and
-  building area, ownership) instead of the asset template.
+  `Commercial registry 142`) switch the queue. Both share the same column order — ID, block / lot,
+  owner or sector, zone, land, *Survey date*, person in charge, result, register flag, updated — and
+  the same three sorts (survey date earliest / latest, recently updated). The industrial queue greps
+  by zone and building type, the commercial one by ownership and plot code, and neither list can show
+  a record from the other register.
+- **Industrial drawer.** A read-only *Register summary* (owner, estate, block / lot, zone, building
+  type and status, land and building area) then the same four editable fields as the commercial
+  queue: survey date, person in charge, result, notes. Saving a date, a person or a result writes it
+  back, and the register's Survey column is recomputed from the result.
 - **Entry points and memory.** Both registers carry a `Data validation` button with the register
   count that opens its own queue, and a record drawer carries the same button for that plot or asset.
   The queue remembers the last segment in `localStorage.ji_dv_seg`, so it reopens where the user left
   off, and `?v=validation&seg=com` deep-links straight to the commercial queue.
-- **List controls.** KPIs (in queue, scheduled, result recorded, photographs on the commercial
-  queue; average completion on the industrial one), then search, the same land-area range as the
+- **List controls.** KPIs (in queue, scheduled, result recorded, and photographs on the commercial
+  queue or visits logged on the industrial one), then search, the same land-area range as the
   register (`Land — Min / Max — m²`, either bound alone, `×` clears), zone and building type on the
-  industrial queue, ownership, result and photos on the commercial one, sorting (completion low to
-  high / high to low, planned date, recently updated) and 12 rows per page. The land figure sits on the row itself,
+  industrial queue, ownership, result and photos on the commercial one, a dated / not-dated filter on
+  the industrial queue, sorting (survey date earliest / latest, recently updated) and 12 rows per
+  page.
+- **One date format everywhere.** Dates render through `fmtDate` on every queue, table and drawer —
+  *30 Nov 2026* — so the validation queue, the Commercial register's Survey results tab and the
+  survey drawer all show the same string for the same day. The land figure sits on the row itself,
   so a filtered queue can be checked without opening each record.
 - **Storage.** `STATE.validations[]` with one record per register record: `asset_id`, `seg`
   (`ind` or `com`), `plannedDate`, `pic`,
