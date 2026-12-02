@@ -615,3 +615,38 @@ the base and buildings Rp 144.3 m; commercial 30 plots / 4,775 m² / 12 types, m
 priced", three KPIs read — / no rate card / not priced; the proxy button yields Rp 5.7 m base +
 Rp 4.7 m utilities = Rp 10.5 m at full use, flagged planning; reset returns to unpriced; dashboard
 recovery potential Rp 1.29 bn with the foot "industrial — the commercial block is not priced yet".
+
+## 2026-12-02 (later) — Sale and lease value becomes the second layer of Service revenue
+
+The page answered only half of the portfolio question: what the idle stock recovers each month. The
+other half — what it is worth if sold or let — is a capital event, so it got its own layer instead of
+being mixed into the monthly figure.
+
+1. **Two layers, one page.** A switch at the top (`data-svc-layer`, `TAB.svcLayer` defaulting to
+   `rec`) swaps between Recurring recovery and Sale and lease value, and each button carries its own
+   headline: Rp 1.29 bn/mo against Rp 3.45 tn, or "not priced" on the commercial recovery side.
+   `viewServices()` returns `viewTx(seg)` when the second layer is active, so the tabs and the layer
+   bar stay in the same place across both.
+2. **The value base cannot come from the register.** Every industrial row is `intent=lease`,
+   `priceUnit=m2mo`, empty `price`; every commercial row is `priceUnit=tot`, empty `price`. The layer
+   therefore applies market rates to register areas and says so above the KPI row: the value base is
+   external evidence, cited in a market-anchor table with source links, not a stored price.
+3. **Method.** sale value = land m² × land rate + built m² × build rate; annual rent = built m² ×
+   monthly rent × 12; gross yield = rent / value; years = value / rent. Industrial defaults Rp 3.0 m
+   land, Rp 2.8 m build, Rp 60 k rent; commercial Rp 18 m, Rp 8 m, Rp 45 k. Editable per segment and
+   kept in `ji_tx_assump`, reset back to the defaults (`data-txreset`); the `data-num` handler now
+   persists `FILTER.tx` as well as `FILTER.services`.
+4. **Calibration.** Commercial rates reproduce the Artha Niaga listing: 48 m² land and 80 m² built
+   at Rp 18 m and Rp 8 m is Rp 1.504 bn against a Rp 1.5 bn ask. Industrial rent reproduces the 541
+   m² warehouse at Rp 380 m a year (Rp 60 k gives Rp 389 m).
+5. **Reading as a portfolio.** Industrial value is 75% land; the rent yields 6.4% against it. Commercial
+   yields 3.6% on land and frontage, so the shophouse is a land position, not an income one. The closing
+   line compares both segments and drives the sale-versus-hold argument.
+6. **Value of the stock, not proceeds.** Owners are recorded per plot, so the page states under the
+   value table that this is the value of the stock under management, not a receivable of the estate.
+
+Numbers to check: industrial 862,796 m² land and 306,549 m² built → Rp 3.45 tn (2.59 tn land + 0.86
+tn buildings), rent Rp 220.72 bn, 6.4%, 15.6 years, Rp 18.33 bn per plot; commercial 30 units,
+1,904.5 m² land and 4,775 m² built → Rp 72.48 bn (34.28 + 38.20), rent Rp 2.58 bn, 3.6%, 28.1 years,
+Rp 2.42 bn per unit; layer buttons read Rp 1.29 bn/mo and Rp 3.45 tn; commercial recovery reads
+"not priced". Both tables and every KPI were checked in EN and ID with no console errors.
