@@ -33,10 +33,10 @@ Navigate by banner, never by line number.
 | --- | --- |
 | `APP` | The three dictionaries: `STR` string table, `ENUM` code groups, `GLOSS` term definitions |
 | `STATE & HELPERS` | `LS_KEY`, `COMM_SEED_VERSION`, `DV_SEG_KEY`, `LANG`, `STATE`, `VIEW`, `TAB`, `PAGE`, `FILTER`, `dvSegPref`, `setDvSeg`, and `t`, `E`, `tl`, `gl`, `fmt*` (`fmtInt`, `fmtDec`, `fmtArea`, `fmtDate`, `fmtTime`, `fmtStamp`, `fmtDur`), `uid`, `nextAssetId` |
-| `SEED DATA` | `seedData()` — the 188-plot industrial register (`REAL_ASSETS`), the 142-plot commercial register (`REAL_COMMERCIAL`), 171 owners, the four October 2026 service invoices; `deals`, `leads` and `metrics` ship empty |
+| `SEED DATA` | `seedData()` — the 188-plot industrial register (`REAL_ASSETS`), the 142-plot commercial register (`REAL_COMMERCIAL`), 171 owners, and four October 2026 service samples (quantities only, no amounts); `deals`, `leads` and `metrics` ship empty |
 | `STORAGE` | `loadData()`, `save()` — read, migrate, seed-on-first-run |
 | `SHARED UI` | `openDrawer`, `closeDrawer`, `toast`, `chipFor`, `paginate`, `pagerHtml`, `filterRows`, `termLine` |
-| `METRICS` / `DASHBOARD` | `kpis()` (booked vs quoted service value) and `viewDashboard()` — the whole-system snapshot: eight computed KPIs, a nine-module table, four comparison charts and the attention list |
+| `METRICS` / `DASHBOARD` | `kpis()` (recovery potential from the vacant base) and `viewDashboard()` — the whole-system snapshot: eight computed KPIs, a nine-module table, four comparison charts and the attention list |
 | `TABLE PRIMITIVE` | `tableHtml`, `emptyRow`, `kpiCard` |
 | `ASSETS VIEW` / `COMMERCIAL VIEW` / `SERVICES VIEW` / `UTILITIES VIEW` | `viewAssets`, `viewCommercial` (own collection, own sort list `COMM_SORTS`, ownership chips), `viewServices`, `viewUtilities` (retained, hidden from navigation) |
 | `GLOSSARY` / `SETTINGS` | `viewGlossary`, `viewSettings` |
@@ -550,5 +550,33 @@ Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
 condition A), 73 with a planned visit date, 2 visited but not completed, and 266 photographs on 58
 plots, all 266 embedded at 480 px; owners 171; validation 330 (188 + 142) split 67 surveyed / 73
-scheduled / 190 pending; service revenue Rp 235.5 m net on 4 invoices, Rp 251.6 m billed; estate 82
+scheduled / 190 pending; recovery potential Rp 1.30 bn a month at full use (Rp 1.29 bn industrial + Rp 10.5 m
+commercial), Rp 1.13 bn at the 50% target; estate 82
 clauses in 7 parts.
+
+## 2026-12-02 — Service revenue rebuilt as a recovery model
+
+1. **Invoices are calibration, not data.** `SERVICE_INVOICES` is gone; `SERVICE_CALIBRATION` keeps
+   only the four sample invoices' type, billed area and water / wastewater / waste quantities, which
+   derive the two intensities (0.0414 m³ water and 0.00087 m³ waste per m² built). No billed amount
+   is stored, exported or shown. `SERVICE_ITEMS` and `SERVICE_FX` stay for the rate card.
+2. **New page.** `viewServices` renders two blocks, Industrial (188) and Commercial (30 confirmed
+   Kosong), each with four KPIs, a revenue bridge (line, basis, quantity, unit rate, monthly, annual),
+   a by-building-type table, a 0–100% occupancy ladder with a stacked chart, a top-ten contributor
+   table, editable assumptions and a method card. `recModel`, `recLine`, `recSum`, `recByType`,
+   `recAssump` sit next to the view; constants `REC_RATE`, `REC_DEFAULT`, `REC_KEY`,
+   `SAMPLE_WI`, `SAMPLE_WSI`.
+3. **Basis.** Billed area: land on Kavling, building on every other type. Utilities: built floor area
+   only, so land-only plots recover maintenance alone. Waste hauling modelled on TOB and Kavling only.
+   Occupancy applies to utilities, never to the maintenance base.
+4. **Assumptions persist per browser** under `ji_rec_assump`, with a reset button wired through
+   `data-reclear` in the click handler; typed values are saved in the `data-num` branch.
+5. **Overview updated** to the new figure: recovery potential Rp 1.30 bn a month at full use
+   (Rp 1.29 bn industrial + Rp 10.5 m commercial), and the module row now counts 218 vacant plots
+   instead of four invoices. `d.k.rev`, `d.k.revFoot`, `d.row.svc`, `d.snapNote` and `v.services.sub`
+   reworded in both languages.
+
+Numbers to check after a rebuild: industrial base Rp 974.0 m / utilities Rp 315.8 m / total
+Rp 1.29 bn a month (Rp 15.48 bn a year); commercial base Rp 5.7 m / utilities Rp 4.7 m / total
+Rp 10.5 m a month (Rp 125.7 m a year); portfolio Rp 1.30 bn a month, Rp 1.13 bn at 50%; Kavling
+Rp 829.8 m of the industrial base; 30 Kosong, 29 in use, 83 unanswered; estate 82 clauses in 7 parts.

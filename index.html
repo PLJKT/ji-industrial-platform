@@ -680,7 +680,7 @@ const STR = {
   'v.assets.title': ['Industrial registry', 'Register industri'],
   'v.assets.sub': ['Vacant plots from the 1 Dec 2026 tenant list, with block, areas, building and billing status, PIC and debtor account on one line.', 'Kavling kosong dari daftar penyewa 1 Des 2026, dengan blok, luas, status bangunan dan tagihan, PIC, dan akun debitur dalam satu baris.'],
   'v.services.title': ['Service revenue', 'Pendapatan layanan'],
-  'v.services.sub': ['The rate card by asset type and the real monthly invoices that sit behind the ledger.', 'Kartu tarif per jenis aset dan tagihan bulanan nyata di balik buku pendapatan.'],
+  'v.services.sub': ['Where the money comes from: the maintenance base and the utility lines recoverable from the vacant industrial and commercial stock, with the two segments kept apart.', 'Dari mana uangnya: dasar pemeliharaan dan pos utilitas yang dapat dipulihkan dari stok industri dan komersial yang kosong, dengan kedua segmen dipisah.'],
   'v.utilities.title': ['Water & waste', 'Air & limbah'],
   'v.utilities.sub': ['Design capacity by plant and phase, plus loading, energy, compliance and reuse readings by month.', 'Kapasitas desain per instalasi dan tahap, serta beban, energi, kepatuhan, dan daur ulang per bulan.'],
   'v.glossary.title': ['Glossary', 'Glosarium'],
@@ -713,7 +713,7 @@ const STR = {
   'd.pipelineValue': ['Weighted pipeline value', 'Nilai alur tertimbang'],
 
   'd.snap': ['System snapshot', 'Snapshot sistem'],
-  'd.snapNote': ['Every register, queue and data set in the console, generated {stamp} WIB from the stored state. No sample rows remain: registers, the rate card and the October invoices are real records.', 'Setiap register, antrean, dan kumpulan data di konsol, dibuat {stamp} WIB dari data tersimpan. Tidak ada baris contoh: register, kartu tarif, dan tagihan Oktober adalah catatan nyata.'],
+  'd.snapNote': ['Every register, queue and data set in the console, generated {stamp} WIB from the stored state. No sample rows remain: registers and the rate card carry real records, and the four October bills are kept for the rate and method only.', 'Setiap register, antrean, dan kumpulan data di konsol, dibuat {stamp} WIB dari data tersimpan. Tidak ada baris contoh: register dan kartu tarif memuat catatan nyata, dan empat tagihan Oktober hanya disimpan untuk tarif dan metode.'],
   'd.snapMeta': ['{n} records in the store · commercial seed {v}', '{n} catatan di penyimpanan · seed komersial {v}'],
 
   'd.k.ind': ['Industrial plots', 'Kavling industri'],
@@ -728,8 +728,8 @@ const STR = {
   'd.k.valFoot': ['{done} surveyed of {total} · {queue} still queued', '{done} disurvei dari {total} · {queue} masih antre'],
   'd.k.dem': ['Open demand', 'Permintaan aktif'],
   'd.k.demFoot': ['{n} linked to a plot', '{n} tertaut ke kavling'],
-  'd.k.rev': ['Service revenue booked', 'Pendapatan layanan tercatat'],
-  'd.k.revFoot': ['{inv} invoices, {tenants} tenants, {gross} billed', '{inv} tagihan, {tenants} penyewa, {gross} ditagih'],
+  'd.k.rev': ['Recovery potential, monthly', 'Potensi pemulihan, bulanan'],
+  'd.k.revFoot': ['{ind} industrial + {com} commercial at full use', '{ind} industri + {com} komersial saat terpakai penuh'],
   'd.k.gaps': ['Plots with source gaps', 'Kavling dengan celah data'],
   'd.k.gapsFoot': ['{n} flags in the commercial layer', '{n} tanda pada layer komersial'],
 
@@ -752,7 +752,7 @@ const STR = {
   'd.row.owners': ['{m} linked plots · {u} owners without a plot', '{m} kavling tertaut · {u} pemilik tanpa kavling'],
   'd.row.com': ['{sectors} sectors · Owner {owner} / GBC {gbc} / Belum BAST {bast} · {land} m² land · {build} m² building · {gaps} with gaps', '{sectors} sektor · Owner {owner} / GBC {gbc} / Belum BAST {bast} · {land} m² tanah · {build} m² bangunan · {gaps} bercelah'],
   'd.row.val': ['{done} surveyed · {sched} scheduled · {pending} pending', '{done} disurvei · {sched} dijadwalkan · {pending} tertunda'],
-  'd.row.svc': ['{inv} invoices · {items} rate items · {rev} net · {gross} billed', '{inv} tagihan · {items} pos tarif · {rev} neto · {gross} ditagih'],
+  'd.row.svc': ['{ind} vacant industrial plots · {com} vacant commercial plots · {m} a month at full use', '{ind} kavling industri kosong · {com} kavling komersial kosong · {m} sebulan saat terpakai penuh'],
   'd.row.dem': ['{open} open · {matched} matched · {closed} closed', '{open} aktif · {matched} cocok · {closed} ditutup'],
   'd.row.util': ['{plants} plants in the capacity register', '{plants} instalasi dalam daftar kapasitas'],
   'd.row.gloss': ['{terms} terms · {groups} code groups', '{terms} istilah · {groups} grup kode'],
@@ -893,6 +893,74 @@ const STR = {
   's.company': ['Company, A–Z', 'Perusahaan, A–Z'],
   's.blockAsc': ['Block, A–Z', 'Blok, A–Z'],
   's.debtorAsc': ['Debtor a/c, A–Z', 'Akun debitur, A–Z'],
+  /* ---- service revenue: recovery potential (rebuilt Dec 2026) ---- */
+  's.tab.ind': ['Industrial', 'Industri'],
+  's.tab.com': ['Commercial', 'Komersial'],
+  's.portfolio': ['At full use the two blocks recover {total} a month: industrial {ip}% and commercial {cp}% of it.', 'Saat terisi penuh kedua blok memulihkan {total} sebulan: industri {ip}% dan komersial {cp}% dari jumlah itu.'],
+  's.scope.ind': ['All 188 industrial plots are vacant in the 1 Dec 2026 tenant list; billing is active on 184 and on hold on 4. The maintenance charge follows the area the invoice bills — land on the Kavling line, building on the rest. Water, wastewater and waste follow built floor area, so a plot with no building recovers maintenance only.', 'Seluruh 188 kavling industri kosong pada daftar penyewa 1 Des 2026; tagihan aktif pada 184 dan ditunda pada 4. Biaya pemeliharaan mengikuti luas yang ditagihkan faktur — tanah pada baris Kavling, bangunan pada sisanya. Air, air limbah, dan sampah mengikuti luas lantai terbangun, sehingga kavling tanpa bangunan hanya memulihkan pemeliharaan.'],
+  's.scope.com': ['Only the 30 plots the field team found empty (Kosong) between 30 Nov and 1 Dec 2026 are in the model. The 29 plots seen in use already pay, so their utilities are not new recovery; the 83 plots with no answer sit outside the model and are valued below.', 'Hanya 30 kavling yang ditemukan kosong oleh tim lapangan antara 30 Nov dan 1 Des 2026 yang masuk model. 29 kavling yang terlihat dipakai sudah membayar, sehingga utilitasnya bukan pemulihan baru; 83 kavling tanpa jawaban berada di luar model dan dinilai di bawah.'],
+  's.scope.vacant': ['Confirmed vacant', 'Terkonfirmasi kosong'],
+  's.scope.inuse': ['In use — excluded', 'Sedang dipakai — dikecualikan'],
+  's.scope.blank': ['No answer', 'Belum dijawab'],
+  's.scope.blankFoot': ['if empty too, +{v}/mo', 'jika kosong juga, +{v}/bln'],
+  's.scope.model': ['in the model', 'dalam model'],
+  's.scope.out': ['outside the model', 'di luar model'],
+  's.k.plots': ['Idle plots', 'Kavling menganggur'],
+  's.k.plotsFoot': ['{ba} m² billable · {ua} m² built', '{ba} m² tertagih · {ua} m² terbangun'],
+  's.k.base': ['Maintenance base', 'Dasar pemeliharaan'],
+  's.k.baseFoot': ['{yr} a year, chargeable while the unit stands empty', '{yr} setahun, dapat ditagih selama unit kosong'],
+  's.k.util': ['Utility recovery at full use', 'Pemulihan utilitas saat terisi penuh'],
+  's.k.utilFoot': ['Water {w} · wastewater {ww} · waste {s} a month', 'Air {w} · air limbah {ww} · sampah {s} sebulan'],
+  's.k.fill': ['Total at {f}% use', 'Total pada okupansi {f}%'],
+  's.k.fillFoot': ['{yr} a year · {full} at 100%', '{yr} setahun · {full} pada 100%'],
+  's.bridge': ['How the monthly figure is built', 'Bagaimana angka bulanan dibentuk'],
+  's.bridgeNote': ['Rates from the four sample invoices; quantities from the vacant register', 'Tarif dari empat tagihan contoh; kuantitas dari register kosong'],
+  's.col.basis': ['Basis', 'Dasar'],
+  's.col.monthly': ['Monthly', 'Bulanan'],
+  's.col.annual': ['Annual', 'Tahunan'],
+  's.line.base': ['Maintenance charge', 'Biaya pemeliharaan'],
+  's.line.water': ['Clean water', 'Air bersih'],
+  's.line.ww': ['Wastewater', 'Air limbah'],
+  's.line.waste': ['Waste hauling', 'Angkut sampah'],
+  's.line.total': ['Total', 'Total'],
+  's.b.billed': ['Billed area × one month', 'Luas tertagih × satu bulan'],
+  's.b.water': ['Built area × {wi} m³/m²', 'Luas bangunan × {wi} m³/m²'],
+  's.b.ww': ['Water m³ × {idx}', 'm³ air × {idx}'],
+  's.b.waste': ['TOB and Kavling built area × {wsi} m³/m²', 'Luas bangunan TOB dan Kavling × {wsi} m³/m²'],
+  's.b.wasteNA': ['Not invoiced for commercial plots — outside the model', 'Tidak ditagih pada kavling komersial — di luar model'],
+  's.byType': ['Monthly recovery by building type', 'Pemulihan bulanan per jenis bangunan'],
+  's.col.type': ['Type', 'Jenis'],
+  's.col.plots': ['Plots', 'Kavling'],
+  's.col.billable': ['Billable m²', 'm² tertagih'],
+  's.col.util': ['Utilities', 'Utilitas'],
+  's.col.total': ['Total', 'Total'],
+  's.col.perM2': ['Rp/m²/mo', 'Rp/m²/bln'],
+  's.type.blank': ['Not stated', 'Tidak tercatat'],
+  's.scen': ['Recovery at different occupancy levels', 'Pemulihan pada berbagai tingkat hunian'],
+  's.scenNote': ['Maintenance is chargeable while a unit stands empty; utilities arrive only when it is used', 'Pemeliharaan tetap ditagih saat unit kosong; utilitas masuk hanya saat unit dipakai'],
+  's.col.occupancy': ['Occupancy', 'Hunian'],
+  's.col.uplift': ['Utility captured', 'Utilitas terealisasi'],
+  's.col.vsBase': ['vs empty', 'vs kosong'],
+  's.col.target': ['target', 'target'],
+  's.ch.scen': ['Monthly total by occupancy', 'Total bulanan per tingkat hunian'],
+  's.ch.base': ['Maintenance base', 'Dasar pemeliharaan'],
+  's.ch.util': ['Utility captured', 'Utilitas terealisasi'],
+  's.top': ['Largest idle contributors', 'Kontributor aset menganggur terbesar'],
+  's.topNote': ['Ten plots with the largest monthly recovery at these assumptions', 'Sepuluh kavling dengan pemulihan bulanan terbesar pada asumsi ini'],
+  's.col.asset': ['Asset / plot', 'Aset / kavling'],
+  's.col.owner': ['Owner', 'Pemilik'],
+  's.assump': ['Model assumptions', 'Asumsi model'],
+  's.assumpNote': ['Change a value and the page recalculates; kept in this browser only', 'Ubah nilai dan halaman menghitung ulang; hanya disimpan di browser ini'],
+  's.a.wi': ['Water, m³ per m²', 'Air, m³ per m²'],
+  's.a.wsi': ['Waste, m³ per m²', 'Sampah, m³ per m²'],
+  's.a.idx': ['Wastewater ×', 'Air limbah ×'],
+  's.a.fill': ['Target use, %', 'Target okupansi, %'],
+  's.a.reset': ['Reset', 'Kembalikan'],
+  's.a.observed': ['Observed in the samples: water {wi} · waste {wsi}', 'Teramati pada contoh: air {wi} · sampah {wsi}'],
+  's.method': ['Rates and calculation method', 'Tarif dan metode perhitungan'],
+  's.sampleNote': ['The four invoices are kept for the rate and the method only; their amounts are not register data', 'Empat tagihan hanya disimpan untuk tarif dan metode; nilainya bukan data register'],
+  's.methodText': ['Rates are read off four sample invoices issued 2 October 2026 and converted at Rp {fx}/US$. The bills serve one purpose — fixing the unit rate and the calculation method — and no billed amount is stored in the register. The model applies those rates to the vacant base: maintenance on billed area, clean water and wastewater per m³ of built floor area, waste hauling on TOB and Kavling built area only, as invoiced. The samples observe {wi} m³ of water and {wsi} m³ of waste per m² built per month; the default is rounded down to 0.04 and 0.00087. Kavling lines carry 85% of the industrial base and are billed on land area, as the invoice shows, so vacant land is the first assumption to test.', 'Tarif dibaca dari empat tagihan contoh terbit 2 Oktober 2026 dan dikonversi Rp {fx}/US$. Tagihan hanya dipakai untuk menetapkan tarif satuan dan metode perhitungan; tidak ada nilai tagihan yang disimpan di register. Model menerapkan tarif itu pada basis kosong: pemeliharaan atas luas tertagih, air bersih dan air limbah per m³ luas lantai terbangun, angkut sampah hanya pada luas bangunan TOB dan Kavling, sesuai tagihan. Contoh menunjukkan {wi} m³ air dan {wsi} m³ sampah per m² bangunan per bulan; nilai bawaan dibulatkan ke bawah menjadi 0,04 dan 0,00087. Baris Kavling menyumbang 85% dasar industri dan ditagih atas luas tanah, sesuai faktur, sehingga tanah kosong adalah asumsi pertama yang perlu diuji.'],
+  's.methodExcluded': ['Outside the model: PPN and PPh 23 (pass-through taxes, not revenue), the utility cost of supply, rental income (that belongs to the owner), and fit-out or refurbishment cost.', 'Di luar model: PPN dan PPh 23 (pajak alih, bukan pendapatan), biaya pokok penyediaan utilitas, pendapatan sewa (milik pemilik), serta biaya fit-out atau perbaikan.'],
 
   'u.addMetric': ['New reading', 'Pembacaan baru'],
   'u.addPlant': ['New plant or unit', 'Instalasi atau unit baru'],
@@ -1275,7 +1343,7 @@ const COMM_SEED_VERSION = '2026-12-02.survey';
 let LANG = 'en';
 let STATE = null;
 let VIEW = 'dashboard';
-let TAB = { assets: 'assets', commercial: 'register', services: 'rates', utilities: 'capacity' };
+let TAB = { assets: 'assets', commercial: 'register', services: 'ind', utilities: 'capacity' };
 let PAGE = {};
 let FILTER = {};
 let SEEN = {};
@@ -1423,7 +1491,7 @@ function gl(key, plain) {
    not cents. It is recorded as billed and flagged in the view. */
 const SERVICE_FX = 16000;
 const SERVICE_ITEMS = [{"code":"mc","key":"s.it.mc","unit":"m2","usc":7.49,"idr":1198.4,"factor":null},{"code":"water","key":"s.it.water","unit":"m3","usc":84,"idr":13440,"factor":null},{"code":"ww","key":"s.it.ww","unit":"m3","usc":84,"idr":13440,"factor":0.85},{"code":"waste","key":"s.it.waste","unit":"m3","usc":350,"idr":56000,"factor":null,"printed":3.5}];
-const SERVICE_INVOICES = [{"inv":"26/10/0107","cust":"0025/1F 11-18","tenant":"PT SAMSUNG ELECTRONICS INDONESIA","btype":"kavling","block":"F 11-18/29-33","area":100245,"water":4164,"ww":3539.4,"waste":82,"items":[{"code":"mc","qty":100245,"rate":1198.4,"amt":120133608},{"code":"water","qty":4164,"rate":13440,"amt":55964160},{"code":"ww","qty":3539.4,"rate":13440,"amt":47569536},{"code":"waste","qty":82,"rate":56000,"amt":4592000}],"sell":228259304,"dpp":157937215,"vat":18952466,"pph":3445903,"total":243765867,"due":"2026-11-02","process":"2026-10-02","va":"880242232090025","note":""},{"inv":"26/10/0277","cust":"0224/1CC 27","tenant":"PT ICHITEC DYNAMIC ENGINEERING","btype":"tob","block":"CC 27","area":864,"water":58,"ww":49.3,"waste":6,"items":[{"code":"mc","qty":864,"rate":1198.4,"amt":1035418},{"code":"water","qty":58,"rate":13440,"amt":779520},{"code":"ww","qty":49.3,"rate":13440,"amt":662592},{"code":"waste","qty":6,"rate":56000,"amt":336000}],"sell":2813530,"dpp":1864509,"vat":223741,"pph":0,"total":3037271,"due":"2026-11-02","process":"2026-10-02","va":"880242213390212","note":""},{"inv":"26/10/1004","cust":"1063/1P 10 A","tenant":"PT RATU BERLIAN CHRONICLE","btype":"sib","block":"P 10 A","area":700,"water":30,"ww":25.5,"waste":0,"items":[{"code":"mc","qty":700,"rate":1198.4,"amt":838880},{"code":"water","qty":30,"rate":13440,"amt":403200,"note":{"en":"Meter reads 21 m³; billed at the 30 m³ reference volume.","id":"Meter membaca 21 m³; ditagih pada volume acuan 30 m³."}},{"code":"ww","qty":25.5,"rate":13440,"amt":342720}],"sell":1584800,"dpp":1083133,"vat":129976,"pph":0,"total":1714776,"due":"2026-11-02","process":"2026-10-02","va":"880242138890957","note":"s.inv.note30"},{"inv":"26/10/0191","cust":"0119/1F 5 D","tenant":"PT SPEED YOUNG TECH","btype":"sfb","block":"F 5 D","area":1741,"water":30,"ww":25.5,"waste":0,"items":[{"code":"mc","qty":1741,"rate":1198.4,"amt":2086414},{"code":"water","qty":30,"rate":13440,"amt":403200,"note":{"en":"Meter reads 0 m³; billed at the 30 m³ reference volume.","id":"Meter membaca 0 m³; ditagih pada volume acuan 30 m³."}},{"code":"ww","qty":25.5,"rate":13440,"amt":342720}],"sell":2832334,"dpp":2226707,"vat":267205,"pph":48582,"total":3050957,"due":"2026-11-02","process":"2026-10-02","va":"880242236191895","note":"s.inv.note30"}];
+/* the four October bills are calibration only: see SERVICE_CALIBRATION by the services view */
 
 function seedData() {
   const REAL_OWNERS = [{"id":"OWN-001","name":"ZSCHIMMER AND SCHWARZ ASIAN","industry":"","contact":"0815 6228 547","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-002","name":"STILMETINDO PRIMA","industry":"","contact":"0818 0202 1974","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-003","name":"BIOLINK PHARMALAB","industry":"","contact":"0811-1633-985","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-004","name":"BATIK ENTENG JODOH","industry":"","contact":"083875689918","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-005","name":"GAMMAPLAST MANUFACTURING","industry":"","contact":"0821 7777 6116","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-006","name":"KAO INDONESIA","industry":"","contact":"0817 6998 181","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-007","name":"ASTEMO BEKASI MANUFACTURING","industry":"","contact":"0811 9402 869","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-008","name":"TANGGUH KARIMATA JAYA","industry":"","contact":"0812 8763 2783","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-009","name":"TANGGUH LOGISTINDO","industry":"","contact":"0812 8763 2783","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-010","name":"APTAR B & H INDONESIA","industry":"","contact":"0822 4674 9384","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-011","name":"SETIAJAYA ERA UNGGUL","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-012","name":"INTRAPARR NUSANTARA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-013","name":"SUMBER ANEKA KARYA ABADI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-014","name":"NASIONAL AGUNG JAYA","industry":"","contact":"0818 0311 5652","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-015","name":"CERTECHS INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-016","name":"DENPOO MANDIRI INDONESIA","industry":"","contact":"0812 9315 7245","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-017","name":"MAIKELINDO ANEKACIPTA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-018","name":"SEKAWAN PUTRA MAKMUR","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-019","name":"SHANGRILA NIRVANA INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-020","name":"ESECODHARMA PERMAI","industry":"","contact":"0815 9008 813","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-021","name":"GOLDEN TIME","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-022","name":"GOLAKI OMNI INDUSTRI","industry":"","contact":"0815 1090 8426","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-023","name":"MANDANI SANTOSO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-024","name":"SARANA GRAHA CIPTA","industry":"","contact":"0812-8835-309)","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-025","name":"TAMBUNTUA BERSAUDARA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-026","name":"DAE YOUNG INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-027","name":"GOOD FOOD INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-028","name":"HAK LIM INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-029","name":"IBNU BHANUADI JOESOEF","industry":"","contact":"081211967099","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-030","name":"KAWAN ALAM BERSAMA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-031","name":"ERLINA TRIMURTI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-032","name":"FREDDY SURIAHUDAJA & EUGENE SURIAHUDAJA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-033","name":"F E S T O","industry":"","contact":"0816 1326 719","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-034","name":"BS INDONESIA","industry":"","contact":"0813 1833 6067","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-035","name":"ANEKA KIMIA INTI","industry":"","contact":"0857 1611 4707","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-036","name":"INDO AGAM GARMENTEX","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-037","name":"CHEONG HUAT PLASTIC","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-038","name":"SUWONDO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-039","name":"CHAKRAPRIMA GITANUSA","industry":"","contact":"0817 9609 001","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-040","name":"NEOPLAST PACKAGING","industry":"","contact":"0813 2276 8290","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-041","name":"SINAR SOSRO GUNUNG SLAMAT","industry":"","contact":"0815-9717-679","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-042","name":"MARIA THERESIA SUTEDJA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-043","name":"MARIA JOHANNA HALIM","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-044","name":"MAKITAMEGA MAKMUR PERKASA","industry":"","contact":"0813 1074 0457","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-045","name":"H. CHOYUM","industry":"","contact":"087776299972","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-046","name":"SANKAY JAYA MANDIRI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-047","name":"MASTALIN MANDIRI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-048","name":"MANDALA DHARMA KRIDA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-049","name":"PARADHYA ISTA TEKNIK","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-050","name":"RATU BERLIAN CHRONICLE","industry":"","contact":"0877 7400 6077","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-051","name":"EKO BASUKI","industry":"","contact":"0815 1425 4014","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-052","name":"ENDANG PONTAN","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-053","name":"TOMY HARTANTO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-054","name":"EFENDI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-055","name":"HANAPI NURMAWAN","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-056","name":"MITRA MAKMUR GEMILANG","industry":"","contact":"0821 3444 3388","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-057","name":"DUNIA RAYA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-058","name":"ADI KARYA DINAMIKA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-059","name":"BUSFIMAC INDO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-060","name":"TANU WIKODHIONO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-061","name":"IJAT ITHAMAR UYO UTAMA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-062","name":"YOHANES HARTANTO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-063","name":"SINAR PELITA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-064","name":"POSCOM ACOMA INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-065","name":"BELIVING INDO SEJAHTERA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-066","name":"EVELINE KENTJANA INDRAWATI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-067","name":"ALEX PURWANTO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-068","name":"DISTRINDO HOSNIAGA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-069","name":"MOHAMMAD ALI AKBAR","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-070","name":"BINKOMARA HUMA","industry":"","contact":"0811 831 210","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-071","name":"ALFATEKNINDO PERDANA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-072","name":"LIE CAVINT SUNARTO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-073","name":"KABUL MULJADI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-074","name":"ENFANDI DHARMA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-075","name":"YASUFUKU INDONESIA","industry":"","contact":"0812-8818-442","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-076","name":"AEROSOLINDO INDAH","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-077","name":"COSMINDO WARNA SEJATI","industry":"","contact":"0815 8029 127","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-078","name":"SAMATOR GAS INDUSTRI","industry":"","contact":"0812 9088 3788","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-079","name":"YAM SEJAHTERA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-080","name":"MOLINDO INTERPRIMA","industry":"","contact":"0819 0669 1222","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-081","name":"LUCIA ROOSMIYATI S.","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-082","name":"BANK MASPION INDONESIA TBK","industry":"","contact":"0811 3188 199","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-083","name":"PUTRATAMA SATYA BHAKTI","industry":"","contact":"0811 1610 993","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-084","name":"CIPTA SARANA PRIMASINDO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-085","name":"FAJAR SURYA LESTARI","industry":"","contact":"0857 7393 5004","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-086","name":"SURYA SARANA INTERNASIONAL","industry":"","contact":"0816 1111 058","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-087","name":"FSCM MANUFACTURING INDONESIA","industry":"","contact":"0812 9649 2004","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-088","name":"RAPIGRA","industry":"","contact":"0816 1111 058","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-089","name":"ALBERT KONGOASA","industry":"","contact":"0811 908 280","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-090","name":"MEPOLY INDUSTRY","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-091","name":"SINAR GENERAL INDUSTRIES","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-092","name":"MAJU BERSAMA BINAMITRA","industry":"","contact":"0818 0474 5473","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-093","name":"SURYA FAJAR KOFFIE","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-094","name":"SWASTI CANDIKA PRASAMA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-095","name":"FUJI SEIMITSU INDONESIA","industry":"","contact":"0813 8704 7505","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-096","name":"INDONESIA BELTING SOLUTION","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-097","name":"LASER METAL MANDIRI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-098","name":"FILTER8 INDONESIA","industry":"","contact":"0812 8879 7953","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-099","name":"MULTI COLOR JAKARTA INDONESIA","industry":"","contact":"0856 1000 7116","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-100","name":"TJANDRANEGARA INVESTINDO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-101","name":"SAM-PLUS INDOTAMA INDUSTRY","industry":"","contact":"0813 8064 9271","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-102","name":"ALPHA INTEGRATED","industry":"","contact":"0857 7891 6704","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-103","name":"ANDAL GLOBAL MANUFACTURING","industry":"","contact":"0857 7891 6704","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-104","name":"IASON DUNIA INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-105","name":"WEIDONG INDUSTRY INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-106","name":"INTERMASA","industry":"","contact":"0857 4052 9459","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-107","name":"SI TECH INDONESIA","industry":"","contact":"0852 8359 8117","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-108","name":"INDONIAGA SUKSES MAKMUR","industry":"","contact":"0815 4674 0839","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-109","name":"ATANDI MITRA KARYA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-110","name":"CARE LOGISTINDO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-111","name":"IWAN TJOKROSENDJOJO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-112","name":"SUNGAI SUKSES ENGINEERING","industry":"","contact":"0812 8547 7555","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-113","name":"TIGATE UTAMA JAYA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-114","name":"WILLINTON INDONESIA","industry":"","contact":"0878 5564 0969","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-115","name":"KARUNIA CHANDRA LESTARI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-116","name":"CAHAYA INTI PUTRA SEJAHTERA","industry":"","contact":"0817 0015 858","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-117","name":"NUR KARTIKA CEMERLANG","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-118","name":"YAN PRIMADI KOHARSOEBROTO","industry":"","contact":"0856 2485 4555","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-119","name":"SUDARGO SUGIARTO","industry":"","contact":"0812 8611 366","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-120","name":"BHINEKA BAJANAS","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-121","name":"ANTAZEP MEDIKA INTERNASIONAL","industry":"","contact":"0812 1111 382","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-122","name":"MINAMAS GEMILANG","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-123","name":"MOBILLA INTI UTAMA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-124","name":"IR HERRY ISKANDAR","industry":"","contact":"0811 865 050","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-125","name":"MTEK INTERNATIONAL INDONESIA","industry":"","contact":"0812 9718 056","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-126","name":"JULIANNY TEDJA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-127","name":"STEFANUS SUGIYONO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-128","name":"REMKA PIONINDO PERKASA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-129","name":"PUTRAKANDAGA LESTARI","industry":"","contact":"0812 9718 056","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-130","name":"RUDY ADJIE","industry":"","contact":"0811 1206 889","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-131","name":"BLOCK BUSTER BESTARI","industry":"","contact":"0812 8303 3483","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-132","name":"SRI MULIATI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-133","name":"BERSAMA BANGUN PERSADA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-134","name":"BINAMITRA KWARTASEDAYA","industry":"","contact":"0812 9711 6581","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-135","name":"AUTO GLOBAL PARTS INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-136","name":"ARIRA PANGINDO INDONESIA","industry":"","contact":"0812 2592 2828","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-137","name":"HYUN TECH PERKASA","industry":"","contact":"0821 1291 4079","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-138","name":"KAWASAN INDUSTRI JABABEKA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-139","name":"IVANA SANTOSA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-140","name":"HERIJANTO","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-141","name":"JJ MULTI UTAMA INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-142","name":"CITRA SUKSES MITRA MAKMUR","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-143","name":"BYUNG HWA INDONESIA","industry":"","contact":"0812 8464 8085)","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-144","name":"SANITAS","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-145","name":"GLOBAL DIMENSI METALINDO","industry":"","contact":"0812 9861 6132)","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-146","name":"KITOSHINDO INTERNATIONAL BIOTECH","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-147","name":"CAHAYA JAKARTA","industry":"","contact":"0813-1993-2459)","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-148","name":"MEDIA NUSANTARA DATA GLOBAL","industry":"","contact":"062 158)","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-149","name":"GOLDEN JAGUARASIA","industry":"","contact":"0813-1078-8677)","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-150","name":"HANDAYA CITRANIAGA","industry":"","contact":"031-5997989","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-151","name":"KAMALUDIN","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-152","name":"PILIPUS TITUS","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-153","name":"RODAMAS","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-154","name":"ELECTRA INTI PERKASA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-155","name":"MARVEL VEMAS","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-156","name":"ARYADI WIGUNA","industry":"","contact":"0813 8151 6936","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-157","name":"YAYASAN BATU KARANG TEGUH","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-158","name":"GALAXY INDAH ONE","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-159","name":"KARYA MANUNGGAL JATI","industry":"","contact":"0811 3166 601","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-160","name":"GAPURA KENCANA","industry":"","contact":"0813 8094 8847","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-161","name":"SASAKI AUTOMATION CONTROL","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-162","name":"SAMTRA TRIDAYA","industry":"","contact":"0816 906 253","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-163","name":"CITRA AIRINDO ABADI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-164","name":"EKA PRASETIAWATY","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-165","name":"KEEP INDONESIA","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-166","name":"GS GLOBAL INDONESIA","industry":"","contact":"0812 1860 2875","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-167","name":"SYLVIA CHITRA SUWANDI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-168","name":"BOY HARTONO","industry":"","contact":"0812 8387 5959","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-169","name":"MULTIPLE VARINDO","industry":"","contact":"0815 1932 4013","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-170","name":"MULTIPANEL INTERMITRA MANDIRI","industry":"","contact":"0811 2406 049","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""},{"id":"OWN-171","name":"HANTECH JAYA MANDIRI","industry":"","contact":"","legal":"","ubo":"","structure":"","motive":"","floorPrice":"","askPrice":"","pressure":"","liens":"","pref":"","commission":"","authority":"","kyb":"","notes":""}];
@@ -1691,11 +1759,9 @@ function viewDashboard() {
   const coverage = val.length ? (100 * surveyed) / val.length : 0;
   const openDem = STATE.demands.filter((d) => OPEN_STAGES.includes(d.stage));
   const matched = openDem.filter((d) => d.assetLink).length;
-  const bills = SERVICE_INVOICES || [];
-  const billSum = (k) => bills.reduce((s, v) => s + Number(v[k] || 0), 0);
-  const revenue = billSum('sell');
-  const billedGross = billSum('total');
-  const billedTenants = new Set(bills.map((v) => v.tenant)).size;
+  const recM = recModel();
+  const recInd = recSum(recM.ind), recCom = recSum(recM.comIdle);
+  const revenue = recInd.total + recCom.total;
   const noPic = ind.filter((a) => !a.pic).length;
   const estateClauses = ESTATE_PARTS.reduce((s, p) => s + p.blocks.reduce((n, b) => n + b.items.length, 0), 0);
   const gaps = com.reduce((n, c) => n + (Array.isArray(c.flags) ? c.flags.length : 0), 0);
@@ -1723,7 +1789,7 @@ function viewDashboard() {
     snapRow(t('nav.validation'), val.length, t('d.row.val', { done: fmtInt(surveyed), sched: fmtInt(scheduled), pending: fmtInt(pending) }), 'validation'),
     snapRow(t('nav.estate'), estateClauses, t('d.row.estate', { parts: fmtInt(ESTATE_PARTS.length), clauses: fmtInt(estateClauses) }), 'estate'),
     snapRow(t('a.tab.demands'), STATE.demands.length, t('d.row.dem', { open: fmtInt(openDem.length), matched: fmtInt(matched), closed: fmtInt(STATE.demands.length - openDem.length) }), 'assets', 'demands'),
-    snapRow(t('nav.services'), bills.length + SERVICE_ITEMS.length, t('d.row.svc', { inv: fmtInt(bills.length), items: fmtInt(SERVICE_ITEMS.length), rev: fmtRpShort(revenue), gross: fmtRpShort(billedGross) }), 'services'),
+    snapRow(t('nav.services'), recInd.n + recCom.n, t('d.row.svc', { ind: fmtInt(recInd.n), com: fmtInt(recCom.n), m: fmtRpShort(revenue) }), 'services'),
     snapRow(t('nav.utilities'), STATE.plants.length, t('d.row.util', { plants: fmtInt(STATE.plants.length) }), null),
     snapRow(t('nav.glossary'), terms, t('d.row.gloss', { terms: fmtInt(terms), groups: fmtInt(enumGroups) }), 'glossary'),
     snapRow(t('nav.settings'), accessN, t('d.row.set', { n: fmtInt(accessN), max: fmtInt(ACCESS_MAX) }), 'settings'),
@@ -1742,7 +1808,7 @@ function viewDashboard() {
     ${kpiCard(t('d.k.owners'), fmtInt(own.length), t('d.k.ownersFoot', { n: fmtInt(linkedPlots), owners: fmtInt(own.length) }), '')}
     ${kpiCard(t('d.k.val'), pct(coverage, 1), t('d.k.valFoot', { done: fmtInt(surveyed), total: fmtInt(val.length), queue: fmtInt(pending) }), 'r')}
     ${kpiCard(t('d.k.dem'), fmtInt(openDem.length), t('d.k.demFoot', { n: fmtInt(matched) }), '')}
-    ${kpiCard(t('d.k.rev'), fmtRpShort(revenue), t('d.k.revFoot', { inv: fmtInt(bills.length), tenants: fmtInt(billedTenants), gross: fmtRpShort(billedGross) }), 't')}
+    ${kpiCard(t('d.k.rev'), fmtRpShort(revenue), t('d.k.revFoot', { ind: fmtRpShort(recInd.total), com: fmtRpShort(recCom.total) }), 't')}
     ${kpiCard(t('d.k.gaps'), fmtInt(gapped), t('d.k.gapsFoot', { n: fmtInt(gaps) }), 'r')}
   </div>
 
@@ -2154,119 +2220,269 @@ function viewCommercial() {
   initAllMap(located);
 }
 
-/* ================= SERVICES VIEW ================= */
-/* ================= SERVICES VIEW ================= */
+/* ================= SERVICE REVENUE — RECOVERY POTENTIAL ================= */
+/* The four October 2026 bills are calibration only: they fix the rate and the
+   calculation method, and their amounts are deliberately not part of the register.
+   The page answers one question — what the estate's own service and utility lines
+   can recover from the vacant base — and keeps industrial and commercial apart.
+
+   Model per plot:
+     maintenance  = billed area × Rp 1,198.4 /m²/month, chargeable while empty
+     clean water  = built m² × intensity × Rp 13,440 /m³
+     wastewater   = clean-water m³ × 0.85 × Rp 13,440 /m³
+     waste haul   = built m² × intensity × Rp 56,000 /m³ (TOB and Kavling only, as invoiced)
+   Billed area follows the invoice: land on the Kavling line, building on the others.
+   Water, wastewater and waste follow built floor area, so a plot with no building
+   earns maintenance only. */
+const SERVICE_CALIBRATION = [
+  { inv: '26/10/0107', btype: 'kavling', area: 100245, water: 4164, ww: 3539.4, waste: 82 },
+  { inv: '26/10/0277', btype: 'tob', area: 864, water: 58, ww: 49.3, waste: 6 },
+  { inv: '26/10/1004', btype: 'sib', area: 700, water: 30, ww: 25.5, waste: 0 },
+  { inv: '26/10/0191', btype: 'sfb', area: 1741, water: 30, ww: 25.5, waste: 0 },
+];
+const REC_RATE = { mc: 1198.4, water: 13440, ww: 13440, waste: 56000 };
+const REC_DEFAULT = { wi: 0.04, wwIdx: 0.85, wsi: 0.00087, fill: 50 };
+const REC_KEY = 'ji_rec_assump';
+const SAMPLE_WI = SERVICE_CALIBRATION.reduce((s, x) => s + x.water, 0) / SERVICE_CALIBRATION.reduce((s, x) => s + x.area, 0);
+const SAMPLE_WSI = (() => {
+  const w = SERVICE_CALIBRATION.filter((x) => x.btype === 'kavling' || x.btype === 'tob');
+  return w.reduce((s, x) => s + x.waste, 0) / w.reduce((s, x) => s + x.area, 0);
+})();
+
+function recNum(v, d) { const n = Number(v); return (v !== '' && v != null && isFinite(n) && n >= 0) ? n : d; }
+function recAssump() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(REC_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const f = FILTER.services || {};
+  const pick = (k, cap) => Math.min(cap == null ? Infinity : cap, recNum(f[k], recNum(saved[k], REC_DEFAULT[k])));
+  return { wi: pick('wi'), wwIdx: pick('wwIdx', 1.5), wsi: pick('wsi'), fill: pick('fill', 100) };
+}
+function recTypeKey(v) {
+  const s = String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+  return ({ biz: 'bizpark', sib: 'sib', smh: 'smh', cob: 'cob' })[s] || s;
+}
+function recTypeLabel(v) {
+  if (!String(v == null ? '' : v).trim()) return t('s.type.blank');
+  const k = recTypeKey(v);
+  return (ENUM.btype || {})[k] ? E('btype', k) : String(v).trim();
+}
+function recBillable(x, seg) {
+  const n = (v) => Number(v) || 0;
+  if (seg === 'ind' && recTypeKey(x.btype) === 'kavling') return n(x.land) || n(x.build);
+  return n(x.build) || n(x.land);
+}
+function recWasteOn(x, seg) {
+  return seg === 'ind' && (recTypeKey(x.btype) === 'tob' || recTypeKey(x.btype) === 'kavling');
+}
+function recLine(x, seg, P) {
+  const ba = recBillable(x, seg), ua = Number(x.build) || 0;
+  const base = ba * REC_RATE.mc;
+  const wm = ua * P.wi;
+  const water = wm * REC_RATE.water;
+  const ww = wm * P.wwIdx * REC_RATE.ww;
+  const wasteQ = recWasteOn(x, seg) ? ua * P.wsi : 0;
+  const waste = wasteQ * REC_RATE.waste;
+  return { a: x, seg: seg, ba: ba, ua: ua, base: base, wm: wm, water: water, ww: ww, wasteQ: wasteQ, waste: waste, util: water + ww + waste, total: base + water + ww + waste };
+}
+function recModel() {
+  const P = recAssump();
+  const ind = (STATE.assets || []).map((a) => recLine(a, 'ind', P));
+  const com = (STATE.commercial || []).map((a) => recLine(a, 'com', P));
+  const answered = (r) => String(r.a.srvAvail || '').trim() !== '';
+  const vacant = (r) => String(r.a.srvAvail || '').trim() === 'Kosong';
+  return { P: P, ind: ind, com: com, comIdle: com.filter(vacant), comInUse: com.filter((r) => answered(r) && !vacant(r)), comBlank: com.filter((r) => !answered(r)) };
+}
+function recSum(rows) {
+  const o = { n: rows.length, ba: 0, ua: 0, base: 0, wm: 0, water: 0, ww: 0, wasteQ: 0, waste: 0, util: 0, total: 0 };
+  rows.forEach((r) => { o.ba += r.ba; o.ua += r.ua; o.base += r.base; o.wm += r.wm; o.water += r.water; o.ww += r.ww; o.wasteQ += r.wasteQ; o.waste += r.waste; o.util += r.util; o.total += r.total; });
+  return o;
+}
+function recByType(rows) {
+  const m = {};
+  rows.forEach((r) => {
+    const k = recTypeKey(r.a.btype) || '-';
+    const g = m[k] = m[k] || { k: k, label: recTypeLabel(r.a.btype), n: 0, ba: 0, base: 0, util: 0, total: 0 };
+    g.n++; g.ba += r.ba; g.base += r.base; g.util += r.util; g.total += r.total;
+  });
+  return Object.keys(m).map((k) => m[k]).sort((a, b) => b.total - a.total);
+}
+
 function viewServices() {
-  const tab = TAB.services === 'billing' ? 'billing' : 'rates';
-  const items = SERVICE_ITEMS || [];
-  const inv = SERVICE_INVOICES || [];
-  const sum = (k) => inv.reduce((s, v) => s + Number(v[k] || 0), 0);
-  const net = sum('sell'), vat = sum('vat'), pph = sum('pph'), gross = sum('total');
-  const types = ['kavling', 'sfb', 'tob', 'sib', 'cob', 'smh', 'bizpark'];
-  const applies = (code, t) => (code === 'waste' ? (t === 'tob' || t === 'kavling') : true);
-  const itemName = (code) => { const it = items.find((x) => x.code === code); return it ? t(it.key) : code; };
-  const rpv = (n) => 'Rp ' + (Number(n) % 1 ? fmtDec(n, 1) : fmtInt(n));
-  const rateTxt = (it) => rpv(it.idr) + (it.unit === 'm2' ? '/m²' : '/m³');
+  const seg = TAB.services === 'com' ? 'com' : 'ind';
+  const M = recModel();
+  const P = M.P;
+  const rows = seg === 'ind' ? M.ind : M.comIdle;
+  const S = recSum(rows);
+  const atFill = S.base + S.util * P.fill / 100;
+  const rate = (n, unit) => 'Rp ' + (Number(n) % 1 ? fmtDec(n, n < 100 ? 2 : 1) : fmtInt(n)) + (unit || '');
+  const short = (n) => fmtRpShort(n).replace(/^Rp\s/, '');
+  const owners = {};
+  (STATE.owners || []).forEach((o) => { owners[o.id] = o.name; });
+  const plotName = (r) => {
+    const a = r.a;
+    if (seg === 'ind') return { main: a.blok || String(a.asset_id || ''), sub: String(a.asset_id || '') };
+    return { main: [a.blok, a.nomor].filter(Boolean).join(' · ') || String(a.asset_id || ''), sub: String(a.asset_id || '') };
+  };
+
   const tabs = `<div class="tabs">
-    <div class="tab ${tab === 'rates' ? 'active' : ''}" data-tab="services" data-t="rates">${esc(t('s.tab.rates'))}<span class="n">${fmtInt(items.length)}</span></div>
-    <div class="tab ${tab === 'billing' ? 'active' : ''}" data-tab="services" data-t="billing">${esc(t('s.tab.billing'))}<span class="n">${fmtInt(inv.length)}</span></div>
+    <div class="tab ${seg === 'ind' ? 'active' : ''}" data-tab="services" data-t="ind">${esc(t('s.tab.ind'))}<span class="n">${fmtInt(M.ind.length)}</span></div>
+    <div class="tab ${seg === 'com' ? 'active' : ''}" data-tab="services" data-t="com">${esc(t('s.tab.com'))}<span class="n">${fmtInt(M.comIdle.length)}</span></div>
   </div>`;
-  let html = tabs + termLine(['serviceCharge']);
 
-  if (tab === 'rates') {
-    const cols = numberedCols([
-      { w: '22%', label: t('s.col.item') }, { w: '8%', label: t('s.col.unit') },
-      { w: '11%', label: t('s.col.usc'), align: 'right' }, { w: '12%', label: t('s.col.rp'), align: 'right' },
-      { w: '27%', label: t('s.col.basis') }, { w: '20%', label: t('s.col.applies') },
-    ]);
-    const basisKey = { mc: 's.basis.mc', water: 's.basis.water', ww: 's.basis.ww', waste: 's.basis.waste' };
-    const body = items.map((it, idx) => `<tr>
-      <td class="num no">${idx + 1}</td>
-      <td><div class="oname">${esc(t(it.key))}</div></td>
-      <td class="mono">${esc(it.unit === 'm2' ? 'm²' : 'm³')}</td>
-      <td class="num mono">${it.usc % 1 ? fmtDec(it.usc, 2) : fmtInt(it.usc)}</td>
-      <td class="num mono">${esc(rpv(it.idr))}${it.unit === 'm2' ? '/m²' : '/m³'}</td>
-      <td>${esc(t(basisKey[it.code] || 's.basis.mc'))}</td>
-      <td>${esc(it.code === 'waste' ? t('s.applies.waste') : t('s.applies.all'))}</td></tr>`).join('') || emptyRow(cols.length);
+  const portInd = recSum(M.ind).total, portCom = recSum(M.comIdle).total, port = portInd + portCom;
+  let html = tabs + termLine(['serviceCharge', 'occupancy']);
+  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 's.scope.ind' : 's.scope.com'))}</p></div>`;
+  html += `<div class="help" style="margin:-4px 0 14px">${esc(t('s.portfolio', { total: fmtRpShort(port), ind: fmtRpShort(portInd), com: fmtRpShort(portCom), ip: port ? fmtDec(portInd / port * 100, 1) : '0', cp: port ? fmtDec(portCom / port * 100, 1) : '0' }))}</div>`;
 
-    const mCols = [{ w: '16%', label: t('a.filterType') }].concat(
-      items.map((it) => ({ w: '21%', label: t(it.key), align: 'right' })));
-    const mRows = types.map((ty) => `<tr><td><b style="font-weight:600">${esc(E('btype', ty))}</b></td>${items.map((it) => {
-      if (!applies(it.code, ty)) return '<td class="num" style="color:#9AA0A8">—</td>';
-      return `<td class="num mono">${esc(rateTxt(it))}</td>`;
-    }).join('')}</tr>`).join('');
-
-    html += `<div class="grid g-4" style="margin-bottom:16px">
-      ${kpiCard(t('s.kpi.net'), fmtRpShort(net), t('s.kpi.netFoot', { n: fmtInt(inv.length) }), 't')}
-      ${kpiCard(t('s.kpi.vat'), fmtRpShort(vat), t('s.kpi.vatFoot'), '')}
-      ${kpiCard(t('s.kpi.pph'), fmtRpShort(pph), t('s.kpi.pphFoot'), 'r')}
-      ${kpiCard(t('s.kpi.gross'), fmtRpShort(gross), t('s.kpi.grossFoot'), '')}
-    </div>
-    <div class="sec-head" style="margin-top:0"><p>${esc(t('s.descRates'))}</p></div>
-    <div class="card flat"><div class="toolbar"><span class="count">${fmtInt(items.length)} ${esc(t('s.col.item'))} · ${esc(t('s.fxLine', { fx: fmtInt(SERVICE_FX) }))}</span></div>
-      ${tableHtml(cols, body, '', 1180)}</div>
-    <div class="card flat" style="margin-top:16px">
-      <div class="card-head" style="padding:16px 20px 0"><h3>${esc(t('s.matrix'))}</h3><span class="hint">${esc(t('s.matrixNote'))}</span></div>
-      <div style="padding:8px 0 6px">${tableHtml(mCols, mRows, '', 900)}</div>
-    </div>
-    <div class="help" style="margin-top:12px;line-height:1.7">${esc(t('s.note.waste'))}<br>${esc(t('s.note.area'))}<br>${esc(t('s.note.water30'))}<br>${esc(t('s.note.coverage'))}<br>${esc(t('s.note.tax'))}</div>`;
-  } else {
-    const cols = numberedCols([
-      { w: '7%', label: t('s.col.inv') }, { w: '12%', label: t('F.tenant') }, { w: '6%', label: t('a.filterType') },
-      { w: '6%', label: t('s.col.area'), align: 'right' },
-      { w: '8%', label: t('s.col.mcShort'), align: 'right' }, { w: '7%', label: t('s.col.water'), align: 'right' },
-      { w: '8%', label: t('s.col.ww'), align: 'right' }, { w: '7%', label: t('s.col.waste'), align: 'right' },
-      { w: '8%', label: t('s.col.sell'), align: 'right' }, { w: '8%', label: 'PPN', align: 'right' },
-      { w: '7%', label: 'PPh 23', align: 'right' }, { w: '8%', label: t('s.col.total'), align: 'right' },
-      { w: '8%', label: t('s.col.due') },
-    ]);
-    const amt = (v, code) => { const l = v.items.find((i) => i.code === code); return l ? fmtRpMini(l.amt) : '—'; };
-    const body = inv.map((v, idx) => `<tr>
-      <td class="num no">${idx + 1}</td>
-      <td class="mono">${esc(v.inv)}</td>
-      <td><div class="oname">${esc(v.tenant)}</div><div class="osub mono">${esc(v.cust)} · ${esc(v.block)}</div></td>
-      <td>${esc(E('btype', v.btype))}</td>
-      <td class="num">${fmtArea(v.area)}</td>
-      <td class="num">${amt(v, 'mc')}</td><td class="num">${amt(v, 'water')}</td>
-      <td class="num">${amt(v, 'ww')}</td><td class="num">${amt(v, 'waste')}</td>
-      <td class="num">${fmtRpMini(v.sell)}</td><td class="num">${fmtRpMini(v.vat)}</td>
-      <td class="num">${v.pph ? fmtRpMini(v.pph) : '—'}</td>
-      <td class="num"><b>${fmtRpMini(v.total)}</b></td>
-      <td class="date">${fmtDate(v.due)}</td></tr>`).join('') || emptyRow(cols.length);
-
-    const lCols = numberedCols([
-      { w: '10%', label: t('s.col.inv') }, { w: '26%', label: t('s.col.item') },
-      { w: '11%', label: t('s.col.qty'), align: 'right' }, { w: '8%', label: t('s.col.unit') },
-      { w: '16%', label: t('s.col.rate'), align: 'right' }, { w: '20%', label: t('s.col.amount'), align: 'right' },
-      { w: '9%', label: 'PPN' },
-    ]);
-    let lineNo = 0;
-    const lRows = inv.map((v) => v.items.map((l) => `<tr>
-      <td class="num no">${++lineNo}</td>
-      <td class="mono">${esc(v.inv)}</td>
-      <td>${esc(itemName(l.code))}${l.note ? `<div class="osub">${esc(LANG === 'en' ? l.note.en : l.note.id)}</div>` : ''}</td>
-      <td class="num">${fmtDec(l.qty, l.qty % 1 ? 1 : 0)}</td>
-      <td class="mono">${l.code === 'mc' ? 'm²' : 'm³'}</td>
-      <td class="num mono">${esc(rpv(l.rate))}</td>
-      <td class="num">${fmtRpShort(l.amt)}</td>
-      <td>${esc(l.code === 'water' ? t('s.v.exempt') : t('s.v.taxed'))}</td></tr>`).join('')).join('');
-
-    html += `<div class="grid g-4" style="margin-bottom:16px">
-      ${kpiCard(t('s.kpi.cycle'), t('s.cycleOct'), t('s.kpi.cycleFoot', { due: fmtDate(inv[0].due) }), '')}
-      ${kpiCard(t('s.kpi.invoices'), fmtInt(inv.length), t('s.kpi.invoicesFoot', { types: fmtInt(new Set(inv.map((v) => v.btype)).size) }), 't')}
-      ${kpiCard(t('s.kpi.avgInv'), fmtRpShort(inv.length ? gross / inv.length : 0), t('s.kpi.avgInvFoot'), '')}
-      ${kpiCard(t('s.kpi.largest'), fmtRpShort(Math.max.apply(null, inv.map((v) => v.total))), t('s.kpi.largestFoot'), 'r')}
-    </div>
-    <div class="sec-head" style="margin-top:0"><p>${esc(t('s.descBilling'))}</p></div>
-    <div class="card flat"><div class="toolbar"><span class="count">${fmtInt(inv.length)} ${esc(t('s.col.inv'))} · ${esc(fmtRp(gross))}</span></div>
-      ${tableHtml(cols, body, '', 1240)}</div>
-    <div class="card flat" style="margin-top:16px">
-      <div class="card-head" style="padding:16px 20px 0"><h3>${esc(t('s.lines'))}</h3><span class="hint">${esc(t('s.linesNote'))}</span></div>
-      <div style="padding:8px 0 6px">${tableHtml(lCols, lRows, '', 1100)}</div>
-    </div>
-    <div class="help" style="margin-top:12px;line-height:1.7">${esc(t('s.note.waste'))}<br>${esc(t('s.note.water30'))}<br>${esc(t('s.note.pph'))}</div>`;
+  if (seg === 'com') {
+    const blank = recSum(M.comBlank), inUse = recSum(M.comInUse);
+    html += `<div class="card flat" style="padding:14px 20px;margin-bottom:16px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.vacant'))}</div><div class="k-value">${fmtInt(M.comIdle.length)}</div><div class="k-foot">${esc(t('s.scope.model'))} · ${esc(fmtArea(recSum(M.comIdle).ba))} m²</div></div>
+      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.inuse'))}</div><div class="k-value">${fmtInt(M.comInUse.length)}</div><div class="k-foot">${esc(t('s.scope.out'))} · ${esc(fmtArea(inUse.ba))} m²</div></div>
+      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.blank'))}</div><div class="k-value">${fmtInt(M.comBlank.length)}</div><div class="k-foot">${esc(t('s.scope.blankFoot', { v: fmtRpShort(blank.total) }))}</div></div>
+    </div></div>`;
   }
+
+  html += `<div class="grid g-4" style="margin-bottom:16px">
+    ${kpiCard(t('s.k.plots'), fmtInt(S.n), t('s.k.plotsFoot', { ba: fmtArea(S.ba), ua: fmtArea(S.ua) }), '')}
+    ${kpiCard(t('s.k.base'), fmtRpShort(S.base), t('s.k.baseFoot', { yr: fmtRpShort(S.base * 12) }), 't')}
+    ${kpiCard(t('s.k.util'), fmtRpShort(S.util), t('s.k.utilFoot', { w: short(S.water), ww: short(S.ww), s: short(S.waste) }), 'r')}
+    ${kpiCard(t('s.k.fill', { f: fmtInt(P.fill) }), fmtRpShort(atFill), t('s.k.fillFoot', { yr: fmtRpShort(atFill * 12), full: fmtRpShort(S.total * 12) }), '')}
+  </div>`;
+
+  /* ---- revenue bridge ---- */
+  const bCols = [
+    { w: '24%', label: t('s.col.item') }, { w: '30%', label: t('s.col.basis') },
+    { w: '12%', label: t('s.col.qty'), align: 'right' }, { w: '8%', label: t('s.col.unit') },
+    { w: '13%', label: t('s.col.rate'), align: 'right' },
+    { w: '13%', label: t('s.col.monthly'), align: 'right' }, { w: '14%', label: t('s.col.annual'), align: 'right' },
+  ];
+  const bRow = (name, basis, qty, unit, r, m, a, cls) => `<tr${cls ? ' style="border-top:2px solid #E1DCD3"' : ''}>
+    <td>${cls ? '<b>' : ''}${esc(name)}${cls ? '</b>' : ''}</td>
+    <td><span class="osub" style="font-size:11.5px">${esc(basis)}</span></td>
+    <td class="num">${fmtArea(qty)}</td><td class="mono">${esc(unit)}</td>
+    <td class="num mono">${esc(r)}</td>
+    <td class="num${cls ? '' : ''}">${cls ? '<b>' + fmtRpShort(m) + '</b>' : fmtRpShort(m)}</td>
+    <td class="num">${cls ? '<b>' + fmtRpShort(a) + '</b>' : fmtRpShort(a)}</td></tr>`;
+  const bridgeBody = [
+    bRow(t('s.line.base'), t('s.b.billed'), S.ba, 'm²', rate(REC_RATE.mc), S.base, S.base * 12, false),
+    bRow(t('s.line.water'), t('s.b.water', { wi: fmtDec(P.wi, 3) }), S.wm, 'm³', rate(REC_RATE.water), S.water, S.water * 12, false),
+    bRow(t('s.line.ww'), t('s.b.ww', { idx: fmtDec(P.wwIdx, 2) }), S.wm * P.wwIdx, 'm³', rate(REC_RATE.ww), S.ww, S.ww * 12, false),
+    (seg === 'ind'
+      ? bRow(t('s.line.waste'), t('s.b.waste', { wsi: fmtDec(P.wsi, 5) }), S.wasteQ, 'm³', rate(REC_RATE.waste), S.waste, S.waste * 12, false)
+      : `<tr><td>${esc(t('s.line.waste'))}</td><td><span class="osub" style="font-size:11.5px">${esc(t('s.b.wasteNA'))}</span></td><td class="num">—</td><td class="mono">—</td><td class="num mono">—</td><td class="num">—</td><td class="num">—</td></tr>`),
+    `<tr style="border-top:2px solid #E1DCD3"><td colspan="5"><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtRpShort(S.total)}</b></td><td class="num"><b>${fmtRpShort(S.total * 12)}</b></td></tr>`,
+  ].join('');
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.bridge'))}</h3><span class="hint">${esc(t('s.bridgeNote'))}</span></div>
+    ${tableHtml(bCols, bridgeBody, '', 1120)}</div>`;
+
+  /* ---- by building type ---- */
+  const groups = recByType(rows);
+  const tCols = [
+    { w: '24%', label: t('s.col.type') }, { w: '8%', label: t('s.col.plots'), align: 'right' },
+    { w: '14%', label: t('s.col.billable'), align: 'right' },
+    { w: '15%', label: t('s.line.base'), align: 'right' },
+    { w: '14%', label: t('s.col.util'), align: 'right' },
+    { w: '14%', label: t('s.col.total'), align: 'right' },
+    { w: '11%', label: t('s.col.perM2'), align: 'right' },
+  ];
+  const tBody = groups.map((g) => `<tr>
+    <td><b style="font-weight:600">${esc(g.label)}</b></td>
+    <td class="num">${fmtInt(g.n)}</td>
+    <td class="num">${fmtArea(g.ba)}</td>
+    <td class="num">${fmtRpShort(g.base)}</td>
+    <td class="num">${fmtRpShort(g.util)}</td>
+    <td class="num"><b>${fmtRpShort(g.total)}</b></td>
+    <td class="num mono">${g.ba ? fmtInt(g.total / g.ba) : '—'}</td></tr>`).join('') || emptyRow(tCols.length);
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.byType'))}</h3><span class="hint">${fmtInt(groups.length)} ${esc(t('s.col.type'))}</span></div>
+    <div style="padding:6px 0">${tableHtml(tCols, tBody + `<tr style="border-top:2px solid #E1DCD3"><td><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtInt(S.n)}</b></td><td class="num"><b>${fmtArea(S.ba)}</b></td><td class="num"><b>${fmtRpShort(S.base)}</b></td><td class="num"><b>${fmtRpShort(S.util)}</b></td><td class="num"><b>${fmtRpShort(S.total)}</b></td><td class="num mono"><b>${S.ba ? fmtInt(S.total / S.ba) : '—'}</b></td></tr>`, '', 1000)}</div></div>`;
+
+  /* ---- occupancy scenarios + chart ---- */
+  const levels = [0, 25, 50, 75, 100];
+  const sCols = [
+    { w: '22%', label: t('s.col.occupancy') }, { w: '28%', label: t('s.col.monthly'), align: 'right' },
+    { w: '28%', label: t('s.col.annual'), align: 'right' },
+    { w: '22%', label: t('s.col.util'), align: 'right' },
+  ];
+  const sBody = levels.map((l) => {
+    const m = S.base + S.util * l / 100, u = S.util * l / 100, on = Math.abs(l - P.fill) < 0.5;
+    return `<tr${on ? ' style="background:#FBF6EC"' : ''}>
+      <td><b style="font-weight:600">${l}%</b>${on ? ' · ' + esc(t('s.col.target')) : ''}</td>
+      <td class="num">${fmtRpShort(m)}</td><td class="num">${fmtRpShort(m * 12)}</td>
+      <td class="num">${u ? '+' + fmtRpShort(u) : '—'}</td></tr>`;
+  }).join('');
+  html += `<div class="grid g-2" style="margin-bottom:16px;align-items:start">
+    <div class="card flat"><div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.scen'))}</h3><span class="hint">${esc(t('s.scenNote'))}</span></div>
+      <div style="padding:6px 0">${tableHtml(sCols, sBody, '', 520)}</div></div>
+    <div class="card"><div class="card-head"><h3>${esc(t('s.ch.scen'))}</h3></div><div id="ch-svc-scen" class="chart"></div></div>
+  </div>`;
+
+  /* ---- largest contributors ---- */
+  const top = rows.slice().sort((a, b) => b.total - a.total).slice(0, 10);
+  const pCols = numberedCols([
+    { w: '26%', label: t('s.col.asset') }, { w: '27%', label: t('s.col.owner') },
+    { w: '13%', label: t('s.col.type') }, { w: '13%', label: t('s.col.billable'), align: 'right' },
+    { w: '13%', label: t('s.col.total'), align: 'right' },
+  ]);
+  const pBody = top.map((r) => {
+    const nm = plotName(r);
+    const who = seg === 'ind' ? (owners[r.a.owner_id] || '—') : (r.a.ownerName || '—');
+    return `<tr>
+      <td><div class="oname mono">${esc(nm.main)}</div><div class="osub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nm.sub)}</div></td>
+      <td><div class="oname">${esc(who)}</div></td>
+      <td>${esc(recTypeLabel(r.a.btype))}</td>
+      <td class="num">${fmtArea(r.ba)}</td>
+      <td class="num"><b>${fmtRpShort(r.total)}</b></td></tr>`;
+  }).join('') || emptyRow(pCols.length);
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.top'))}</h3><span class="hint">${esc(t('s.topNote'))}</span></div>
+    ${tableHtml(pCols, pBody, '', 1040)}</div>`;
+
+  /* ---- assumptions ---- */
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.assump'))}</h3><span class="hint">${esc(t('s.assumpNote'))}</span></div>
+    <div style="padding:12px 20px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <div class="rng"><b>${esc(t('s.a.wi'))}</b><input data-num="services" data-f="wi" type="number" min="0" step="0.001" value="${esc(P.wi)}"><span class="u">m³/m²</span></div>
+      <div class="rng"><b>${esc(t('s.a.wsi'))}</b><input data-num="services" data-f="wsi" type="number" min="0" step="0.0001" value="${esc(P.wsi)}"><span class="u">m³/m²</span></div>
+      <div class="rng"><b>${esc(t('s.a.idx'))}</b><input data-num="services" data-f="wwIdx" type="number" min="0" step="0.01" value="${esc(P.wwIdx)}"><span class="u">×</span></div>
+      <div class="rng"><b>${esc(t('s.a.fill'))}</b><input data-num="services" data-f="fill" type="number" min="0" max="100" step="5" value="${esc(P.fill)}"><span class="u">%</span></div>
+      <button class="btn ghost" data-reclear="services">${esc(t('s.a.reset'))}</button>
+      <span class="hint">${esc(t('s.a.observed', { wi: fmtDec(SAMPLE_WI, 4), wsi: fmtDec(SAMPLE_WSI, 5) }))}</span>
+    </div></div>`;
+
+  /* ---- method and calibration samples ---- */
+  const cCols = [
+    { w: '18%', label: t('s.col.inv') }, { w: '12%', label: t('s.col.type') },
+    { w: '16%', label: t('s.col.billable'), align: 'right' },
+    { w: '18%', label: t('s.col.water'), align: 'right' },
+    { w: '18%', label: t('s.col.ww'), align: 'right' },
+    { w: '18%', label: t('s.col.waste'), align: 'right' },
+  ];
+  const cBody = SERVICE_CALIBRATION.map((x) => `<tr>
+    <td class="mono">${esc(x.inv)}</td><td>${esc(recTypeLabel(x.btype))}</td>
+    <td class="num">${fmtArea(x.area)}</td><td class="num">${fmtArea(x.water)}</td>
+    <td class="num">${fmtArea(x.ww)}</td><td class="num">${x.waste ? fmtArea(x.waste) : '—'}</td></tr>`).join('');
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.method'))}</h3><span class="hint">${esc(t('s.sampleNote'))}</span></div>
+    <div style="padding:12px 20px 4px"><p class="hint" style="line-height:1.75;margin:0">${esc(t('s.methodText', { fx: fmtInt(SERVICE_FX), wi: fmtDec(SAMPLE_WI, 4), wsi: fmtDec(SAMPLE_WSI, 5) }))}</p></div>
+    <div style="padding:4px 0 8px">${tableHtml(cCols, cBody, '', 900)}</div>
+    <div class="help" style="padding:0 20px 16px;line-height:1.7">${esc(t('s.methodExcluded'))}</div></div>`;
+
   el('view').innerHTML = html;
+
+  chart('ch-svc-scen', {
+    grid: { left: 74, right: 22, top: 30, bottom: 24 },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps) => ps.map((p) => p.seriesName + ': ' + fmtRpShort(p.value)).join('<br>') },
+    legend: { top: 0, left: 0, itemWidth: 10, itemHeight: 8, textStyle: { fontSize: 10.5, color: '#3C4552' } },
+    xAxis: Object.assign({ type: 'category', data: levels.map((l) => l + '%') }, AXIS),
+    yAxis: Object.assign({}, AXIS, { type: 'value', axisLabel: { formatter: (v) => fmtRpShort(v), color: '#6C727C', fontSize: 10.5 } }),
+    series: [
+      { name: t('s.ch.base'), type: 'bar', stack: 'r', barWidth: 26, itemStyle: { color: '#182A42' }, data: levels.map(() => Math.round(S.base)) },
+      { name: t('s.ch.util'), type: 'bar', stack: 'r', barWidth: 26, itemStyle: { color: '#A9701C' }, data: levels.map((l) => Math.round(S.util * l / 100)), label: { show: true, position: 'top', fontSize: 10.5, color: '#6C727C', formatter: (p) => fmtRpShort(S.base + p.value) } },
+    ],
+  });
 }
 
 /* ================= ESTATE MANAGEMENT ================= */
@@ -4340,6 +4556,13 @@ function bindEvents() {
       renderView();
       return;
     }
+    const rclr = e.target.closest('[data-reclear]');
+    if (rclr) {
+      FILTER[rclr.dataset.reclear] = {};
+      try { localStorage.removeItem('ji_rec_assump'); } catch (err) { /* quota */ }
+      renderView();
+      return;
+    }
     const row = e.target.closest('tr[data-entity]');
     if (row) {
       if (row.dataset.entity === 'validation') { openValidation(row.dataset.id); return; }
@@ -4433,6 +4656,7 @@ function bindEvents() {
       const key = num.dataset.num, fld = num.dataset.f;
       FILTER[key] = FILTER[key] || {};
       FILTER[key][fld] = num.value;
+      if (key === 'services') { try { localStorage.setItem('ji_rec_assump', JSON.stringify(FILTER.services)); } catch (err) { /* quota */ } }
       PAGE[key] = 1;
       clearTimeout(qTimer);
       qTimer = setTimeout(() => {
