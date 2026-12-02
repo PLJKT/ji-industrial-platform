@@ -37,7 +37,7 @@ password before serving the data.
 | Industrial registry | One asset-centric register: each vacant plot joins its owner name, business industry, contact, zone, building type, building area, location identification, survey status, motive, ask price, pressure and KYC, plus matched demand | assets, owners, demands |
 | Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey of 30 Nov – 1 Dec 2026 (67 plots answered, queue synced) | commercial |
 | Data validation | Field verification queue for every record not yet surveyed — industrial assets and commercial plots on two separate queues: visit date (actual, attempted or planned), person in charge, result and photographs. Both queues are read-only views of what is already recorded — the commercial one of the field survey form, the industrial one of the register — plus the four fields a visit actually produces | assets, commercial, validations |
-| Service revenue | Recovery potential from the vacant stock: the maintenance base plus water, wastewater and waste, with industrial and commercial as separate blocks and editable assumptions | assets, commercial, rate calibration |
+| Service revenue | Monetisation view of the vacant stock: bill-now maintenance, activate-on-occupancy utilities, industrial priced and commercial unpriced until a rate exists | assets, commercial, rate calibration |
 | ~~Water & waste~~ | Hidden from navigation in this release. The plants / metrics register, efficiency indicator framework and readings view are kept in the code and data for future re-enablement | plants, metrics (retained) |
 | Glossary | Regulatory and technical terms with definitions in both languages | 36 entries |
 | Settings | Language, import / export, storage status, record ownership, data rules | — |
@@ -54,10 +54,11 @@ The Overview is a live snapshot, not a narrative cover page. Every number is rec
 - Eight KPIs: industrial plots 188 (862,796 m² land / 306,549 m² building), commercial plots 142
   (7,806 m² land / 17,865.5 m² building), total land 870,602 m² plus 324,414.5 m² building, owners 171
   with all 188 plots linked, validation coverage 0% (0 surveyed of 330), open demand 0, recovery
-  potential Rp 1.30 bn a month at full use (Rp 1.29 bn industrial + Rp 10.5 m commercial), and 22 commercial plots carrying source gaps (47 flags).
+  potential Rp 1.29 bn a month at full use — industrial priced, commercial not yet priced — and 22
+  commercial plots carrying source gaps (47 flags).
 - A nine-row module table with record counts and a snapshot line per module: Industrial registry,
   Owners, Commercial registry (including the Owner 114 / GBC 20 / Belum BAST 8 split), Data validation,
-  Demand, Service revenue (recovery potential, industrial and commercial split), Water & waste (retained but hidden), Glossary,
+  Demand, Service revenue (monetisation potential, industrial priced and commercial unpriced), Water & waste (retained but hidden), Glossary,
   and Settings (access-log count against the 300-entry cap). Each row has a shortcut into its view;
   Demand lands directly on the Demand tab.
 - Four charts: records by register, commercial ownership, land and building area by register, and
@@ -355,10 +356,33 @@ revised January 2023** (52 pages), kept clause by clause so every line can be ch
 
 ## Service revenue
 
-`?v=services` — recovery potential, not a billing ledger. The page answers one question: how much the
-estate's own service and utility lines can recover from the vacant stock. Industrial and commercial
-are separate blocks (two tabs, each with its own KPI row, revenue bridge, type table, occupancy ladder
-and contributor list), and the Overview adds the two together on one line.
+`?v=services` — the monetisation view of the idle stock, not a billing ledger.
+
+**What monetisation means here.** Three levers, and the page says which one it measures:
+
+- **Bill now** — maintenance charge on the vacant register. Already invoiced, no tenant needed, so it
+  is the floor of the recovery.
+- **Activate** — water, wastewater, waste and rent start when a unit is occupied. This is the upside,
+  and it needs a tenant and fit-out.
+- **Transact** — sale or lease of the asset itself, priced on the owner register and outside this page.
+
+The page models the first two: the recurring service and utility recovery of the vacant stock.
+
+**Industrial is priced; commercial is not.** The four October 2026 bills calibrate the industrial rate
+card and the method. No commercial rate card exists yet, so the commercial tab reports only what is
+known — 30 confirmed vacant units over 4,775 m² in 12 building types — and stays outside the portfolio
+total. A planning rate can be typed in, or the industrial rate applied with one click, and the tab then
+prices the block under a visible "planning figure" banner. The Overview carries the same distinction:
+"Rp 1.29 bn industrial — the commercial block is not priced yet".
+
+**Evidence grades.** Each revenue line carries a grade, so a reader can see which numbers are hard:
+
+| Grade | Meaning | Lines |
+|---|---|---|
+| A | rate and volume both from invoices | maintenance on building area |
+| B | rate from invoices, volume modelled from the register | maintenance on Kavling land (one invoice, 85% of the base); clean water and wastewater (intensity from four bills) |
+| C | thin sample, two bills — indicative | waste hauling |
+| P | planning input, not measured | commercial lines once a rate is entered |
 
 **The four October 2026 bills are calibration only.** They fix the unit rates and the calculation
 method; no billed amount is stored in the register and no invoice appears as data. Only the four
@@ -383,28 +407,42 @@ month. The model defaults round down to 0.04 and 0.00087.
 | Wastewater treatment | m³ | 13,440 / m³ | water m³ × 0.85 index |
 | Waste hauling | m³ | 56,000 / m³ | TOB and Kavling built area only, as invoiced |
 
-**Model, per plot**
+**The algorithm, per plot**
+
+```
+potential = billed m² × maintenance rate
+          + built m² × intensity × (water rate + 0.85 × wastewater rate)
+          + built m² × waste intensity × waste rate
+          with the second and third terms multiplied by occupancy
+```
 
 - Maintenance = billed area × rate, chargeable while the unit stands empty. Kavling is billed on land
   and every other type on building area, as the invoices show.
-- Clean water = built m² × intensity × rate; wastewater = water m³ × 0.85 × rate; waste = built m² ×
-  waste intensity × rate. Utilities follow built floor area, so a plot with no building recovers
-  maintenance only.
-- Occupancy ladder: the maintenance base stays at 100%; the target occupancy is applied to the utility
-  lines only, so total = base + occupancy × utility.
+- Utilities follow built floor area, so a plot with no building recovers maintenance only; commercial
+  plots are not invoiced for waste, so that line is absent from the commercial tab.
+- Occupancy ladder: the maintenance base stays at 100%; the target occupancy applies to the utility
+  lines only, so total = base + occupancy × utility. The page never counts money it is already
+  collecting as new recovery.
 
 **Scope**
 
 - Industrial: all 188 plots are vacant; billing is active on 184 and on hold on 4. Base Rp 974.0 m a
-  month, utilities Rp 315.8 m → **Rp 1.29 bn a month, Rp 15.48 bn a year at full use**. Kavling lines
-  carry 85% of the base and are the first assumption to test.
-- Commercial: only the 30 plots confirmed Kosong in the field survey (29 in use excluded; the 83
-  unanswered are valued separately at +Rp 20.4 m a month). Base Rp 5.7 m, utilities Rp 4.7 m →
-  **Rp 10.5 m a month, Rp 125.7 m a year at full use**.
-- Portfolio: **Rp 1.30 bn a month at full use, Rp 1.13 bn at the 50% target**.
+  month, utilities Rp 315.8 m → **Rp 1.29 bn a month, Rp 15.48 bn a year at full use**, Rp 1.13 bn at
+  the 50% target. Kavling land carries Rp 929.8 m of the base (85%) on a single invoice — the first
+  assumption to test against a second Kavling bill.
+- Commercial: 30 confirmed vacant (4,775 m², 12 types), 29 seen in use excluded, 83 with no answer
+  listed but not valued. **Monthly potential: not priced** — the block contributes area, not money.
+- Portfolio: **Rp 1.29 bn a month priced**, all of it industrial, Rp 1.13 bn at the 50% target.
 
-**Assumptions are editable** — water intensity, waste intensity, wastewater index and target
-occupancy — kept in this browser only, with a reset to the sample values.
+**What the commercial block needs** before it can be priced like industrial: the commercial
+service-charge schedule (the rate sits in each sale agreement, including the GBC and Belum BAST plots);
+four sample commercial invoices; metered water and waste for shophouses, because the industrial
+0.04 m³/m² does not transfer; and occupancy for the 83 unanswered plots so vacant area is not
+overstated.
+
+**Assumptions are editable** — water intensity, waste intensity, wastewater index, target occupancy and
+the commercial planning rate — kept in this browser only (`ji_rec_assump`), with a reset to the sample
+values.
 
 **Two rate questions stay open.** The waste line prints 3.50 under the US¢ column but bills Rp 56,000
 per m³ (= US$ 3.50, i.e. 350 US¢); the model uses the billed rate. SIB and SFB are billed a 30 m³

@@ -580,3 +580,38 @@ Numbers to check after a rebuild: industrial base Rp 974.0 m / utilities Rp 315.
 Rp 1.29 bn a month (Rp 15.48 bn a year); commercial base Rp 5.7 m / utilities Rp 4.7 m / total
 Rp 10.5 m a month (Rp 125.7 m a year); portfolio Rp 1.30 bn a month, Rp 1.13 bn at 50%; Kavling
 Rp 829.8 m of the industrial base; 30 Kosong, 29 in use, 83 unanswered; estate 82 clauses in 7 parts.
+
+## 2026-12-02 — Service revenue reframed as a portfolio monetisation model
+
+1. **The question changed.** The page no longer answers "what can the utility lines bill"; it answers
+   "what can the idle stock monetise", and it names the three levers before showing any number —
+   bill now (maintenance, already invoiced, the floor), activate (utilities and rent on occupation,
+   the upside), transact (sale or lease, priced on the owner register, outside this page). A three-cell
+   strip carries the framing on both tabs, so nobody reads the page as a rent model.
+2. **Industrial is priced; commercial is not.** The commercial tab now refuses to compute money until
+   a commercial rate exists. It shows only the known facts (30 confirmed vacant, 4,775 m², 12 types,
+   the 29 in use excluded, the 83 unanswered listed but not valued), a four-item list of what is
+   missing, and a planning-rate input with a one-click "use industrial rate" proxy. Later the tab
+   renders the full detail under a "planning figure — not a measured tariff" banner; every commercial
+   figure is graded P. `recAssump` gained `comRate` (default 0 = unpriced) and `recLine` gates
+   commercial money on it, so the dashboard total is industrial-only until a rate is entered.
+3. **Evidence grading.** The revenue bridge gained an evidence column: A rate and volume from
+   invoices (maintenance on buildings), B rate from invoices and volume modelled (Kavling land on a
+   single invoice at 85% of the base; water and wastewater intensities from four bills), C thin sample
+   (waste, two bills), P planning. The bridge also splits maintenance into buildings and Kavling land
+   so the 85% concentration is visible instead of buried in one line.
+4. **Energy of the page kept, order changed.** The tabs, KPI row, bridge, type table, occupancy ladder,
+   chart, top-ten and method card stay; the levers strip and the algorithm line were added above them,
+   and the page states that occupancy applies to the utility terms only.
+5. **Wording and numbers.** `s.portfolio` reads "priced today … the commercial block holds N vacant
+   units over X m² but has no rate"; a second key covers the priced case. `d.k.revFoot` gained
+   `d.k.revFoot2` for the unpriced case. `s.k.noprice` became "Monthly potential". The old
+   `s.scope.blankFoot` valuation of the 83 unanswered plots (+Rp 20.4 m) is gone — answering them is
+   now a data-collection item, not a number.
+
+Numbers to check after a rebuild: industrial 188 plots, 812,766 m² billed, base Rp 974.0 m, utilities
+Rp 315.8 m, Rp 1.29 bn a month and Rp 15.48 bn a year, Rp 1.13 bn at 50%; Kavling land Rp 829.8 m of
+the base and buildings Rp 144.3 m; commercial 30 plots / 4,775 m² / 12 types, monthly potential "not
+priced", three KPIs read — / no rate card / not priced; the proxy button yields Rp 5.7 m base +
+Rp 4.7 m utilities = Rp 10.5 m at full use, flagged planning; reset returns to unpriced; dashboard
+recovery potential Rp 1.29 bn with the foot "industrial — the commercial block is not priced yet".

@@ -730,6 +730,7 @@ const STR = {
   'd.k.demFoot': ['{n} linked to a plot', '{n} tertaut ke kavling'],
   'd.k.rev': ['Recovery potential, monthly', 'Potensi pemulihan, bulanan'],
   'd.k.revFoot': ['{ind} industrial + {com} commercial at full use', '{ind} industri + {com} komersial saat terpakai penuh'],
+  'd.k.revFoot2': ['{ind} industrial — the commercial block is not priced yet', '{ind} industri — blok komersial belum terhitung'],
   'd.k.gaps': ['Plots with source gaps', 'Kavling dengan celah data'],
   'd.k.gapsFoot': ['{n} flags in the commercial layer', '{n} tanda pada layer komersial'],
 
@@ -896,7 +897,43 @@ const STR = {
   /* ---- service revenue: recovery potential (rebuilt Dec 2026) ---- */
   's.tab.ind': ['Industrial', 'Industri'],
   's.tab.com': ['Commercial', 'Komersial'],
-  's.portfolio': ['At full use the two blocks recover {total} a month: industrial {ip}% and commercial {cp}% of it.', 'Saat terisi penuh kedua blok memulihkan {total} sebulan: industri {ip}% dan komersial {cp}% dari jumlah itu.'],
+  's.portfolio': ['Priced today: {total} a month from the industrial stock. The commercial block holds {cn} vacant units over {ba} m² but has no rate, so it stays outside the total until one is entered.', 'Terhitung hari ini: {total} sebulan dari stok industri. Blok komersial menampung {cn} unit kosong seluas {ba} m² tetapi belum bertarif, jadi di luar total sampai tarif dimasukkan.'],
+  's.portfolio2': ['At full use the two blocks recover {total} a month: industrial {ip}% and commercial {cp}% of it.', 'Saat terisi penuh kedua blok memulihkan {total} sebulan: industri {ip}% dan komersial {cp}% dari jumlah itu.'],
+  's.lev.bill': ['Bill now', 'Tagih sekarang'],
+  's.lev.billT': ['Maintenance charge on the vacant register. It is already invoiced and needs no tenant, so it is the floor of the recovery.', 'Biaya pemeliharaan atas register kosong. Sudah ditagih dan tidak butuh penyewa, jadi ini dasar pemulihan.'],
+  's.lev.act': ['Activate', 'Aktifkan'],
+  's.lev.actT': ['Water, wastewater, waste and rent start when a unit is occupied. This is the upside, and it needs a tenant and fit-out.', 'Air, air limbah, sampah, dan sewa mulai saat unit dipakai. Ini sisi upside, butuh penyewa dan fit-out.'],
+  's.lev.trx': ['Transact', 'Transaksikan'],
+  's.lev.trxT': ['Sale or lease of the asset itself. It is priced on the owner register and sits outside this page.', 'Jual atau sewa asetnya sendiri. Dihitung di register pemilik dan di luar halaman ini.'],
+  's.k.rate': ['Maintenance rate', 'Tarif pemeliharaan'],
+  's.k.rateFoot': ['No commercial rate card yet', 'Belum ada kartu tarif komersial'],
+  's.k.types': ['Building types', 'Tipe bangunan'],
+  's.k.noprice': ['Monthly potential', 'Potensi bulanan'],
+  's.k.nopriceV': ['Not priced', 'Belum terhitung'],
+  's.k.nopriceFoot': ['Enter a rate below to price the block', 'Masukkan tarif di bawah untuk menilai blok'],
+  's.miss': ['What is missing', 'Yang belum ada'],
+  's.missNote': ['Four inputs would let this block be priced the way industrial is', 'Empat input membuat blok ini dapat dinilai seperti industri'],
+  's.miss.1': ['Commercial service-charge schedule — the rate sits in each sale agreement, including the GBC and Belum BAST plots.', 'Jadwal biaya layanan komersial — tarif ada di tiap perjanjian jual, termasuk kavling GBC dan Belum BAST.'],
+  's.miss.2': ['Four sample commercial invoices, the same way the industrial card was built.', 'Empat tagihan komersial contoh, seperti kartu industri dibangun.'],
+  's.miss.3': ['Metered water and waste for shophouses — the industrial 0.04 m³/m² does not transfer.', 'Air dan sampah terukur untuk ruko — 0,04 m³/m² industri tidak berlaku otomatis.'],
+  's.miss.4': ['Occupancy for the 83 plots with no answer, so vacant area is not overstated.', 'Okupansi 83 kavling tanpa jawaban, agar luas kosong tidak dilebihkan.'],
+  's.known': ['What is known', 'Yang sudah diketahui'],
+  's.col.built': ['Built m²', 'm² terbangun'],
+  's.col.ev': ['Evidence', 'Bukti'],
+  's.line.baseBld': ['Maintenance — buildings', 'Pemeliharaan — bangunan'],
+  's.line.baseLand': ['Maintenance — Kavling land', 'Pemeliharaan — tanah kavling'],
+  's.b.land': ['Land area × one month, as the Kavling invoice bills it', 'Luas tanah × satu bulan, sesuai faktur kavling'],
+  's.ev.bills': ['bills', 'faktur'],
+  's.ev.land': ['land basis', 'dasar tanah'],
+  's.ev.four': ['4 bills', '4 faktur'],
+  's.ev.two': ['2 bills', '2 faktur'],
+  's.ev.plan': ['planning', 'rencana'],
+  's.ev.legend': ['A — rate and volume both from invoices · B — rate from invoices, volume modelled from the register · C — thin sample (two bills), treat as indicative · P — planning input, not measured', 'A — tarif dan volume dari faktur · B — tarif dari faktur, volume dimodelkan dari register · C — sampel tipis (dua faktur), anggap indikatif · P — input rencana, bukan terukur'],
+  's.a.comRate': ['Commercial rate', 'Tarif komersial'],
+  's.a.comRateNote': ['Planning input only — not a measured tariff', 'Hanya input rencana — bukan tarif terukur'],
+  's.a.proxy': ['Use industrial rate', 'Pakai tarif industri'],
+  's.plan.title': ['Planning figure.', 'Angka rencana.'],
+  's.plan.text': ['The rate below is typed by the user, not read from a commercial bill. Every figure on this tab is an indication until a commercial rate card exists.', 'Tarif di bawah diisi pengguna, bukan dibaca dari faktur komersial. Semua angka pada tab ini indikasi sampai kartu tarif komersial ada.'],
   's.scope.ind': ['All 188 industrial plots are vacant in the 1 Dec 2026 tenant list; billing is active on 184 and on hold on 4. The maintenance charge follows the area the invoice bills — land on the Kavling line, building on the rest. Water, wastewater and waste follow built floor area, so a plot with no building recovers maintenance only.', 'Seluruh 188 kavling industri kosong pada daftar penyewa 1 Des 2026; tagihan aktif pada 184 dan ditunda pada 4. Biaya pemeliharaan mengikuti luas yang ditagihkan faktur — tanah pada baris Kavling, bangunan pada sisanya. Air, air limbah, dan sampah mengikuti luas lantai terbangun, sehingga kavling tanpa bangunan hanya memulihkan pemeliharaan.'],
   's.scope.com': ['Only the 30 plots the field team found empty (Kosong) between 30 Nov and 1 Dec 2026 are in the model. The 29 plots seen in use already pay, so their utilities are not new recovery; the 83 plots with no answer sit outside the model and are valued below.', 'Hanya 30 kavling yang ditemukan kosong oleh tim lapangan antara 30 Nov dan 1 Des 2026 yang masuk model. 29 kavling yang terlihat dipakai sudah membayar, sehingga utilitasnya bukan pemulihan baru; 83 kavling tanpa jawaban berada di luar model dan dinilai di bawah.'],
   's.scope.vacant': ['Confirmed vacant', 'Terkonfirmasi kosong'],
@@ -905,6 +942,7 @@ const STR = {
   's.scope.blankFoot': ['if empty too, +{v}/mo', 'jika kosong juga, +{v}/bln'],
   's.scope.model': ['in the model', 'dalam model'],
   's.scope.out': ['outside the model', 'di luar model'],
+  's.scope.notvalued': ['not valued — answer pending', 'belum dinilai — jawaban tertunda'],
   's.k.plots': ['Idle plots', 'Kavling menganggur'],
   's.k.plotsFoot': ['{ba} m² billable · {ua} m² built', '{ba} m² tertagih · {ua} m² terbangun'],
   's.k.base': ['Maintenance base', 'Dasar pemeliharaan'],
@@ -1808,7 +1846,7 @@ function viewDashboard() {
     ${kpiCard(t('d.k.owners'), fmtInt(own.length), t('d.k.ownersFoot', { n: fmtInt(linkedPlots), owners: fmtInt(own.length) }), '')}
     ${kpiCard(t('d.k.val'), pct(coverage, 1), t('d.k.valFoot', { done: fmtInt(surveyed), total: fmtInt(val.length), queue: fmtInt(pending) }), 'r')}
     ${kpiCard(t('d.k.dem'), fmtInt(openDem.length), t('d.k.demFoot', { n: fmtInt(matched) }), '')}
-    ${kpiCard(t('d.k.rev'), fmtRpShort(revenue), t('d.k.revFoot', { ind: fmtRpShort(recInd.total), com: fmtRpShort(recCom.total) }), 't')}
+    ${kpiCard(t('d.k.rev'), fmtRpShort(revenue), recM.P.comRate ? t('d.k.revFoot', { ind: fmtRpShort(recInd.total), com: fmtRpShort(recCom.total) }) : t('d.k.revFoot2', { ind: fmtRpShort(recInd.total) }), 't')}
     ${kpiCard(t('d.k.gaps'), fmtInt(gapped), t('d.k.gapsFoot', { n: fmtInt(gaps) }), 'r')}
   </div>
 
@@ -2220,11 +2258,13 @@ function viewCommercial() {
   initAllMap(located);
 }
 
-/* ================= SERVICE REVENUE — RECOVERY POTENTIAL ================= */
+/* ================= SERVICE REVENUE — MONETISATION POTENTIAL ================= */
 /* The four October 2026 bills are calibration only: they fix the rate and the
    calculation method, and their amounts are deliberately not part of the register.
-   The page answers one question — what the estate's own service and utility lines
-   can recover from the vacant base — and keeps industrial and commercial apart.
+
+   The page answers the portfolio question — what the idle stock can monetise —
+   and splits the answer into what can be billed today, what arrives on
+   occupation, and what cannot be priced yet (the commercial rate card).
 
    Model per plot:
      maintenance  = billed area × Rp 1,198.4 /m²/month, chargeable while empty
@@ -2233,7 +2273,8 @@ function viewCommercial() {
      waste haul   = built m² × intensity × Rp 56,000 /m³ (TOB and Kavling only, as invoiced)
    Billed area follows the invoice: land on the Kavling line, building on the others.
    Water, wastewater and waste follow built floor area, so a plot with no building
-   earns maintenance only. */
+   recovers maintenance only. The commercial block stays unpriced until a
+   commercial rate is entered: the industrial tariff is not evidence for it. */
 const SERVICE_CALIBRATION = [
   { inv: '26/10/0107', btype: 'kavling', area: 100245, water: 4164, ww: 3539.4, waste: 82 },
   { inv: '26/10/0277', btype: 'tob', area: 864, water: 58, ww: 49.3, waste: 6 },
@@ -2241,7 +2282,7 @@ const SERVICE_CALIBRATION = [
   { inv: '26/10/0191', btype: 'sfb', area: 1741, water: 30, ww: 25.5, waste: 0 },
 ];
 const REC_RATE = { mc: 1198.4, water: 13440, ww: 13440, waste: 56000 };
-const REC_DEFAULT = { wi: 0.04, wwIdx: 0.85, wsi: 0.00087, fill: 50 };
+const REC_DEFAULT = { wi: 0.04, wwIdx: 0.85, wsi: 0.00087, fill: 50, comRate: 0 };
 const REC_KEY = 'ji_rec_assump';
 const SAMPLE_WI = SERVICE_CALIBRATION.reduce((s, x) => s + x.water, 0) / SERVICE_CALIBRATION.reduce((s, x) => s + x.area, 0);
 const SAMPLE_WSI = (() => {
@@ -2255,7 +2296,7 @@ function recAssump() {
   try { saved = JSON.parse(localStorage.getItem(REC_KEY) || '{}') || {}; } catch (e) { saved = {}; }
   const f = FILTER.services || {};
   const pick = (k, cap) => Math.min(cap == null ? Infinity : cap, recNum(f[k], recNum(saved[k], REC_DEFAULT[k])));
-  return { wi: pick('wi'), wwIdx: pick('wwIdx', 1.5), wsi: pick('wsi'), fill: pick('fill', 100) };
+  return { wi: pick('wi'), wwIdx: pick('wwIdx', 1.5), wsi: pick('wsi'), fill: pick('fill', 100), comRate: pick('comRate') };
 }
 function recTypeKey(v) {
   const s = String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
@@ -2276,13 +2317,15 @@ function recWasteOn(x, seg) {
 }
 function recLine(x, seg, P) {
   const ba = recBillable(x, seg), ua = Number(x.build) || 0;
-  const base = ba * REC_RATE.mc;
-  const wm = ua * P.wi;
+  const priced = seg === 'ind' || !!P.comRate;
+  const mcRate = seg === 'com' && P.comRate ? P.comRate : REC_RATE.mc;
+  const base = priced ? ba * mcRate : 0;
+  const wm = priced ? ua * P.wi : 0;
   const water = wm * REC_RATE.water;
   const ww = wm * P.wwIdx * REC_RATE.ww;
-  const wasteQ = recWasteOn(x, seg) ? ua * P.wsi : 0;
+  const wasteQ = (recWasteOn(x, seg) && priced) ? ua * P.wsi : 0;
   const waste = wasteQ * REC_RATE.waste;
-  return { a: x, seg: seg, ba: ba, ua: ua, base: base, wm: wm, water: water, ww: ww, wasteQ: wasteQ, waste: waste, util: water + ww + waste, total: base + water + ww + waste };
+  return { a: x, seg: seg, ba: ba, ua: ua, mcRate: mcRate, base: base, wm: wm, water: water, ww: ww, wasteQ: wasteQ, waste: waste, util: water + ww + waste, total: base + water + ww + waste };
 }
 function recModel() {
   const P = recAssump();
@@ -2301,20 +2344,27 @@ function recByType(rows) {
   const m = {};
   rows.forEach((r) => {
     const k = recTypeKey(r.a.btype) || '-';
-    const g = m[k] = m[k] || { k: k, label: recTypeLabel(r.a.btype), n: 0, ba: 0, base: 0, util: 0, total: 0 };
-    g.n++; g.ba += r.ba; g.base += r.base; g.util += r.util; g.total += r.total;
+    const g = m[k] = m[k] || { k: k, label: recTypeLabel(r.a.btype), n: 0, ba: 0, ua: 0, base: 0, util: 0, total: 0 };
+    g.n++; g.ba += r.ba; g.ua += r.ua; g.base += r.base; g.util += r.util; g.total += r.total;
   });
-  return Object.keys(m).map((k) => m[k]).sort((a, b) => b.total - a.total);
+  return Object.keys(m).map((k) => m[k]).sort((a, b) => b.total - a.total || b.ba - a.ba);
+}
+function recChip(letter, note) {
+  const tone = { A: ['#EAF2EC', '#245C3C'], B: ['#FBF0DE', '#8A5A12'], C: ['#F7E9E7', '#8C2F39'], P: ['#EFECE5', '#6C727C'] }[letter] || ['#EFECE5', '#6C727C'];
+  const body = note ? esc(letter) + ' · ' + esc(note) : esc(letter);
+  return `<span title="${esc(note || '')}" style="display:inline-block;min-width:16px;text-align:center;padding:1px 5px;border-radius:3px;font-size:9.5px;font-weight:600;letter-spacing:.04em;background:${tone[0]};color:${tone[1]};white-space:nowrap">${body}</span>`;
 }
 
 function viewServices() {
   const seg = TAB.services === 'com' ? 'com' : 'ind';
   const M = recModel();
   const P = M.P;
+  const priced = seg === 'ind' || !!P.comRate;
   const rows = seg === 'ind' ? M.ind : M.comIdle;
   const S = recSum(rows);
-  const atFill = S.base + S.util * P.fill / 100;
+  const portInd = recSum(M.ind).total, portCom = recSum(M.comIdle).total, port = portInd + portCom;
   const rate = (n, unit) => 'Rp ' + (Number(n) % 1 ? fmtDec(n, n < 100 ? 2 : 1) : fmtInt(n)) + (unit || '');
+  const mny = (n) => (Math.abs(Number(n) || 0) >= 1e6 ? fmtRpShort(n) : 'Rp ' + fmtDec((Number(n) || 0) / 1e6, 2) + (LANG === 'en' ? ' m' : ' jt'));
   const short = (n) => fmtRpShort(n).replace(/^Rp\s/, '');
   const owners = {};
   (STATE.owners || []).forEach((o) => { owners[o.id] = o.name; });
@@ -2329,53 +2379,110 @@ function viewServices() {
     <div class="tab ${seg === 'com' ? 'active' : ''}" data-tab="services" data-t="com">${esc(t('s.tab.com'))}<span class="n">${fmtInt(M.comIdle.length)}</span></div>
   </div>`;
 
-  const portInd = recSum(M.ind).total, portCom = recSum(M.comIdle).total, port = portInd + portCom;
   let html = tabs + termLine(['serviceCharge', 'occupancy']);
   html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 's.scope.ind' : 's.scope.com'))}</p></div>`;
-  html += `<div class="help" style="margin:-4px 0 14px">${esc(t('s.portfolio', { total: fmtRpShort(port), ind: fmtRpShort(portInd), com: fmtRpShort(portCom), ip: port ? fmtDec(portInd / port * 100, 1) : '0', cp: port ? fmtDec(portCom / port * 100, 1) : '0' }))}</div>`;
+  {
+    html += `<div class="help" style="margin:-4px 0 14px">${esc(P.comRate ? t('s.portfolio2', { total: fmtRpShort(port), ip: port ? fmtDec(portInd / port * 100, 1) : '0', cp: port ? fmtDec(portCom / port * 100, 1) : '0' }) : t('s.portfolio', { total: fmtRpShort(portInd), cn: fmtInt(M.comIdle.length), ba: fmtArea(recSum(M.comIdle).ba) }))}</div>`;
+  }
 
-  if (seg === 'com') {
+  /* ---- three levers: what monetisation actually means here ---- */
+  html += `<div class="card flat" style="padding:14px 20px;margin-bottom:16px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+    <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.lev.bill'))}</div><p class="hint" style="margin:5px 0 0;line-height:1.6">${esc(t('s.lev.billT'))}</p></div>
+    <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.lev.act'))}</div><p class="hint" style="margin:5px 0 0;line-height:1.6">${esc(t('s.lev.actT'))}</p></div>
+    <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.lev.trx'))}</div><p class="hint" style="margin:5px 0 0;line-height:1.6">${esc(t('s.lev.trxT'))}</p></div>
+  </div></div>`;
+
+  /* ---- unpriced commercial: show the known facts and the missing input ---- */
+  if (seg === 'com' && !priced) {
     const blank = recSum(M.comBlank), inUse = recSum(M.comInUse);
+    const own = {};
+    M.comIdle.forEach((r) => { const k = String(r.a.ownership || '').trim() || '—'; own[k] = (own[k] || 0) + 1; });
+    const ownTxt = Object.keys(own).map((k) => fmtInt(own[k]) + ' ' + tl(k)).join(' · ');
+    const types = recByType(M.comIdle);
     html += `<div class="card flat" style="padding:14px 20px;margin-bottom:16px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
       <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.vacant'))}</div><div class="k-value">${fmtInt(M.comIdle.length)}</div><div class="k-foot">${esc(t('s.scope.model'))} · ${esc(fmtArea(recSum(M.comIdle).ba))} m²</div></div>
       <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.inuse'))}</div><div class="k-value">${fmtInt(M.comInUse.length)}</div><div class="k-foot">${esc(t('s.scope.out'))} · ${esc(fmtArea(inUse.ba))} m²</div></div>
-      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.blank'))}</div><div class="k-value">${fmtInt(M.comBlank.length)}</div><div class="k-foot">${esc(t('s.scope.blankFoot', { v: fmtRpShort(blank.total) }))}</div></div>
+      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.blank'))}</div><div class="k-value">${fmtInt(M.comBlank.length)}</div><div class="k-foot">${esc(t('s.scope.notvalued'))}</div></div>
     </div></div>`;
+
+    html += `<div class="grid g-4" style="margin-bottom:16px">
+      ${kpiCard(t('s.k.plots'), fmtInt(M.comIdle.length), t('s.k.plotsFoot', { ba: fmtArea(S.ba), ua: fmtArea(S.ua) }), '')}
+      ${kpiCard(t('s.k.types'), fmtInt(types.length), ownTxt, '')}
+      ${kpiCard(t('s.k.rate'), '—', t('s.k.rateFoot'), '')}
+      ${kpiCard(t('s.k.noprice'), t('s.k.nopriceV'), t('s.k.nopriceFoot'), '')}
+    </div>`;
+
+    html += `<div class="card flat" style="margin-bottom:16px">
+      <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.miss'))}</h3><span class="hint">${esc(t('s.missNote'))}</span></div>
+      <div style="padding:10px 20px 4px"><ol class="hint" style="margin:0;padding-left:18px;line-height:1.9">
+        <li>${esc(t('s.miss.1'))}</li><li>${esc(t('s.miss.2'))}</li><li>${esc(t('s.miss.3'))}</li><li>${esc(t('s.miss.4'))}</li>
+      </ol></div>
+      <div style="padding:10px 20px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #EFECE5;margin-top:8px">
+        <div class="rng"><b>${esc(t('s.a.comRate'))}</b><input data-num="services" data-f="comRate" type="number" min="0" step="1" value="" placeholder="1,198.4"><span class="u">Rp/m²</span></div>
+        <button class="btn ghost" data-setrec="comRate" data-setval="1198.4">${esc(t('s.a.proxy'))}</button>
+        <span class="hint">${esc(t('s.a.comRateNote'))}</span>
+      </div></div>`;
+
+    const tyCols = [
+      { w: '40%', label: t('s.col.type') }, { w: '20%', label: t('s.col.plots'), align: 'right' },
+      { w: '20%', label: t('s.col.billable'), align: 'right' }, { w: '20%', label: t('s.col.built'), align: 'right' },
+    ];
+    const tyBody = types.map((g) => `<tr><td><b style="font-weight:600">${esc(g.label)}</b></td><td class="num">${fmtInt(g.n)}</td><td class="num">${fmtArea(g.ba)}</td><td class="num">${fmtArea(g.ua)}</td></tr>`).join('') || emptyRow(tyCols.length);
+    html += `<div class="card flat" style="margin-bottom:16px">
+      <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.known'))}</h3><span class="hint">${fmtInt(types.length)} ${esc(t('s.k.types').toLowerCase())}</span></div>
+      <div style="padding:6px 0">${tableHtml(tyCols, tyBody + `<tr style="border-top:2px solid #E1DCD3"><td><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtInt(S.n)}</b></td><td class="num"><b>${fmtArea(S.ba)}</b></td><td class="num"><b>${fmtArea(S.ua)}</b></td></tr>`, '', 720)}</div></div>`;
+    el('view').innerHTML = html;
+    return;
   }
 
+  /* ---- priced view (industrial, or commercial once a rate is entered) ---- */
+  const isComPlanning = seg === 'com';
   html += `<div class="grid g-4" style="margin-bottom:16px">
     ${kpiCard(t('s.k.plots'), fmtInt(S.n), t('s.k.plotsFoot', { ba: fmtArea(S.ba), ua: fmtArea(S.ua) }), '')}
     ${kpiCard(t('s.k.base'), fmtRpShort(S.base), t('s.k.baseFoot', { yr: fmtRpShort(S.base * 12) }), 't')}
     ${kpiCard(t('s.k.util'), fmtRpShort(S.util), t('s.k.utilFoot', { w: short(S.water), ww: short(S.ww), s: short(S.waste) }), 'r')}
-    ${kpiCard(t('s.k.fill', { f: fmtInt(P.fill) }), fmtRpShort(atFill), t('s.k.fillFoot', { yr: fmtRpShort(atFill * 12), full: fmtRpShort(S.total * 12) }), '')}
+    ${kpiCard(t('s.k.fill', { f: fmtInt(P.fill) }), fmtRpShort(S.base + S.util * P.fill / 100), t('s.k.fillFoot', { yr: fmtRpShort((S.base + S.util * P.fill / 100) * 12), full: fmtRpShort(S.total * 12) }), '')}
   </div>`;
 
-  /* ---- revenue bridge ---- */
+  if (isComPlanning) {
+    html += `<div class="card flat" style="padding:12px 20px;margin-bottom:16px"><div class="hint" style="line-height:1.7"><b>${esc(t('s.plan.title'))}</b> ${esc(t('s.plan.text'))}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px">
+        <div class="rng"><b>${esc(t('s.a.comRate'))}</b><input data-num="services" data-f="comRate" type="number" min="0" step="1" value="${esc(P.comRate)}"><span class="u">Rp/m²</span></div>
+        <span class="hint">${esc(t('s.a.comRateNote'))}</span>
+      </div></div>`;
+  }
+
+  /* ---- revenue bridge with evidence grade ---- */
+  const kavRows = seg === 'ind' ? rows.filter((r) => recTypeKey(r.a.btype) === 'kavling') : [];
+  const bldRows = rows.filter((r) => recTypeKey(r.a.btype) !== 'kavling');
+  const K = recSum(kavRows), B = recSum(bldRows);
   const bCols = [
-    { w: '24%', label: t('s.col.item') }, { w: '30%', label: t('s.col.basis') },
-    { w: '12%', label: t('s.col.qty'), align: 'right' }, { w: '8%', label: t('s.col.unit') },
-    { w: '13%', label: t('s.col.rate'), align: 'right' },
-    { w: '13%', label: t('s.col.monthly'), align: 'right' }, { w: '14%', label: t('s.col.annual'), align: 'right' },
+    { w: '19%', label: t('s.col.item') }, { w: '26%', label: t('s.col.basis') },
+    { w: '12%', label: t('s.col.qty'), align: 'right' }, { w: '10%', label: t('s.col.rate'), align: 'right' },
+    { w: '11%', label: t('s.col.monthly'), align: 'right' }, { w: '11%', label: t('s.col.annual'), align: 'right' },
+    { w: '7%', label: t('s.col.ev'), align: 'right' },
   ];
-  const bRow = (name, basis, qty, unit, r, m, a, cls) => `<tr${cls ? ' style="border-top:2px solid #E1DCD3"' : ''}>
-    <td>${cls ? '<b>' : ''}${esc(name)}${cls ? '</b>' : ''}</td>
+  const bRow = (name, basis, qty, unit, r, m, a, chip) => `<tr>
+    <td>${esc(name)}</td>
     <td><span class="osub" style="font-size:11.5px">${esc(basis)}</span></td>
-    <td class="num">${fmtArea(qty)}</td><td class="mono">${esc(unit)}</td>
+    <td class="num">${fmtArea(qty)} <span class="mono">${esc(unit)}</span></td>
     <td class="num mono">${esc(r)}</td>
-    <td class="num${cls ? '' : ''}">${cls ? '<b>' + fmtRpShort(m) + '</b>' : fmtRpShort(m)}</td>
-    <td class="num">${cls ? '<b>' + fmtRpShort(a) + '</b>' : fmtRpShort(a)}</td></tr>`;
+    <td class="num">${fmtRpShort(m)}</td>
+    <td class="num">${fmtRpShort(a)}</td>
+    <td class="num">${chip}</td></tr>`;
   const bridgeBody = [
-    bRow(t('s.line.base'), t('s.b.billed'), S.ba, 'm²', rate(REC_RATE.mc), S.base, S.base * 12, false),
-    bRow(t('s.line.water'), t('s.b.water', { wi: fmtDec(P.wi, 3) }), S.wm, 'm³', rate(REC_RATE.water), S.water, S.water * 12, false),
-    bRow(t('s.line.ww'), t('s.b.ww', { idx: fmtDec(P.wwIdx, 2) }), S.wm * P.wwIdx, 'm³', rate(REC_RATE.ww), S.ww, S.ww * 12, false),
+    bRow(t('s.line.baseBld'), t('s.b.billed'), B.ba, 'm²', rate(seg === 'com' && P.comRate ? P.comRate : REC_RATE.mc), B.base, B.base * 12, isComPlanning ? recChip('P') : recChip('A')),
+    kavRows.length ? bRow(t('s.line.baseLand'), t('s.b.land'), K.ba, 'm²', rate(REC_RATE.mc), K.base, K.base * 12, recChip('B')) : '',
+    bRow(t('s.line.water'), t('s.b.water', { wi: fmtDec(P.wi, 3) }), S.wm, 'm³', rate(REC_RATE.water), S.water, S.water * 12, recChip('B')),
+    bRow(t('s.line.ww'), t('s.b.ww', { idx: fmtDec(P.wwIdx, 2) }), S.wm * P.wwIdx, 'm³', rate(REC_RATE.ww), S.ww, S.ww * 12, recChip('B')),
     (seg === 'ind'
-      ? bRow(t('s.line.waste'), t('s.b.waste', { wsi: fmtDec(P.wsi, 5) }), S.wasteQ, 'm³', rate(REC_RATE.waste), S.waste, S.waste * 12, false)
-      : `<tr><td>${esc(t('s.line.waste'))}</td><td><span class="osub" style="font-size:11.5px">${esc(t('s.b.wasteNA'))}</span></td><td class="num">—</td><td class="mono">—</td><td class="num mono">—</td><td class="num">—</td><td class="num">—</td></tr>`),
-    `<tr style="border-top:2px solid #E1DCD3"><td colspan="5"><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtRpShort(S.total)}</b></td><td class="num"><b>${fmtRpShort(S.total * 12)}</b></td></tr>`,
+      ? bRow(t('s.line.waste'), t('s.b.waste', { wsi: fmtDec(P.wsi, 5) }), S.wasteQ, 'm³', rate(REC_RATE.waste), S.waste, S.waste * 12, recChip('C'))
+      : `<tr><td>${esc(t('s.line.waste'))}</td><td><span class="osub" style="font-size:11.5px">${esc(t('s.b.wasteNA'))}</span></td><td class="num">—</td><td class="num mono">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>`),
   ].join('');
   html += `<div class="card flat" style="margin-bottom:16px">
     <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.bridge'))}</h3><span class="hint">${esc(t('s.bridgeNote'))}</span></div>
-    ${tableHtml(bCols, bridgeBody, '', 1120)}</div>`;
+    ${tableHtml(bCols, bridgeBody + `<tr style="border-top:2px solid #E1DCD3"><td colspan="4"><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtRpShort(S.total)}</b></td><td class="num"><b>${fmtRpShort(S.total * 12)}</b></td><td></td></tr>`, '', 1180)}
+    <div class="help" style="padding:0 20px 14px;line-height:1.7">${esc(t('s.ev.legend'))}</div></div>`;
 
   /* ---- by building type ---- */
   const groups = recByType(rows);
@@ -2391,15 +2498,15 @@ function viewServices() {
     <td><b style="font-weight:600">${esc(g.label)}</b></td>
     <td class="num">${fmtInt(g.n)}</td>
     <td class="num">${fmtArea(g.ba)}</td>
-    <td class="num">${fmtRpShort(g.base)}</td>
-    <td class="num">${fmtRpShort(g.util)}</td>
-    <td class="num"><b>${fmtRpShort(g.total)}</b></td>
+    <td class="num">${mny(g.base)}</td>
+    <td class="num">${mny(g.util)}</td>
+    <td class="num"><b>${mny(g.total)}</b></td>
     <td class="num mono">${g.ba ? fmtInt(g.total / g.ba) : '—'}</td></tr>`).join('') || emptyRow(tCols.length);
   html += `<div class="card flat" style="margin-bottom:16px">
-    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.byType'))}</h3><span class="hint">${fmtInt(groups.length)} ${esc(t('s.col.type'))}</span></div>
-    <div style="padding:6px 0">${tableHtml(tCols, tBody + `<tr style="border-top:2px solid #E1DCD3"><td><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtInt(S.n)}</b></td><td class="num"><b>${fmtArea(S.ba)}</b></td><td class="num"><b>${fmtRpShort(S.base)}</b></td><td class="num"><b>${fmtRpShort(S.util)}</b></td><td class="num"><b>${fmtRpShort(S.total)}</b></td><td class="num mono"><b>${S.ba ? fmtInt(S.total / S.ba) : '—'}</b></td></tr>`, '', 1000)}</div></div>`;
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.byType'))}</h3><span class="hint">${fmtInt(groups.length)} ${esc(t('s.k.types').toLowerCase())}</span></div>
+    <div style="padding:6px 0">${tableHtml(tCols, tBody + `<tr style="border-top:2px solid #E1DCD3"><td><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtInt(S.n)}</b></td><td class="num"><b>${fmtArea(S.ba)}</b></td><td class="num"><b>${mny(S.base)}</b></td><td class="num"><b>${mny(S.util)}</b></td><td class="num"><b>${mny(S.total)}</b></td><td class="num mono"><b>${S.ba ? fmtInt(S.total / S.ba) : '—'}</b></td></tr>`, '', 1000)}</div></div>`;
 
-  /* ---- occupancy scenarios + chart ---- */
+  /* ---- occupancy ladder + chart ---- */
   const levels = [0, 25, 50, 75, 100];
   const sCols = [
     { w: '22%', label: t('s.col.occupancy') }, { w: '28%', label: t('s.col.monthly'), align: 'right' },
@@ -2434,7 +2541,7 @@ function viewServices() {
       <td><div class="oname">${esc(who)}</div></td>
       <td>${esc(recTypeLabel(r.a.btype))}</td>
       <td class="num">${fmtArea(r.ba)}</td>
-      <td class="num"><b>${fmtRpShort(r.total)}</b></td></tr>`;
+      <td class="num"><b>${mny(r.total)}</b></td></tr>`;
   }).join('') || emptyRow(pCols.length);
   html += `<div class="card flat" style="margin-bottom:16px">
     <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.top'))}</h3><span class="hint">${esc(t('s.topNote'))}</span></div>
@@ -4560,6 +4667,14 @@ function bindEvents() {
     if (rclr) {
       FILTER[rclr.dataset.reclear] = {};
       try { localStorage.removeItem('ji_rec_assump'); } catch (err) { /* quota */ }
+      renderView();
+      return;
+    }
+    const srec = e.target.closest('[data-setrec]');
+    if (srec) {
+      FILTER.services = FILTER.services || {};
+      FILTER.services[srec.dataset.setrec] = srec.dataset.setval;
+      try { localStorage.setItem('ji_rec_assump', JSON.stringify(recAssump())); } catch (err) { /* quota */ }
       renderView();
       return;
     }
