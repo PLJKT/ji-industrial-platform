@@ -3570,8 +3570,8 @@ function viewValidationCom() {
     { w: '15%', label: t('c.ownerName') }, { w: '8%', label: t('c.ownership') },
     { w: '6%', label: t('F.land'), align: 'right' },
     { w: '11%', label: t('dv.col.sdate') }, { w: '8%', label: t('dv.col.pic') },
-    { w: '7%', label: t('dv.col.result') },
-    { w: '12%', label: t('dv.col.photo') },
+    { w: '8%', label: t('dv.col.result') },
+    { w: '11%', label: t('dv.col.photo') },
   ];
   const p = paginate('validation', rows, 12);
   const body = p.slice.map((r) => `<tr data-entity="validation" data-id="${esc(r.a.asset_id)}">
