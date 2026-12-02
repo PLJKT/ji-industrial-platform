@@ -934,6 +934,80 @@ const STR = {
   's.a.proxy': ['Use industrial rate', 'Pakai tarif industri'],
   's.plan.title': ['Planning figure.', 'Angka rencana.'],
   's.plan.text': ['The rate below is typed by the user, not read from a commercial bill. Every figure on this tab is an indication until a commercial rate card exists.', 'Tarif di bawah diisi pengguna, bukan dibaca dari faktur komersial. Semua angka pada tab ini indikasi sampai kartu tarif komersial ada.'],
+  /* ---- transaction layer: sale and lease value ---- */
+  'x.notPriced': ['not priced', 'belum dinilai'],
+  'x.layer.rec': ['Recurring recovery', 'Pemulihan berkala'],
+  'x.layer.tx': ['Sale and lease value', 'Nilai jual dan sewa'],
+  'x.layerNote': ['Two layers of one question: what the stock earns each month, and what it is worth if sold or let.', 'Dua lapisan dari satu pertanyaan: apa yang dihasilkan stok tiap bulan, dan berapa nilainya bila dijual atau disewakan.'],
+  'x.scope.ind': ['The 188 vacant industrial plots priced at market: land at the Bekasi industrial average, buildings at replacement cost, rent inside the Jababeka warehouse range. No industrial row carries a price, so every rate below is an external anchor.', 'Seluruh 188 kavling industri kosong dinilai dengan harga pasar: tanah memakai rata-rata industri Bekasi, bangunan memakai biaya pengganti, sewa di dalam rentang gudang Jababeka. Tidak ada baris industri yang menyimpan harga, jadi setiap tarif di bawah adalah acuan eksternal.'],
+  'x.scope.com': ['The 30 confirmed vacant commercial units priced at market: land and buildings from ruko sales and rents around Jababeka. The commercial register carries no price either.', 'Tiga puluh unit komersial yang terkonfirmasi kosong dinilai dengan harga pasar: tanah dan bangunan dari transaksi serta sewa ruko di sekitar Jababeka. Register komersial juga tidak menyimpan harga.'],
+  'x.note.market': ['This is the value of the stock, not a receipt of the estate: every plot has a recorded owner. It sizes the prize and the basis for a fee, not a cash inflow.', 'Ini nilai stok, bukan penerimaan kawasan: setiap kavling punya pemilik tercatat. Angka ini mengukur besar peluang dan dasar penetapan fee, bukan arus kas masuk.'],
+  'x.k.val': ['Market value', 'Nilai pasar'],
+  'x.k.valFoot': ['Land {land} + buildings {bld} · {avg} per {u}', 'Tanah {land} + bangunan {bld} · {avg} per {u}'],
+  'x.unit.plot': ['plot', 'kavling'],
+  'x.unit.unit': ['unit', 'unit'],
+  'x.k.rent': ['Market rent, a year', 'Sewa pasar, setahun'],
+  'x.k.rentFoot': ['Rp {r} per m² per month on {b} m² built', 'Rp {r} per m² per bulan atas {b} m² terbangun'],
+  'x.k.yield': ['Gross yield', 'Imbal hasil bruto'],
+  'x.k.yieldFoot': ['Annual rent over market value, before cost and vacancy', 'Sewa setahun atas nilai pasar, sebelum biaya dan kekosongan'],
+  'x.k.pay': ['Years of rent to equal value', 'Tahun sewa menyamai nilai'],
+  'x.k.yrs': ['years', 'tahun'],
+  'x.k.payFoot': ['Value over annual rent — a pricing signal, not a payback plan', 'Nilai atas sewa setahun — sinyal harga, bukan rencana pengembalian'],
+  'x.col.item': ['Charge item', 'Pos'],
+  'x.col.basis': ['Basis', 'Dasar'],
+  'x.col.qty': ['Quantity', 'Kuantitas'],
+  'x.col.rate': ['Rate', 'Tarif'],
+  'x.col.value': ['Value', 'Nilai'],
+  'x.line.land': ['Land', 'Tanah'],
+  'x.line.bld': ['Buildings', 'Bangunan'],
+  'x.line.value': ['Market value', 'Nilai pasar'],
+  'x.line.rent': ['Market rent, a year', 'Sewa pasar, setahun'],
+  'x.line.yield': ['Gross yield', 'Imbal hasil bruto'],
+  'x.b.land': ['Register land area × market land price', 'Luas tanah register × harga tanah pasar'],
+  'x.b.bld': ['Register built area × replacement cost', 'Luas bangunan register × biaya pengganti'],
+  'x.b.rent': ['Built area × 12 months at the market rent', 'Luas bangunan × 12 bulan pada sewa pasar'],
+  'x.b.yield': ['Annual rent over market value', 'Sewa setahun atas nilai pasar'],
+  'x.bridge': ['How the value is built', 'Bagaimana nilai dibentuk'],
+  'x.bridgeNote': ['Market rates applied to register areas', 'Tarif pasar diterapkan pada luas register'],
+  'x.ownerNote': ['Owners are recorded per plot, so this is the value of the stock under management, not a receivable of the estate.', 'Pemilik tercatat per kavling, jadi ini nilai stok yang dikelola, bukan piutang kawasan.'],
+  'x.ev.title': ['Market anchors', 'Acuan pasar'],
+  'x.ev.note': ['Public listings and reports, December 2026', 'Listing dan laporan publik, Desember 2026'],
+  'x.ev.land': ['Bekasi industrial land average', 'Rata-rata tanah industri Bekasi'],
+  'x.ev.listing': ['Jababeka land listings', 'Listing tanah Jababeka'],
+  'x.ev.rent': ['Jababeka warehouse rent', 'Sewa gudang Jababeka'],
+  'x.ev.build': ['Warehouse build cost, class B', 'Biaya bangun gudang kelas B'],
+  'x.ev.rent2': ['Jababeka factory rent listings', 'Listing sewa pabrik Jababeka'],
+  'x.ev.ruko': ['Ruko, 48 m² land and 80 m² built', 'Ruko, tanah 48 m² dan bangunan 80 m²'],
+  'x.ev.bizpark': ['New Bizpark unit, launch price', 'Unit Bizpark baru, harga peluncuran'],
+  'x.ev.cRent': ['Ruko rent, Jababeka', 'Sewa ruko, Jababeka'],
+  'x.ev.cRent2': ['Hollywood Arcade ruko rent', 'Sewa ruko Hollywood Arcade'],
+  'x.ev.vLand': ['Rp 3.0 million/m²', 'Rp 3,0 juta/m²'],
+  'x.ev.vList': ['Rp 2.5–3.5 million/m²', 'Rp 2,5–3,5 juta/m²'],
+  'x.ev.vRent': ['Rp 50–70 thousand/m²/mo', 'Rp 50–70 ribu/m²/bulan'],
+  'x.ev.vBuild': ['Rp 2.8–3.5 million/m²', 'Rp 2,8–3,5 juta/m²'],
+  'x.ev.vRent2': ['Rp 54–75 thousand/m²/mo', 'Rp 54–75 ribu/m²/bulan'],
+  'x.ev.vRuko': ['Rp 1.5 billion per unit, 48–80 m²', 'Rp 1,5 miliar per unit, 48–80 m²'],
+  'x.ev.vBiz': ['from Rp 1.55 billion per unit', 'mulai Rp 1,55 miliar per unit'],
+  'x.ev.vCRent': ['Rp 60–150 million a year per unit', 'Rp 60–150 juta setahun per unit'],
+  'x.ev.vCRent2': ['Rp 85 million a year for 204 m²', 'Rp 85 juta setahun untuk 204 m²'],
+  'x.col.anchor': ['Anchor', 'Acuan'],
+  'x.col.figure': ['Figure', 'Angka'],
+  'x.col.source': ['Source', 'Sumber'],
+  'x.link': ['source', 'sumber'],
+  'x.byType': ['Value by building type', 'Nilai per tipe bangunan'],
+  'x.col.land': ['Land m²', 'Tanah m²'],
+  'x.col.bld': ['Built m²', 'Bangunan m²'],
+  'x.col.rentYr': ['Rent a year', 'Sewa setahun'],
+  'x.col.yld': ['Yield', 'Imbal hasil'],
+  'x.top': ['Largest holdings by value', 'Kepemilikan terbesar menurut nilai'],
+  'x.topNote': ['Ten plots carrying the most market value', 'Sepuluh kavling dengan nilai pasar terbesar'],
+  'x.assump': ['Value assumptions', 'Asumsi nilai'],
+  'x.assumpNote': ['Market rates used in this layer, kept in this browser only', 'Tarif pasar pada lapisan ini, hanya disimpan di browser ini'],
+  'x.a.land': ['Land price', 'Harga tanah'],
+  'x.a.bld': ['Build cost', 'Biaya bangunan'],
+  'x.a.rent': ['Market rent', 'Sewa pasar'],
+  'x.assumpFoot': ['Defaults: Rp 3 m land, Rp 2.8 m build, Rp 60 k rent per m² (industrial); Rp 18 m, Rp 8 m, Rp 45 k (commercial)', 'Default: Rp 3 juta tanah, Rp 2,8 juta bangunan, Rp 60 ribu sewa per m² (industri); Rp 18 juta, Rp 8 juta, Rp 45 ribu (komersial)'],
+  'x.compare': ['Industrial stock {iv} at {iy}% gross yield; commercial {cv} at {cy}%. The commercial value sits in land and frontage, not in rent.', 'Stok industri {iv} pada imbal hasil bruto {iy}%; komersial {cv} pada {cy}%. Nilai komersial terletak pada tanah dan depan jalan, bukan pada sewa.'],
   's.scope.ind': ['All 188 industrial plots are vacant in the 1 Dec 2026 tenant list; billing is active on 184 and on hold on 4. The maintenance charge follows the area the invoice bills — land on the Kavling line, building on the rest. Water, wastewater and waste follow built floor area, so a plot with no building recovers maintenance only.', 'Seluruh 188 kavling industri kosong pada daftar penyewa 1 Des 2026; tagihan aktif pada 184 dan ditunda pada 4. Biaya pemeliharaan mengikuti luas yang ditagihkan faktur — tanah pada baris Kavling, bangunan pada sisanya. Air, air limbah, dan sampah mengikuti luas lantai terbangun, sehingga kavling tanpa bangunan hanya memulihkan pemeliharaan.'],
   's.scope.com': ['Only the 30 plots the field team found empty (Kosong) between 30 Nov and 1 Dec 2026 are in the model. The 29 plots seen in use already pay, so their utilities are not new recovery; the 83 plots with no answer sit outside the model and are valued below.', 'Hanya 30 kavling yang ditemukan kosong oleh tim lapangan antara 30 Nov dan 1 Des 2026 yang masuk model. 29 kavling yang terlihat dipakai sudah membayar, sehingga utilitasnya bukan pemulihan baru; 83 kavling tanpa jawaban berada di luar model dan dinilai di bawah.'],
   's.scope.vacant': ['Confirmed vacant', 'Terkonfirmasi kosong'],
@@ -1381,7 +1455,7 @@ const COMM_SEED_VERSION = '2026-12-02.survey';
 let LANG = 'en';
 let STATE = null;
 let VIEW = 'dashboard';
-let TAB = { assets: 'assets', commercial: 'register', services: 'ind', utilities: 'capacity' };
+let TAB = { assets: 'assets', commercial: 'register', services: 'ind', svcLayer: 'rec', utilities: 'capacity' };
 let PAGE = {};
 let FILTER = {};
 let SEEN = {};
@@ -2355,8 +2429,203 @@ function recChip(letter, note) {
   return `<span title="${esc(note || '')}" style="display:inline-block;min-width:16px;text-align:center;padding:1px 5px;border-radius:3px;font-size:9.5px;font-weight:600;letter-spacing:.04em;background:${tone[0]};color:${tone[1]};white-space:nowrap">${body}</span>`;
 }
 
+/* ================= SERVICE REVENUE — TRANSACTION LAYER ================= */
+/* Second layer of the same page: what the idle stock is worth if it is sold
+   or let, as against what it recovers month by month.
+
+   Neither register carries a price: every industrial row has priceUnit m2mo and
+   no amount, every commercial row has priceUnit tot and no amount. So the
+   value base cannot come from the system — it comes from market evidence,
+   cited in the page, and applied to the register's areas, types and vacancy.
+
+   Sale value   = land m² × land price/m² + built m² × build price/m²
+   Annual rent  = built m² × rent/m²/month × 12
+   Gross yield  = annual rent / sale value
+   Payback      = sale value / annual rent
+
+   Owners are recorded per plot, so the value is the value of the stock under
+   management, not the estate's proceeds. */
+const TX_RATE = {
+  indLand: 3000000, indBld: 2800000, indRent: 60000,
+  comLand: 18000000, comBld: 8000000, comRent: 45000,
+};
+const TX_DEFAULT = { indLand: 3.0e6, indBld: 2.8e6, indRent: 60000, comLand: 18e6, comBld: 8e6, comRent: 45000 };
+const TX_KEY = 'ji_tx_assump';
+
+function txAssump() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(TX_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const f = FILTER.tx || {};
+  const o = {};
+  Object.keys(TX_DEFAULT).forEach((k) => { o[k] = recNum(f[k], recNum(saved[k], TX_DEFAULT[k])); });
+  return o;
+}
+function txLine(x, seg, A) {
+  const land = Number(x.land) || 0, bld = Number(x.build) || 0;
+  const pl = seg === 'ind' ? A.indLand : A.comLand;
+  const pb = seg === 'ind' ? A.indBld : A.comBld;
+  const rt = seg === 'ind' ? A.indRent : A.comRent;
+  const landVal = land * pl, bldVal = bld * pb, value = landVal + bldVal;
+  const rent = bld * rt * 12;
+  return { a: x, seg: seg, land: land, bld: bld, landVal: landVal, bldVal: bldVal, value: value, rent: rent, yield: value ? rent / value * 100 : 0 };
+}
+function txSum(rows) {
+  const o = { n: rows.length, land: 0, bld: 0, landVal: 0, bldVal: 0, value: 0, rent: 0 };
+  rows.forEach((r) => { o.land += r.land; o.bld += r.bld; o.landVal += r.landVal; o.bldVal += r.bldVal; o.value += r.value; o.rent += r.rent; });
+  o.yield = o.value ? o.rent / o.value * 100 : 0;
+  return o;
+}
+function txByType(rows) {
+  const m = {};
+  rows.forEach((r) => {
+    const k = recTypeKey(r.a.btype) || '-';
+    const g = m[k] = m[k] || { k: k, label: recTypeLabel(r.a.btype), n: 0, land: 0, bld: 0, value: 0, rent: 0 };
+    g.n++; g.land += r.land; g.bld += r.bld; g.value += r.value; g.rent += r.rent;
+  });
+  return Object.keys(m).map((k) => m[k]).sort((a, b) => b.value - a.value);
+}
+function svcLayerBar(layer, seg) {
+  const M = recModel();
+  const rows = seg === 'ind' ? M.ind : M.comIdle;
+  const priced = seg === 'ind' || recNum(M.P.comRate, 0) > 0;
+  const recTxt = priced ? fmtRpShort(recSum(rows).total) + (LANG === 'id' ? '/bln' : '/mo') : t('x.notPriced');
+  const txTxt = fmtRpShort(txSum(rows.map((r) => txLine(r.a, seg, txAssump()))).value);
+  const tag = (txt) => `<span style="opacity:.7;font-weight:500;margin-left:6px">· ${esc(txt)}</span>`;
+  return `<div style="display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap;align-items:center">
+    <button class="btn${layer === 'rec' ? '' : ' ghost'}" data-svc-layer="rec">${esc(t('x.layer.rec'))}${tag(recTxt)}</button>
+    <button class="btn${layer === 'tx' ? '' : ' ghost'}" data-svc-layer="tx">${esc(t('x.layer.tx'))}${tag(txTxt)}</button>
+    <span class="hint" style="margin-left:4px">${esc(t('x.layerNote'))}</span>
+  </div>`;
+}
+
+function viewTx(seg) {
+  const A = txAssump();
+  const M = recModel();
+  const rows = seg === 'ind' ? M.ind : M.comIdle;
+  const S = txSum(rows.map((r) => txLine(r.a, seg, A)));
+  const other = seg === 'ind' ? txSum(M.comIdle.map((r) => txLine(r.a, 'com', A))) : txSum(M.ind.map((r) => txLine(r.a, 'ind', A)));
+  const rateTxt = (n) => 'Rp ' + fmtInt(n);
+  const owners = {};
+  (STATE.owners || []).forEach((o) => { owners[o.id] = o.name; });
+  const tabs = `<div class="tabs">
+    <div class="tab ${seg === 'ind' ? 'active' : ''}" data-tab="services" data-t="ind">${esc(t('s.tab.ind'))}<span class="n">${fmtInt(M.ind.length)}</span></div>
+    <div class="tab ${seg === 'com' ? 'active' : ''}" data-tab="services" data-t="com">${esc(t('s.tab.com'))}<span class="n">${fmtInt(M.comIdle.length)}</span></div>
+  </div>`;
+
+  let html = svcLayerBar('tx', seg) + tabs;
+  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 'x.scope.ind' : 'x.scope.com'))}</p></div>`;
+  html += `<div class="help" style="margin:-4px 0 14px">${esc(t('x.note.market'))}</div>`;
+
+  html += `<div class="grid g-4" style="margin-bottom:16px">
+    ${kpiCard(t('x.k.val'), fmtRpShort(S.value), t('x.k.valFoot', { land: fmtRpShort(S.landVal), bld: fmtRpShort(S.bldVal), avg: fmtRpShort(S.n ? S.value / S.n : 0), u: t(seg === 'ind' ? 'x.unit.plot' : 'x.unit.unit') }), 't')}
+    ${kpiCard(t('x.k.rent'), fmtRpShort(S.rent), t('x.k.rentFoot', { r: fmtInt(seg === 'ind' ? A.indRent : A.comRent), b: fmtArea(S.bld) }), 'r')}
+    ${kpiCard(t('x.k.yield'), pct(S.yield, 1), t('x.k.yieldFoot'), '')}
+    ${kpiCard(t('x.k.pay'), fmtDec(S.rent ? S.value / S.rent : 0, 1) + ' ' + t('x.k.yrs'), t('x.k.payFoot'), '')}
+  </div>`;
+
+  /* value build */
+  const vCols = [
+    { w: '22%', label: t('x.col.item') }, { w: '28%', label: t('x.col.basis') },
+    { w: '14%', label: t('x.col.qty'), align: 'right' }, { w: '16%', label: t('x.col.rate'), align: 'right' },
+    { w: '20%', label: t('x.col.value'), align: 'right' },
+  ];
+  const row = (item, basis, qty, unit, r, v) => `<tr>
+    <td>${esc(item)}</td><td><span class="osub" style="font-size:11.5px">${esc(basis)}</span></td>
+    <td class="num">${fmtArea(qty)} <span class="mono">${esc(unit)}</span></td>
+    <td class="num mono">${esc(r)}</td><td class="num"><b>${fmtRpShort(v)}</b></td></tr>`;
+  const pl = seg === 'ind' ? A.indLand : A.comLand, pb = seg === 'ind' ? A.indBld : A.comBld;
+  const rt = seg === 'ind' ? A.indRent : A.comRent;
+  const body = [
+    row(t('x.line.land'), t('x.b.land'), S.land, 'm²', rateTxt(pl), S.landVal),
+    row(t('x.line.bld'), t('x.b.bld'), S.bld, 'm²', rateTxt(pb), S.bldVal),
+    `<tr style="border-top:2px solid #E1DCD3"><td colspan="2"><b>${esc(t('x.line.value'))}</b></td><td class="num">—</td><td class="num">—</td><td class="num"><b>${fmtRpShort(S.value)}</b></td></tr>`,
+    row(t('x.line.rent'), t('x.b.rent'), S.bld, 'm²', rateTxt(rt) + '/mo', S.rent),
+    `<tr><td>${esc(t('x.line.yield'))}</td><td><span class="osub" style="font-size:11.5px">${esc(t('x.b.yield'))}</span></td><td class="num">—</td><td class="num">—</td><td class="num"><b>${pct(S.yield, 1)}</b></td></tr>`,
+  ].join('');
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.bridge'))}</h3><span class="hint">${esc(t('x.bridgeNote'))}</span></div>
+    ${tableHtml(vCols, body, '', 1020)}
+    <div class="help" style="padding:0 20px 14px;line-height:1.7">${esc(t('x.ownerNote'))}</div></div>`;
+
+  /* market evidence */
+  const evRows = seg === 'ind' ? [
+    [t('x.ev.land'), t('x.ev.vLand'), 'Colliers, Q1 2025', 'https://marcom.colliers365.com/download/files/Q1-2025-ColliersQuarterly-Jakarta-Industrial%20(1).pdf'],
+    [t('x.ev.listing'), t('x.ev.vList'), 'Rumah123 · 99.co', 'https://www.rumah123.com/jual/bekasi/jababeka/tanah/'],
+    [t('x.ev.rent'), t('x.ev.vRent'), 'Portal Kawasan Industri, 2025', 'https://portalkawasanindustri.com/harga-sewa-gudang-industri-cikarang'],
+    [t('x.ev.build'), t('x.ev.vBuild'), 'Bangun Gudang, 2025', 'https://bangungudang.id/biaya-bangun-gudang-cikarang-pusat'],
+    [t('x.ev.rent2'), t('x.ev.vRent2'), '99.co Jababeka listings', 'https://www.99.co/id/sewa/pabrik/area-bekasi/cikarang'],
+  ] : [
+    [t('x.ev.ruko'), t('x.ev.vRuko'), 'RumahQu, Artha Niaga', 'https://www.rumahqu.com/properti/ruko-jababeka-cikarang/86759'],
+    [t('x.ev.bizpark'), t('x.ev.vBiz'), 'Jababeka, Bizpark 2025', 'https://www.jababeka.com/jababeka-launches-the-latest-product-japanese-bizpark/'],
+    [t('x.ev.cRent'), t('x.ev.vCRent'), 'Rumah123 shophouse', 'https://www.rumah123.com/sewa/bekasi/jababeka/tahunan/ruko/'],
+    [t('x.ev.cRent2'), t('x.ev.vCRent2'), '99.co Hollywood Arcade', 'https://www.99.co/id/sewa/ruko/area-bekasi/jababeka'],
+  ];
+  const eCols = [
+    { w: '28%', label: t('x.col.anchor') }, { w: '25%', label: t('x.col.figure') },
+    { w: '35%', label: t('x.col.source') }, { w: '12%', label: '', align: 'right' },
+  ];
+  const eBody = evRows.map((r) => `<tr><td>${esc(r[0])}</td><td class="num mono">${esc(r[1])}</td><td><span class="osub" style="font-size:11.5px">${esc(r[2])}</span></td><td class="num"><a href="${esc(r[3])}" target="_blank" rel="noopener" style="font-size:11px;color:#8A5A12">${esc(t('x.link'))}</a></td></tr>`).join('');
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.ev.title'))}</h3><span class="hint">${esc(t('x.ev.note'))}</span></div>
+    <div style="padding:6px 0">${tableHtml(eCols, eBody, '', 1000)}</div></div>`;
+
+  /* by type */
+  const groups = txByType(rows.map((r) => txLine(r.a, seg, A)));
+  const tCols = [
+    { w: '24%', label: t('s.col.type') }, { w: '8%', label: t('s.col.plots'), align: 'right' },
+    { w: '14%', label: t('x.col.land'), align: 'right' }, { w: '14%', label: t('x.col.bld'), align: 'right' },
+    { w: '17%', label: t('x.col.value'), align: 'right' }, { w: '14%', label: t('x.col.rentYr'), align: 'right' },
+    { w: '9%', label: t('x.col.yld'), align: 'right' },
+  ];
+  const tBody = groups.map((g) => `<tr><td><b style="font-weight:600">${esc(g.label)}</b></td><td class="num">${fmtInt(g.n)}</td>
+    <td class="num">${fmtArea(g.land)}</td><td class="num">${fmtArea(g.bld)}</td>
+    <td class="num"><b>${fmtRpShort(g.value)}</b></td><td class="num">${fmtRpShort(g.rent)}</td>
+    <td class="num mono">${g.value ? pct(g.rent / g.value * 100, 1) : '—'}</td></tr>`).join('') || emptyRow(tCols.length);
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.byType'))}</h3><span class="hint">${fmtInt(groups.length)} ${esc(t('s.k.types').toLowerCase())}</span></div>
+    <div style="padding:6px 0">${tableHtml(tCols, tBody + `<tr style="border-top:2px solid #E1DCD3"><td><b>${esc(t('s.line.total'))}</b></td><td class="num"><b>${fmtInt(S.n)}</b></td><td class="num"><b>${fmtArea(S.land)}</b></td><td class="num"><b>${fmtArea(S.bld)}</b></td><td class="num"><b>${fmtRpShort(S.value)}</b></td><td class="num"><b>${fmtRpShort(S.rent)}</b></td><td class="num mono"><b>${pct(S.yield, 1)}</b></td></tr>`, '', 1060)}</div></div>`;
+
+  /* top contributors by value */
+  const top = rows.map((r) => txLine(r.a, seg, A)).sort((a, b) => b.value - a.value).slice(0, 10);
+  const pCols = numberedCols([
+    { w: '25%', label: t('s.col.asset') }, { w: '27%', label: t('s.col.owner') },
+    { w: '13%', label: t('s.col.type') }, { w: '17%', label: t('x.col.value'), align: 'right' },
+    { w: '13%', label: t('x.col.rentYr'), align: 'right' },
+  ]);
+  const pBody = top.map((r, i) => {
+    const nm = seg === 'ind' ? { main: r.a.blok || String(r.a.asset_id || ''), sub: String(r.a.asset_id || '') } : { main: [r.a.blok, r.a.nomor].filter(Boolean).join(' · ') || String(r.a.asset_id || ''), sub: String(r.a.asset_id || '') };
+    const who = seg === 'ind' ? (owners[r.a.owner_id] || '—') : (r.a.ownerName || '—');
+    return `<tr><td class="num no">${i + 1}</td><td><div class="oname mono">${esc(nm.main)}</div><div class="osub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nm.sub)}</div></td>
+      <td><div class="oname">${esc(who)}</div></td><td>${esc(recTypeLabel(r.a.btype))}</td>
+      <td class="num"><b>${fmtRpShort(r.value)}</b></td><td class="num">${r.rent ? fmtRpShort(r.rent) : '—'}</td></tr>`;
+  }).join('') || emptyRow(pCols.length);
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.top'))}</h3><span class="hint">${esc(t('x.topNote'))}</span></div>
+    ${tableHtml(pCols, pBody, '', 1100)}</div>`;
+
+  /* assumptions */
+  html += `<div class="card flat" style="margin-bottom:16px">
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.assump'))}</h3><span class="hint">${esc(t('x.assumpNote'))}</span></div>
+    <div style="padding:12px 20px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <div class="rng"><b>${esc(t('x.a.land'))}</b><input data-num="tx" data-f="${seg === 'ind' ? 'indLand' : 'comLand'}" type="number" min="0" step="100000" value="${esc(seg === 'ind' ? A.indLand : A.comLand)}"><span class="u">Rp/m²</span></div>
+      <div class="rng"><b>${esc(t('x.a.bld'))}</b><input data-num="tx" data-f="${seg === 'ind' ? 'indBld' : 'comBld'}" type="number" min="0" step="100000" value="${esc(seg === 'ind' ? A.indBld : A.comBld)}"><span class="u">Rp/m²</span></div>
+      <div class="rng"><b>${esc(t('x.a.rent'))}</b><input data-num="tx" data-f="${seg === 'ind' ? 'indRent' : 'comRent'}" type="number" min="0" step="1000" value="${esc(seg === 'ind' ? A.indRent : A.comRent)}"><span class="u">Rp/m²/mo</span></div>
+      <button class="btn ghost" data-txreset="1">${esc(t('s.a.reset'))}</button>
+      <span class="hint">${esc(t('x.assumpFoot'))}</span>
+    </div></div>`;
+
+  /* cross-segment comparison */
+  html += `<div class="card flat" style="padding:14px 20px"><div class="hint" style="line-height:1.8">${esc(t('x.compare', {
+    iv: fmtRpShort(seg === 'ind' ? S.value : other.value), iy: fmtDec(seg === 'ind' ? S.yield : other.yield, 1),
+    cv: fmtRpShort(seg === 'ind' ? other.value : S.value), cy: fmtDec(seg === 'ind' ? other.yield : S.yield, 1),
+  }))}</div></div>`;
+
+  el('view').innerHTML = html;
+}
+
 function viewServices() {
   const seg = TAB.services === 'com' ? 'com' : 'ind';
+  if (TAB.svcLayer === 'tx') return viewTx(seg);
   const M = recModel();
   const P = M.P;
   const priced = seg === 'ind' || !!P.comRate;
@@ -2379,7 +2648,7 @@ function viewServices() {
     <div class="tab ${seg === 'com' ? 'active' : ''}" data-tab="services" data-t="com">${esc(t('s.tab.com'))}<span class="n">${fmtInt(M.comIdle.length)}</span></div>
   </div>`;
 
-  let html = tabs + termLine(['serviceCharge', 'occupancy']);
+  let html = svcLayerBar('rec', seg) + tabs + termLine(['serviceCharge', 'occupancy']);
   html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 's.scope.ind' : 's.scope.com'))}</p></div>`;
   {
     html += `<div class="help" style="margin:-4px 0 14px">${esc(P.comRate ? t('s.portfolio2', { total: fmtRpShort(port), ip: port ? fmtDec(portInd / port * 100, 1) : '0', cp: port ? fmtDec(portCom / port * 100, 1) : '0' }) : t('s.portfolio', { total: fmtRpShort(portInd), cn: fmtInt(M.comIdle.length), ba: fmtArea(recSum(M.comIdle).ba) }))}</div>`;
@@ -2533,11 +2802,11 @@ function viewServices() {
     { w: '13%', label: t('s.col.type') }, { w: '13%', label: t('s.col.billable'), align: 'right' },
     { w: '13%', label: t('s.col.total'), align: 'right' },
   ]);
-  const pBody = top.map((r) => {
+  const pBody = top.map((r, i) => {
     const nm = plotName(r);
     const who = seg === 'ind' ? (owners[r.a.owner_id] || '—') : (r.a.ownerName || '—');
     return `<tr>
-      <td><div class="oname mono">${esc(nm.main)}</div><div class="osub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nm.sub)}</div></td>
+      <td class="num no">${i + 1}</td><td><div class="oname mono">${esc(nm.main)}</div><div class="osub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nm.sub)}</div></td>
       <td><div class="oname">${esc(who)}</div></td>
       <td>${esc(recTypeLabel(r.a.btype))}</td>
       <td class="num">${fmtArea(r.ba)}</td>
@@ -4670,6 +4939,14 @@ function bindEvents() {
       renderView();
       return;
     }
+    const sl = e.target.closest('[data-svc-layer]');
+    if (sl) { TAB.svcLayer = sl.dataset.svcLayer === 'tx' ? 'tx' : 'rec'; PAGE.services = 1; renderView(); return; }
+    const txr = e.target.closest('[data-txreset]');
+    if (txr) {
+      FILTER.tx = {};
+      try { localStorage.removeItem('ji_tx_assump'); } catch (err) { /* quota */ }
+      PAGE.services = 1; renderView(); return;
+    }
     const srec = e.target.closest('[data-setrec]');
     if (srec) {
       FILTER.services = FILTER.services || {};
@@ -4772,6 +5049,7 @@ function bindEvents() {
       FILTER[key] = FILTER[key] || {};
       FILTER[key][fld] = num.value;
       if (key === 'services') { try { localStorage.setItem('ji_rec_assump', JSON.stringify(FILTER.services)); } catch (err) { /* quota */ } }
+      if (key === 'tx') { try { localStorage.setItem('ji_tx_assump', JSON.stringify(txAssump())); } catch (err) { /* quota */ } }
       PAGE[key] = 1;
       clearTimeout(qTimer);
       qTimer = setTimeout(() => {

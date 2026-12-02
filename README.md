@@ -364,9 +364,12 @@ revised January 2023** (52 pages), kept clause by clause so every line can be ch
   is the floor of the recovery.
 - **Activate** — water, wastewater, waste and rent start when a unit is occupied. This is the upside,
   and it needs a tenant and fit-out.
-- **Transact** — sale or lease of the asset itself, priced on the owner register and outside this page.
+- **Transact** — sale or lease of the asset itself. This one is a capital event, so it sits in its own
+  layer of the same page rather than inside the monthly figure.
 
-The page models the first two: the recurring service and utility recovery of the vacant stock.
+The page therefore has two layers, switched at the top and each carrying its own headline
+(Rp 1.29 bn a month against Rp 3.45 tn): **Recurring recovery** models the first two levers,
+**Sale and lease value** models the third.
 
 **Industrial is priced; commercial is not.** The four October 2026 bills calibrate the industrial rate
 card and the method. No commercial rate card exists yet, so the commercial tab reports only what is
@@ -444,12 +447,62 @@ overstated.
 the commercial planning rate — kept in this browser only (`ji_rec_assump`), with a reset to the sample
 values.
 
+### Second layer — sale and lease value
+
+**No register price exists.** Every industrial row carries `intent=lease`, `priceUnit=m2mo` and an
+empty `price`; every commercial row carries `priceUnit=tot` and an empty price too. Nothing in the
+system values the stock, so the layer applies market rates to the register areas and prints that
+statement on the page: the value base is external evidence, not the register.
+
+```
+sale value   = land m² × land Rp/m² + built m² × build Rp/m²
+annual rent  = built m² × rent Rp/m²/month × 12
+gross yield  = annual rent / sale value
+years to pay = sale value / annual rent
+```
+
+**Default rates and their anchors**
+
+| Item | Industrial | Commercial | Anchor |
+|---|---|---|---|
+| Land | Rp 3.0 m /m² | Rp 18 m /m² | Bekasi industrial average, Colliers Q1 2025; ruko land around Jababeka |
+| Build | Rp 2.8 m /m² | Rp 8 m /m² | Class B warehouse turnkey Rp 2.8–3.5 m; ruko construction |
+| Rent | Rp 60 k /m²/month | Rp 45 k /m²/month | Jababeka warehouse Rp 50–70 k; ruko Rp 60–150 m a year per unit |
+
+Two calibrations hold the rates in range: 48 m² of land and 80 m² built at Rp 18 m and Rp 8 m gives
+Rp 1.504 bn, against the Artha Niaga ruko listing at Rp 1.5 bn; 541 m² of warehouse at Rp 60 k gives
+Rp 389 m a year, against a Rp 380 m listing.
+
+**Result at default rates**
+
+| | Industrial | Commercial |
+|---|---|---|
+| Units | 188 | 30 |
+| Land / built | 862,796 / 306,549 m² | 1,904.5 / 4,775 m² |
+| Market value | **Rp 3.45 tn** (land 2.59 tn + buildings 0.86 tn) | **Rp 72.48 bn** (land 34.28 + buildings 38.20) |
+| Market rent, a year | Rp 220.72 bn | Rp 2.58 bn |
+| Gross yield | 6.4% | 3.6% |
+| Years of rent to equal value | 15.6 | 28.1 |
+| Average per unit | Rp 18.33 bn | Rp 2.42 bn |
+
+Read as a portfolio: industrial value sits on land, which is 75% of the total, and the rent is thin
+against it. Commercial value is carried by land and frontage, and its rent yield is lower still, so a
+shophouse is a land position rather than a yield position. Both are well below the 8–10% a buyer
+would want from income alone — the spread is the case for selling land rather than holding it for rent.
+
+**It is the value of the stock, not a receipt of the estate.** Owners are recorded per plot, so the
+layer sizes the prize and the basis for a fee; a sale of a third-party plot would not accrue to the
+estate. The page states this under the value table.
+
+Assumptions (land, build, rent per segment) are editable and kept in this browser only
+(`ji_tx_assump`), with a reset to the defaults above.
+
 **Two rate questions stay open.** The waste line prints 3.50 under the US¢ column but bills Rp 56,000
 per m³ (= US$ 3.50, i.e. 350 US¢); the model uses the billed rate. SIB and SFB are billed a 30 m³
 reference water volume while their meters read 21 m³ and 0 m³; the model uses the billed quantity.
 
 Outside the model: PPN and PPh 23 (pass-through taxes, not revenue), the utility cost of supply,
-rental income (the owner's) and fit-out cost.
+the owner's rental income (the value layer only estimates it at market) and fit-out cost.
 
 ## Data validation
 
