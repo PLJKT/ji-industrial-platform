@@ -482,6 +482,20 @@ Four changes landed together; all of them are visible on Overview as new or re-s
    entrance or access-road frame saved into each adjacent folder); they are kept where the folder
    put them, so `Pics` still equals the folder count.
 
+10. **Full-screen viewer with frame navigation.** The old behaviour — a bare `.zoom` class toggle on
+   the image — could only be undone by clicking the same picture, and the cover and the thumbnails
+   shared it, so a second image stacked on the first. Replaced by a single viewer: `<div id="srvLb">`
+   (fixed, z-index 400) with a stage, a large `<img>`, ×, ‹ › and a `3 / 6` counter. Frames are
+   addressed by `data-aid` / `data-k` on every `<img>`, so one delegated click handler on the
+   document opens the viewer from either the cover or any thumbnail; `Next` / `Prev` wrap around,
+   ArrowLeft / ArrowRight do the same, and ×, Escape, a click on the picture or on the backdrop all
+   close it. `document.body.style.overflow` is restored on close. The handler is registered in the
+   capture phase and retries until the viewer element exists, because the block lives at the end of
+   the main script while the markup is parsed after it. The grid header now reads *7 Photos · cover
+   included* and the drawer keeps the plot's own *Photos* figure, so the on-screen count can be
+   compared directly with *Survey findings*. Verified by walking all 58 plots: every grid holds
+   exactly the *Photos* number of cells, the cover card is present for all 58, and 0 mismatches.
+
 Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
 commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
 condition A), 73 with a planned visit date, 2 visited but not completed, and 266 photographs on 58

@@ -318,7 +318,11 @@ source register and the answers can be read side by side instead of overwriting 
   the full set — held in the `COMM_PHOTOS` constant as an ordered list per plot: the first entry is
   the cover, the rest follow the folder's filename order. The drawer shows the *Cover photograph*
   card first, then an *All photographs* grid of three columns, each frame numbered with its pixel
-  size; clicking the cover or any thumbnail opens that frame full-screen. The constant sits outside
+  size; clicking the cover or any thumbnail opens a full-screen viewer with the frame count (`3 /
+  6`), a previous and a next button, and arrow-key support, closed by the ×, Escape, or a click on
+  the picture. The grid header repeats the plot's own count with *cover included*, so the number on
+  screen always equals the *Photos* line in the drawer's *Survey findings* card. The constant sits
+  outside
   `seedData()`, so photographs never enter `localStorage` and cannot push the register towards the
   5 MB quota. The page as a whole is 11.4 MB. Cover choice is visual, not automatic: all 58 folders
   were reviewed frame by frame on 1 Dec 2026 and the façade shot picked for each, never an interior,

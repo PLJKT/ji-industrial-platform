@@ -202,6 +202,18 @@ td.date{white-space:nowrap;color:var(--muted);font-size:12px}
 .scrim.on{opacity:1;pointer-events:auto}
 .srv-shot{display:block;width:100%;max-height:340px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#FAFAF8;cursor:zoom-in}
 .srv-shot.zoom{position:fixed;inset:0;z-index:200;width:100%;height:100%;max-height:none;object-fit:contain;background:#0E1A2B;border:0;border-radius:0;padding:24px;box-sizing:border-box;cursor:zoom-out}
+.srv-lb{position:fixed;inset:0;z-index:400;background:rgba(8,12,20,.978);display:none;align-items:center;justify-content:center}
+.srv-lb.on{display:flex}
+.srv-lb-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:58px 78px 62px;cursor:zoom-out}
+#srvLbImg{max-width:100%;max-height:100%;object-fit:contain;background:#000;box-shadow:0 20px 56px rgba(0,0,0,.55)}
+.srv-lb-x{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);color:#FFF;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.srv-lb-x:hover{background:rgba(255,255,255,.2)}
+.srv-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:78px;border:1px solid rgba(255,255,255,.28);border-radius:7px;background:rgba(255,255,255,.12);color:#FFF;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.srv-lb-nav:hover{background:rgba(255,255,255,.24)}
+.srv-lb-nav.prev{left:14px}
+.srv-lb-nav.next{right:14px}
+.srv-lb-bar{position:absolute;left:0;right:0;bottom:0;padding:11px 18px;display:flex;gap:16px;align-items:center;justify-content:center;color:rgba(255,255,255,.84);font-size:11.5px;z-index:2;font-variant-numeric:tabular-nums}
+.srv-cell.is-cur figcaption{color:var(--ink);font-weight:600}
 .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:2px}
 .srv-thumb{display:block;width:100%;height:92px;object-fit:cover;border:1px solid var(--line);border-radius:5px;background:#FAFAF8;cursor:zoom-in}
 .srv-thumb.zoom{position:fixed;inset:0;z-index:200;width:100%;height:100%;object-fit:contain;background:#0E1A2B;border:0;border-radius:0;padding:18px;cursor:zoom-out}
@@ -606,6 +618,8 @@ const STR = {
   'c.srv.cover': ['Cover photograph', 'Foto utama'],
   'c.srv.coverNote': ['Every frame is kept inside this file as a 480 px copy, the cover first. The originals stay in Comercial Land Survey on the Box backup.', 'Setiap foto disimpan di berkas ini sebagai salinan 480 px, sampul lebih dulu. Foto asli tetap di Comercial Land Survey pada cadangan Box.'],
   'c.srv.all': ['All photographs', 'Semua foto'],
+  'c.srv.zoomHint': ['Click a picture to open it full screen — arrow keys or the side buttons move between the frames.', 'Klik foto untuk membuka layar penuh — tombol panah atau tombol samping berpindah antar foto.'],
+  'c.srv.inclCover': ['cover included', 'termasuk sampul'],
   'c.srv.plot': ['Plot', 'Kavling'],
   'c.srv.plotForm': ['Plot on the field form', 'Kavling pada form lapangan'],
   'c.srv.cond': ['Condition', 'Kondisi'],
@@ -1932,22 +1946,23 @@ function commercialDetailExtra(rec) {
   const shots = (typeof COMM_PHOTOS !== 'undefined') ? COMM_PHOTOS[rec.asset_id] : null;
   if (shots && shots.length) {
     const shot = shots[0];
-    const zoomJs = "document.querySelectorAll('.srv-shot.zoom,.srv-thumb.zoom').forEach(function(x){x.classList.remove('zoom');});this.classList.toggle('zoom')";
     html += '<div class="card flat" style="margin-top:14px;border:1px solid var(--line);padding:12px 16px 14px">'
       + '<div class="card-head" style="padding:0 0 8px"><h3>' + esc(t('c.srv.cover')) + '</h3>'
       + '<span class="hint">' + esc(String(shot.w) + ' \u00d7 ' + String(shot.h)) + '</span></div>'
-      + '<img class="srv-shot" src="' + shot.u + '" alt="' + esc(t('c.srv.cover')) + '" onclick="' + zoomJs + '">'
+      + '<img class="srv-shot" src="' + shot.u + '" alt="' + esc(t('c.srv.cover')) + '" data-aid="' + esc(rec.asset_id) + '" data-k="0" title="' + esc(t('c.srv.zoomHint')) + '">'
       + '<div class="hint" style="margin-top:8px;font-size:11px;color:var(--muted)">' + esc(shot.f) + '</div>'
       + '<div class="hint" style="margin-top:4px;font-size:11px;color:var(--muted)">' + esc(t('c.srv.coverNote')) + '</div>'
       + '</div>';
     if (shots.length > 1) {
       html += '<div class="card flat" style="margin-top:14px;border:1px solid var(--line);padding:12px 16px 14px">'
         + '<div class="card-head" style="padding:0 0 8px"><h3>' + esc(t('c.srv.all')) + '</h3>'
-        + '<span class="hint">' + esc(String(shots.length) + ' ' + t('c.srv.photos')) + '</span></div>'
+        + '<span class="hint">' + esc(String(shots.length) + ' ' + t('c.srv.photos') + ' \u00b7 ' + t('c.srv.inclCover')) + '</span></div>'
         + '<div class="srv-grid">'
-        + shots.map((sp, k) => '<figure class="srv-cell"><img class="srv-thumb" src="' + sp.u + '" alt="' + esc(sp.f) + '" onclick="' + zoomJs + '" title="' + esc(sp.f) + '">'
+        + shots.map((sp, k) => '<figure class="srv-cell" data-k="' + k + '"><img class="srv-thumb" src="' + sp.u + '" alt="' + esc(sp.f) + '" data-aid="' + esc(rec.asset_id) + '" data-k="' + k + '" title="' + esc(sp.f) + '">'
             + '<figcaption>' + esc(String(k + 1)) + ' \u00b7 ' + esc(sp.w + '\u00d7' + sp.h) + '</figcaption></figure>').join('')
-        + '</div></div>';
+        + '</div>'
+        + '<div class="hint" style="margin-top:9px;font-size:11px;color:var(--muted)">' + esc(t('c.srv.zoomHint')) + '</div>'
+        + '</div>';
     }
   }
   if (flags.length) {
@@ -4183,8 +4198,85 @@ function init() {
 document.addEventListener('DOMContentLoaded', init);
 if (document.readyState !== 'loading') init();
 /* @@APPEND@@ */
+/* ---------- survey photograph lightbox ---------- */
+(function () {
+  var lb, img, stage, prev, next, cnt, file, list = [], idx = 0;
+  function id(x) { return document.getElementById(x); }
+  function ready() {
+    lb = id('srvLb'); if (!lb) return false;
+    img = id('srvLbImg'); stage = id('srvLbStage'); prev = id('srvLbPrev');
+    next = id('srvLbNext'); cnt = id('srvLbCount'); file = id('srvLbFile');
+    return !!(img && stage && prev && next && cnt && file);
+  }
+  function draw() {
+    var sp = list[idx]; if (!sp) return;
+    img.src = sp.u; img.alt = sp.f;
+    cnt.textContent = (idx + 1) + ' / ' + list.length;
+    file.textContent = sp.f + '  \u00b7  ' + sp.w + ' \u00d7 ' + sp.h;
+    var multi = list.length > 1;
+    prev.style.visibility = multi ? 'visible' : 'hidden';
+    next.style.visibility = multi ? 'visible' : 'hidden';
+    var cells = document.querySelectorAll('.srv-cell'), k;
+    for (k = 0; k < cells.length; k++) cells[k].classList.toggle('is-cur', k === idx);
+  }
+  function open(aid, k) {
+    var set = (typeof COMM_PHOTOS !== 'undefined') ? COMM_PHOTOS[aid] : null;
+    if (!set || !set.length) return;
+    list = set; idx = Math.max(0, Math.min(Number(k) || 0, set.length - 1));
+    draw();
+    lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    if (!lb) return;
+    lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true');
+    list = []; idx = 0;
+    document.body.style.overflow = '';
+  }
+  function go(d) {
+    if (list.length < 2) return;
+    idx = (idx + d + list.length) % list.length;
+    draw();
+  }
+  function click(e) {
+    var t = e.target;
+    if (lb.classList.contains('on')) {
+      if (t === prev) { go(-1); return; }
+      if (t === next) { go(1); return; }
+      if (t === id('srvLbClose')) { close(); return; }
+      if (t === stage || t === img) { close(); return; }
+    }
+    var hit = t.closest ? t.closest('.srv-thumb, .srv-shot') : null;
+    if (hit && hit.dataset && hit.dataset.aid) { open(hit.dataset.aid, hit.dataset.k || 0); }
+  }
+  function key(e) {
+    if (!lb || !lb.classList.contains('on')) return;
+    if (e.key === 'Escape') { close(); }
+    else if (e.key === 'ArrowLeft') { go(-1); }
+    else if (e.key === 'ArrowRight') { go(1); }
+  }
+  var bound = false, tries = 0;
+  function boot() {
+    if (bound) return;
+    if (!ready()) { if (tries++ < 40) setTimeout(boot, 50); return; }
+    bound = true;
+    document.addEventListener('click', click, true);
+    document.addEventListener('keydown', key, true);
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.addEventListener('load', boot);
+})();
 </script>
 <script src="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://fastly.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<div class="srv-lb" id="srvLb" aria-hidden="true" role="dialog" aria-label="Photograph">
+  <div class="srv-lb-stage" id="srvLbStage"><img id="srvLbImg" alt=""></div>
+  <button type="button" class="srv-lb-x" id="srvLbClose" aria-label="Close">&#215;</button>
+  <button type="button" class="srv-lb-nav prev" id="srvLbPrev" aria-label="Previous photograph">&#8249;</button>
+  <button type="button" class="srv-lb-nav next" id="srvLbNext" aria-label="Next photograph">&#8250;</button>
+  <div class="srv-lb-bar"><span id="srvLbCount"></span><span id="srvLbFile"></span></div>
+</div>
 </body>
 </html>
