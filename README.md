@@ -9,6 +9,8 @@ Bilingual English (default) and Indonesian, purpose-built for internal operating
 The console used to be presented as “Jababeka Infrastructure / JI Platform”. Because it holds both books,
 a name that pointed at one of them misrepresented the other, so it was renamed in December 2026. Record
 prefixes (`JI-CML-…`), the storage keys and the repository name are technical identifiers and were kept.
+`DEVELOPMENT.md` §14 fixes the naming contract: the system name, the two book names, and the identifiers
+that stay on the old form with a reason for each.
 
 ## What this is
 

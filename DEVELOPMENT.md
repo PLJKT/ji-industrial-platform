@@ -292,6 +292,8 @@ Two pitfalls worth remembering:
 ## 10. Release checklist
 
 1. Edit `index.html`; touch `README.md` / `DEVELOPMENT.md` when behaviour, schema or rules change.
+   Product-name edits are the exception: §14 lists the eight strings and three sizes that must move
+   together, and the identifiers that must not move at all.
 2. `python extract_js.py`, then `node --check check.js`.
 3. Bump `LS_KEY` if the stored shape changed, and update the key in `README.md`.
 4. Local smoke on `8123`: the edited view plus the drawer it opens.
@@ -395,6 +397,61 @@ adding an event means a new code there and a row in `ACT_LABEL`.
   asset PIC/pic2 fields. Names are shown on a public static site by deliberate decision — re-check the
   data-protection posture before relying on it; the private contact master must never be committed here.
   Credentials in `ACCOUNTS` are plain text in the static file and are not real authentication (section 11).
+
+## 14. Naming: one system name, two asset books, a set of frozen identifiers
+
+The system is **Jababeka Asset Optimization**. That is the product name and the only one: `<title>`,
+the sign-in card, the sidebar brand, the sidebar footer and the exported report covers all read it.
+
+It is **not** "Jababeka Infrastructure" and not "JI Platform". JI and GBC are the two asset books the
+system holds; they name the data, never the system:
+
+| Term | What it names | Where it appears |
+| --- | --- | --- |
+| **Jababeka Asset Optimization** | the system | title, sign-in card, sidebar, footers, report covers |
+| **Jababeka Infrastructure (JI)** | industrial book — 188 vacant plots, ids `JI-CKR-26-nnnn` | Industrial registry, Service revenue |
+| **Grahabuana Cikarang (GBC)** | commercial book — 142 plots, 20 held by GBC, ids `JI-CML-26-nnnn` | Commercial registry, both validation queues |
+
+A short sub-line `JI + GBC · Cikarang` sits under the brand in both places so the reader sees the
+scope without opening a register. The one remaining "Jababeka Infrastructure" in `index.html` is
+`PT Jababeka Infrastructure` inside the estate clauses (EN and ID) — a company name, not the system;
+leave it.
+
+**Where the brand strings live — eight places, no others.** Change all eight together or the name
+splits: the static markup is what paints before `setLang()` runs, and `STR` is what survives a
+language switch and re-sets `document.title`.
+
+| # | Place | Key / selector |
+| --- | --- | --- |
+| 1 | `<title>` in `<head>` | plain text, `— Asset &amp; Service Operations` suffix |
+| 2 | `<meta name="description">` | the only prose that reaches search engines and share previews |
+| 3 | favicon data-URI SVG | `%3EJAO%3C` and `font-size='11'` |
+| 4 | `.monogram` — two nodes (gate, sidebar) | text `JAO`; sizes in `.monogram` and `.gate-brand .monogram` |
+| 5 | sign-in card | `#gateName`, `#gateSub` |
+| 6 | sidebar brand | `#brandName`, `#brandSub` |
+| 7 | sidebar footer | `<b>` (company line) and `#sideFoot` copy |
+| 8 | `STR` dictionary | `app.name`, `app.brandSub`, `app.foot`, `app.docTitle` — both languages |
+
+Three numbers are sized to this name and must be re-checked after any change, not just the text:
+`.brand-name` is `11.5px` with `line-height:1.35` because the name wraps to two lines in the 252 px
+sidebar; `.monogram` is `12.5px` and `.gate-brand .monogram` is `12px` so three letters sit inside the
+34 px / 32 px square. The sign-in card still holds the full name on one line at 12 px.
+
+**Identifiers that keep the old form on purpose — do not "finish" the rename here:**
+
+| Identifier | Value | Why it stays |
+| --- | --- | --- |
+| Storage keys | `ji_platform_public_v20`, `ji_change_log_public_v20`, `ji_lang`, `ji_session`, `ji_access_log`, `ji_dv_seg` | renaming reseeds every browser and discards local edits |
+| Record prefixes | `JI-CKR-26-nnnn`, `JI-CML-26-nnnn` | primary keys joined across registers, validations and photo maps |
+| Repository / Pages | `PLJKT/ji-industrial-platform`, `pljkt.github.io/ji-industrial-platform/` | the URL is the deployment |
+| Seed marker | `COMM_SEED_VERSION = 2026-12-03.thamrin.r2` | versioned to the data, not to the name |
+| JSON export file name | `ji-platform-YYYY-MM-DD.json` | file name only; `importJson()` never reads it |
+| Dated snapshots | `index_after_*`, `index_before_*`, `archive/old-html/*`, `JI Industrial Platform - Verified Asset Register.xlsx`, `index_after_ipl_calibration_2026-12-03.html` | audit trail of older builds — the old name there is a date stamp, not a product claim |
+
+**Renaming again** means: the eight places above, the three size numbers, section 5 of `README.md`'s
+opening (the paragraph explaining the change), the `brand` line and both `FOOT_*` strings in
+`render_brief.py`, then re-render both PDFs and add a dated entry below. Nothing else in the file
+carries the product name.
 
 ## 15. Change log — 1 December 2026
 
@@ -809,3 +866,32 @@ old localStorage state pick the new field up.
    opens with 8 photos and the correct note; B2 No. 3 opens with 5 photos and its price / power;
    no console or page errors. Screenshots: `commercial-after-thamrin.png`,
    `validation-commercial-tab.png`, `capitol-drawer-survey.png`.
+
+## 2026-12-03 — System renamed to Jababeka Asset Optimization
+
+1. **Why.** The console holds two asset books — Jababeka Infrastructure (JI) industrial assets and
+   Grahabuana Cikarang (GBC) commercial plots — so "Jababeka Infrastructure / JI Platform" named one
+   of them and misread the other. The product name is now **Jababeka Asset Optimization**; §14 is the
+   contract that keeps the system name, the two book names and the frozen identifiers apart.
+2. **What changed.** Eight brand places, three CSS numbers, nothing else: `<title>`, meta description,
+   favicon letters `JI`→`JAO`, both `.monogram` squares, `#gateName`/`#gateSub`,
+   `#brandName`/`#brandSub`, the sidebar footer `<b>` and copy, and the four `STR` keys `app.name`,
+   `app.brandSub`, `app.foot`, `app.docTitle` in EN and ID. Sub-lines read `JI + GBC · Cikarang`.
+3. **Sizing.** `.brand-name` 12.5 → 11.5 px with `line-height:1.35` (the name wraps to two lines in the
+   252 px sidebar), `.monogram` 16 → 12.5 px, `.gate-brand .monogram` 15 → 12 px. The sign-in card
+   still fits the name on one line.
+4. **Kept deliberately.** `LS_KEY`, `CHANGE_KEY`, `COMM_SEED_VERSION`, the `JI-CKR`/`JI-CML` prefixes,
+   the repository name, the Pages URL and the `ji-platform-YYYY-MM-DD.json` export name — §14 lists all
+   of them with the reason. No shape change, so no version bump and no data migration: a browser that
+   already holds state keeps it.
+5. **Docs.** `README.md` opening rewritten to name both books and to say why the old name was retired;
+   the dated snapshots and the verified-register workbook keep their old file names on purpose.
+6. **Report covers.** Both PDFs re-rendered from `render_brief.py`: cover brand line
+   `Jababeka Asset Optimization · JI + GBC · internal operating system 2026`, footers
+   `Jababeka Asset Optimization · Commercial plot survey / Survei kios komersial · 3 December 2026`.
+   Still 31 pages with the same page map (1:3 2:3 3:4 4:5 5:6 A:8 B:16); neither text layer contains
+   "Infrastructure" or "JI Platform".
+7. **Verification.** Commit `183dc9b`, headless Chrome against the local file and the live Pages site:
+   title, sign-in card, sidebar and footer read the new name in EN and ID; 0 console errors; commercial
+   still 142 records / 128 photo units / 20 GBC · 114 Owner · 8 Belum BAST; industrial still 188 rows;
+   the Overview KPI row is unchanged, so the rename carried no data side effect.

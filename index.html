@@ -391,6 +391,12 @@ html.locked{overflow:hidden}
 </style>
 </head>
 <body>
+<!-- SYSTEM NAME: "Jababeka Asset Optimization". Not "Jababeka Infrastructure", not "JI Platform" -
+     JI (Jababeka Infrastructure) and GBC (Grahabuana Cikarang) are the two asset books this system holds.
+     The name lives in exactly eight places: <title>, the meta description, the favicon, both .monogram
+     squares, #gateName/#gateSub, #brandName/#brandSub, the sidebar footer, and STR app.name / app.brandSub /
+     app.foot / app.docTitle. Storage keys, record prefixes and the repository URL keep their old form on
+     purpose. DEVELOPMENT.md section 14 is the contract. -->
 <div class="gate" id="gate">
   <form class="gate-card" id="gateForm" autocomplete="off" novalidate>
     <div class="gate-brand">
@@ -467,6 +473,7 @@ html.locked{overflow:hidden}
    Missing translation is structurally impossible, and data values are stored as codes
    so that switching language never leaves a mixed sentence behind. */
 const STR = {
+  /* Product name: keep in step with the brand block above. DEVELOPMENT.md section 14 lists every place. */
   'app.name': ['Jababeka Asset Optimization', 'Jababeka Asset Optimization'],
   'app.brandSub': ['JI + GBC · Cikarang', 'JI + GBC · Cikarang'],
   'app.foot': ['Asset optimization · JI + GBC · 2026', 'Optimalisasi aset · JI + GBC · 2026'],
