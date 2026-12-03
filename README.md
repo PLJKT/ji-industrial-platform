@@ -391,34 +391,22 @@ on both tabs.
 | D | no line at all | shophouses outside the schedule — Hollywood Arcade, Education Park, Sudirman Boulevard — left blank by decision |
 | P | planning input, not measured | any line priced by hand in the assumptions card |
 
-**The seven October 2026 bills are calibration only.** They fix the unit rates and the calculation
-method; no billed amount is stored in the register and no invoice appears as data. Every industrial
-type is represented once. Only the quantities that derive the assumptions are kept:
+**Seven October 2026 bills, read once.** One per industrial type (Kavling, TOB, SFB, SIB, COB, SMH,
+Bizpark). They fix the unit rates and the method; no billed amount is stored, and the page shows no
+invoice ledger and no sample quantity — only the rates below.
 
-| Sample | Type | Billed area | Clean water | Wastewater | Waste |
-|---|---|---|---|---|---|
-| 26/10/0107 | Kavling | 100,245 m² | 4,164 m³ | 3,539.4 m³ | 82 m³ |
-| 26/10/0277 | TOB | 864 m² | 58 m³ | 49.3 m³ | 6 m³ |
-| 26/10/1004 | SIB | 700 m² | 30 m³ | 25.5 m³ | — |
-| 26/10/0191 | SFB | 1,741 m² | 30 m³ | 25.5 m³ | — |
-| 26/10/1498 | COB | 1,104 m² | 30 m³ | 25.5 m³ | — |
-| 26/10/2175 | SMH | 718 m² | 30 m³ | 25.5 m³ | — |
-| 26/10/1626 | Bizpark | 500 m² | 30 m³ | 25.5 m³ | — |
-
-**The 30 m³ floor is the finding, not a rounding.** Five of the seven bills sit at exactly 30 m³ of
-clean water and 25.5 m³ of wastewater, whatever the size of the plot — 500 m² or 1,741 m². That is a
-meter minimum per connection, so the model charges `max(30, built m² × intensity)` and 76 of the 188
-plots land on it. Pooled over the bills, water intensity is 0.041 m³ m²⁻¹ month⁻¹ and waste 0.00087;
-the model defaults round down to 0.04 and 0.00087.
+**The 30 m³ floor.** The bills show a meter minimum per connection: a 500 m² plot and a 1,741 m² plot
+bill the same 30 m³ of clean water and 25.5 m³ of wastewater. The model therefore charges
+`max(30, built m² × intensity)`, and 76 of the 188 plots land on it.
 
 **Rate card**, converted at the Rp 16,000 per US$ printed on the bills:
 
-| Charge item | Unit | Rp | Charged on | Floor |
-|---|---|---|---|---|
-| Maintenance charge | m² | 1,198.4 / m² | billed area × one month | none |
-| Clean water | m³ | 13,440 / m³ | built m² × intensity | 30 m³ per connection, per month |
-| Wastewater treatment | m³ | 13,440 / m³ | water m³ × 0.85 index | none |
-| Waste hauling | m³ | 56,000 / m³ | TOB and Kavling built area only, as invoiced | none |
+| Charge item | Unit rate | Charged on | Floor |
+|---|---|---|---|
+| Maintenance charge | Rp 1,198.4 / m² | billed area, one month | none |
+| Clean water | Rp 13,440 / m³ | built floor area | 30 m³ per connection, per month |
+| Wastewater treatment | Rp 13,440 / m³ | 85% of the billed water | none |
+| Waste hauling | Rp 56,000 / m³ | TOB and Kavling built area only | none |
 
 **The algorithm, per plot**
 
