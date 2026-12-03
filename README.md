@@ -486,12 +486,13 @@ Rp 389 m a year, against a Rp 380 m listing.
 | 50% | Rp 88.84 bn | 3.2% | 2.6% | 38.8 | Rp 110.36 bn |
 | 25% | Rp 44.42 bn | 1.6% | 1.3% | 77.6 | Rp 165.54 bn |
 
-**Commercial**, same construction on 30 units and 4,775 m² built: sale Rp 72.48 bn, gross rent
-Rp 2.58 bn, net Rp 2.08 bn. Net yield 2.9% at market rent, 2.1% at 75%, 1.4% at 50%, 0.7% at 25%;
-years to value 34.9 / 46.6 / 69.8 / 139.7.
+**Commercial**, same construction on the 40 units now confirmed vacant and 5,691 m² built: sale
+Rp 88.74 bn, gross rent Rp 3.07 bn, net Rp 2.47 bn, Rp 2.22 bn a unit. Net yield 2.8% at market rent,
+2.1% at 75%, 1.4% at 50%, 0.7% at 25%; years to value 35.9 / 47.8 / 71.7 / 143.5. The unit count moves
+with the survey: it was 30 when the layer was first built, and the register now confirms 40.
 
 **Where the value sits.** Land is 75% of industrial value (Rp 2.59 tn against Rp 0.86 tn of buildings)
-but only 47% of commercial (Rp 34.28 bn against Rp 38.20 bn). That is the whole story: industrial
+but only 49% of commercial (Rp 43.21 bn against Rp 45.53 bn). That is the whole story: industrial
 value is a land position with sheds on it, commercial value is half building, and both rent yields look
 thin against the value a buyer would pay.
 

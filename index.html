@@ -2551,7 +2551,7 @@ function viewTx(seg) {
   </div>`;
 
   let html = svcLayerBar('tx', seg) + tabs;
-  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 'x.scope.ind' : 'x.scope.com'))}</p></div>`;
+  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 'x.scope.ind' : 'x.scope.com', { n: fmtInt(M.comIdle.length) }))}</p></div>`;
 
   /* the verdict */
   html += `<div class="card flat" style="padding:15px 20px;margin-bottom:14px">

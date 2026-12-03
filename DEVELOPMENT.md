@@ -702,6 +702,6 @@ screen.
 
 Numbers to check, industrial: sale Rp 3.45 tn (75% land), gross Rp 220.72 bn, net Rp 177.68 bn, net
 yield 5.2%, 19.4 years; 75% → 133.26 bn / 3.9% / 25.9; 50% → 88.84 bn / 2.6% / 38.8; 25% → 44.42 bn /
-1.3% / 77.6; given up 55.18 / 110.36 / 165.54 bn. Commercial: sale Rp 72.48 bn (47% land), gross
-Rp 2.58 bn, net Rp 2.08 bn, 2.9% / 34.9 years; 75% 1.56 bn / 2.1% / 46.6; 50% 1.04 bn / 1.4% / 69.8;
-25% 518.9 m / 0.7% / 139.7. Detail toggle opens three tables; no console errors in either language.
+1.3% / 77.6; given up 55.18 / 110.36 / 165.54 bn. Commercial: sale Rp 88.74 bn (49% land), gross
+Rp 3.07 bn, net Rp 2.47 bn, 2.8% / 35.9 years; 75% 1.86 bn / 2.1% / 47.8; 50% 1.24 bn / 1.4% / 71.7;
+25% 618.5 m / 0.7% / 143.5. Detail toggle opens three tables; no console errors in either language.
