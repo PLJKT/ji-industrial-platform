@@ -1122,7 +1122,7 @@ const STR = {
   's.k.fill': ['Total at {f}% use', 'Total pada okupansi {f}%'],
   's.k.fillFoot': ['{yr} a year · {full} at 100%', '{yr} setahun · {full} pada 100%'],
   's.bridge': ['How the monthly figure is built', 'Bagaimana angka bulanan dibentuk'],
-  's.bridgeNote': ['Rates from the seven sample invoices; quantities from the vacant register', 'Tarif dari tujuh tagihan contoh; kuantitas dari register kosong'],
+  's.bridgeNote': ['Unit rate x quantity from the vacant register; no sample quantities shown', 'Tarif satuan x kuantitas dari register kosong; tidak ada kuantitas contoh yang ditampilkan'],
   's.col.basis': ['Basis', 'Dasar'],
   's.col.monthly': ['Monthly', 'Bulanan'],
   's.col.annual': ['Annual', 'Tahunan'],
@@ -1158,33 +1158,35 @@ const STR = {
   's.col.asset': ['Asset / plot', 'Aset / kavling'],
   's.col.owner': ['Owner', 'Pemilik'],
   's.assump': ['Model assumptions', 'Asumsi model'],
-  's.assumpNote': ['Change a value and the page recalculates; kept in this browser only', 'Ubah nilai dan halaman menghitung ulang; hanya disimpan di browser ini'],
+  's.assumpNote': ['Change a value and the page recalculates; kept in this browser only', 'Ubah nilai dan halaman menghitung ulang; hanya disimpan di peramban ini'],
   's.a.wi': ['Water, m³ per m²', 'Air, m³ per m²'],
   's.a.wsi': ['Waste, m³ per m²', 'Sampah, m³ per m²'],
   's.a.idx': ['Wastewater ×', 'Air limbah ×'],
   's.a.fill': ['Target use, %', 'Target okupansi, %'],
   's.a.reset': ['Reset', 'Kembalikan'],
-  's.a.observed': ['Observed in the samples: water {wi} · waste {wsi}', 'Teramati pada contoh: air {wi} · sampah {wsi}'],
+  's.a.observed': ['Change a value and the page recalculates; kept in this browser only', 'Ubah nilai dan halaman menghitung ulang; hanya disimpan di peramban ini'],
   's.method': ['Rates and calculation method', 'Tarif dan metode perhitungan'],
-  's.sampleNote': ['Seven invoices, one per industrial type, kept for the rate and the method only; their amounts are not register data', 'Tujuh tagihan, satu per tipe industri, hanya disimpan untuk tarif dan metode; nilainya bukan data register'],
+  's.sampleNote': ['Sample invoices calibrate the rate and the method only; no billed amount is register data', 'Tagihan contoh hanya untuk kalibrasi tarif dan metode; tidak ada nilai tagihan yang menjadi data register'],
   'x.k.ipl': ['IPL at full occupancy', 'IPL pada hunian penuh'],
   'x.k.iplFoot': ['{n} of {total} units priced · {yr} a year · {blank} blank', '{n} dari {total} unit berharga · {yr} setahun · {blank} kosong'],
   'x.iplNote': ['IPL is billed per unit per month, exclude tax. The commercial schedule prices 23 of the 40 vacant units; Hollywood Arcade, Education Park and Sudirman Boulevard carry no rate and stay blank rather than guessed. Rent and utilities remain unpriced.', 'IPL ditagih per unit per bulan, di luar pajak. Jadwal komersial memberi harga pada 23 dari 40 unit kosong; Hollywood Arcade, Education Park dan Sudirman Boulevard tidak punya tarif dan dibiarkan kosong, bukan ditebak. Sewa dan utilitas masih belum berharga.'],
-  'x.card.title': ['Rate card, as printed', 'Kartu tarif, sesuai cetak'],
+  'x.card.title': ['Rate card', 'Kartu tarif'],
+  's.rateNote': ['Fixed unit rates — the sample invoices calibrate the rate only and are not shown', 'Tarif satuan tetap — tagihan contoh hanya untuk kalibrasi tarif dan tidak ditampilkan'],
+  'x.card.unit': ['Unit rate', 'Tarif satuan'],
   'x.card.item': ['Item', 'Pos'],
   'x.card.printed': ['Printed', 'Cetakan'],
   'x.card.idr': ['Rp at {fx}', 'Rp pada {fx}'],
   'x.card.basis': ['Charged on', 'Dasar tagihan'],
   'x.card.floor': ['Floor', 'Batas bawah'],
   'x.card.mcB': ['Billed area: land on Kavling, buildings otherwise', 'Luas tertagih: tanah pada Kavling, bangunan pada lainnya'],
-  'x.card.wB': ['Built area \u00d7 0.04 m3/m2', 'Luas bangunan \u00d7 0,04 m3/m2'],
+  'x.card.wB': ['Built floor area', 'Luas lantai terbangun'],
   'x.card.wwB': ['85% of the billed water', '85% dari air tertagih'],
-  'x.card.wsB': ['TOB and Kavling built area, 0.00087 m3/m2', 'Luas bangunan TOB dan Kavling, 0,00087 m3/m2'],
+  'x.card.wsB': ['TOB and Kavling built area only', 'Hanya luas bangunan TOB dan Kavling'],
   'x.card.minW': ['30 m3 per connection / month', '30 m3 per sambungan / bulan'],
   'x.card.none': ['none', 'tidak ada'],
-  'x.card.foot': ['Printed 3.50 is read as US$3.50, not cents: the amount billed is Rp 56,000/m3. PPN (12% on 11/12, water exempt) and PPh 23 stay outside the model.', 'Cetakan 3,50 dibaca US$3,50, bukan sen: nilai tertagih Rp 56.000/m3. PPN (12% atas 11/12, air dibebaskan) dan PPh 23 di luar model.'],
-  's.methodText': ['Rates are read off seven sample invoices issued 2 October 2026, one per industrial type (Kavling, TOB, SFB, SIB, COB, SMH, Bizpark), and converted at Rp {fx}/US$. The bills serve one purpose — fixing the unit rate and the calculation method — and no billed amount is stored in the register. The model applies those rates to the vacant base: maintenance on billed area, clean water and wastewater per m³ of built floor area, waste hauling on TOB and Kavling built area only, as invoiced. Clean water carries a 30 m³ minimum per connection per month, a floor that five of the seven bills sit on, and wastewater follows 85% of the billed water. The samples observe {wi} m³ of water and {wsi} m³ of waste per m² built per month; the default is rounded down to 0.04 and 0.00087. Kavling lines carry 85% of the industrial base and are billed on land area, as the invoice shows, so vacant land is the first assumption to test.', 'Tarif dibaca dari tujuh tagihan contoh terbit 2 Oktober 2026, satu untuk tiap tipe industri (Kavling, TOB, SFB, SIB, COB, SMH, Bizpark), dan dikonversi Rp {fx}/US$. Tagihan hanya dipakai untuk menetapkan tarif satuan dan metode perhitungan; tidak ada nilai tagihan yang disimpan di register. Model menerapkan tarif itu pada basis kosong: pemeliharaan atas luas tertagih, air bersih dan air limbah per m³ luas lantai terbangun, angkut sampah hanya pada luas bangunan TOB dan Kavling, sesuai tagihan. Air bersih memiliki batas bawah 30 m³ per sambungan per bulan, yang berlaku pada lima dari tujuh tagihan, dan air limbah mengikuti 85% dari air tertagih. Contoh menunjukkan {wi} m³ air dan {wsi} m³ sampah per m² bangunan per bulan; nilai bawaan dibulatkan ke bawah menjadi 0,04 dan 0,00087. Baris Kavling menyumbang 85% dasar industri dan ditagih atas luas tanah, sesuai faktur, sehingga tanah kosong adalah asumsi pertama yang perlu diuji.'],
-  's.methodExcluded': ['Outside the model: PPN and PPh 23 (pass-through taxes, not revenue), the utility cost of supply, rental income (that belongs to the owner), and fit-out or refurbishment cost.', 'Di luar model: PPN dan PPh 23 (pajak alih, bukan pendapatan), biaya pokok penyediaan utilitas, pendapatan sewa (milik pemilik), serta biaya fit-out atau perbaikan.'],
+  'x.card.foot': ['Rates converted at Rp 16,000/US$. PPN and PPh 23 sit outside the unit rate.', 'Tarif dikonversi Rp 16.000/US$. PPN dan PPh 23 di luar tarif satuan.'],
+  's.methodText': ['Four unit rates, read from the 2026 service invoices and converted at Rp {fx}/US$. Maintenance is billed on the vacant unit itself, so it is the floor of the recovery; water and wastewater follow built floor area with a 30 m³ minimum per connection, and waste applies only where the invoices show it.', 'Empat tarif satuan, dibaca dari tagihan layanan 2026 dan dikonversi Rp {fx}/US$. Pemeliharaan ditagih pada unit kosong itu sendiri, jadi menjadi dasar pemulihan; air dan air limbah mengikuti luas lantai terbangun dengan minimum 30 m³ per sambungan, dan sampah hanya berlaku bila tagihan menunjukkannya.'],
+  's.methodExcluded': ['VAT and the 2% withholding are outside the unit rate; the recovery belongs to the estate, and PPh 23 is a tax on the supplier, not on the income.', 'PPN dan potongan 2% berada di luar tarif satuan; pemulihan milik estate, dan PPh 23 adalah pajak atas pemasok, bukan atas pendapatan.'],
 
   'u.addMetric': ['New reading', 'Pembacaan baru'],
   'u.addPlant': ['New plant or unit', 'Instalasi atau unit baru'],
@@ -2977,41 +2979,26 @@ function viewServices() {
       <div class="rng"><b>${esc(t('s.a.idx'))}</b><input data-num="services" data-f="wwIdx" type="number" min="0" step="0.01" value="${esc(P.wwIdx)}"><span class="u">×</span></div>
       <div class="rng"><b>${esc(t('s.a.fill'))}</b><input data-num="services" data-f="fill" type="number" min="0" max="100" step="5" value="${esc(P.fill)}"><span class="u">%</span></div>
       <button class="btn ghost" data-reclear="services">${esc(t('s.a.reset'))}</button>
-      <span class="hint">${esc(t('s.a.observed', { wi: fmtDec(SAMPLE_WI, 4), wsi: fmtDec(SAMPLE_WSI, 5) }))}</span>
     </div></div>`;
 
-  /* ---- method and calibration samples ---- */
-  const cCols = [
-    { w: '18%', label: t('s.col.inv') }, { w: '12%', label: t('s.col.type') },
-    { w: '16%', label: t('s.col.billable'), align: 'right' },
-    { w: '18%', label: t('s.col.water'), align: 'right' },
-    { w: '18%', label: t('s.col.ww'), align: 'right' },
-    { w: '18%', label: t('s.col.waste'), align: 'right' },
-  ];
+  /* ---- method and rate card: one table, no sample ledger ---- */
   const rCols = [
-    { w: '22%', label: t('x.card.item') }, { w: '16%', label: t('x.card.printed') },
-    { w: '20%', label: t('x.card.idr', { fx: fmtInt(SERVICE_FX) }), align: 'right' },
-    { w: '30%', label: t('x.card.basis') }, { w: '12%', label: t('x.card.floor') },
+    { w: '30%', label: t('x.card.item') },
+    { w: '20%', label: t('x.card.unit'), align: 'right' },
+    { w: '34%', label: t('x.card.basis') },
+    { w: '16%', label: t('x.card.floor') },
   ];
   const rBody = [
-    ['s.it.mc', '7.49 USCen/m2', 'Rp ' + fmtInt(REC_RATE.mc) + '/m2', t('x.card.mcB'), t('x.card.none')],
-    ['s.it.water', '84 USCen/m3', 'Rp ' + fmtInt(REC_RATE.water) + '/m3', t('x.card.wB'), t('x.card.minW')],
-    ['s.it.ww', '84 USCen/m3', 'Rp ' + fmtInt(REC_RATE.ww) + '/m3', t('x.card.wwB'), t('x.card.none')],
-    ['s.it.waste', '3.50 USCen/m3', 'Rp ' + fmtInt(REC_RATE.waste) + '/m3', t('x.card.wsB'), t('x.card.none')],
-  ].map((r) => `<tr><td><b style="font-weight:600">${esc(t(r[0]))}</b></td><td class="mono">${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="hint">${esc(r[3])}</td><td class="hint">${esc(r[4])}</td></tr>`).join('');
-  const cBody = SERVICE_CALIBRATION.map((x) => `<tr>
-    <td class="mono">${esc(x.inv)}</td><td>${esc(recTypeLabel(x.btype))}</td>
-    <td class="num">${fmtArea(x.area)}</td><td class="num">${fmtArea(x.water)}</td>
-    <td class="num">${fmtArea(x.ww)}</td><td class="num">${x.waste ? fmtArea(x.waste) : '—'}</td></tr>`).join('');
+    ['s.it.mc', 'Rp 1,198.4/m²', t('x.card.mcB'), t('x.card.none')],
+    ['s.it.water', 'Rp 13,440/m³', t('x.card.wB'), t('x.card.minW')],
+    ['s.it.ww', 'Rp 13,440/m³', t('x.card.wwB'), t('x.card.none')],
+    ['s.it.waste', 'Rp 56,000/m³', t('x.card.wsB'), t('x.card.none')],
+  ].map((r) => `<tr><td><b style="font-weight:600">${esc(t(r[0]))}</b></td><td class="num">${esc(r[1])}</td><td class="hint">${esc(r[2])}</td><td class="hint">${esc(t(r[3]))}</td></tr>`).join('');
   html += `<div class="card flat" style="margin-bottom:16px">
-    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.method'))}</h3><span class="hint">${esc(t('s.sampleNote'))}</span></div>
-    <div style="padding:12px 20px 4px"><p class="hint" style="line-height:1.75;margin:0">${esc(t('s.methodText', { fx: fmtInt(SERVICE_FX), wi: fmtDec(SAMPLE_WI, 4), wsi: fmtDec(SAMPLE_WSI, 5) }))}</p></div>
-    <div style="padding:4px 0 8px">${tableHtml(cCols, cBody, '', 900)}</div>
-    <div class="card-head" style="padding:6px 20px 0"><h3 style="font-size:13px">${esc(t('x.card.title'))}</h3></div>
-    <div style="padding:4px 0 8px">${tableHtml(rCols, rBody, '', 860)}</div>
-    <div class="help" style="padding:0 20px 6px;line-height:1.7">${esc(t('x.card.foot'))}</div>
-    <div class="help" style="padding:0 20px 16px;line-height:1.7">${esc(t('s.methodExcluded'))}</div></div>`;
-
+    <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('x.card.title'))}</h3><span class="hint">${esc(t('s.rateNote'))}</span></div>
+    <div style="padding:10px 20px 2px"><p class="hint" style="line-height:1.7;margin:0">${esc(t('s.methodText', { fx: fmtInt(SERVICE_FX) }))}</p></div>
+    <div style="padding:4px 0 6px">${tableHtml(rCols, rBody, '', 860)}</div>
+    <div class="help" style="padding:0 20px 14px;line-height:1.7">${esc(t('s.methodExcluded'))}</div></div>`;
   el('view').innerHTML = html;
 
   chart('ch-svc-scen', {
