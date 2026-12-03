@@ -56,7 +56,7 @@ Navigate by banner, never by line number.
 industrial register is never widened by commercial plots, and every join, KPI and queue keys off
 `asset_id`, which is `JI-CKR-26-nnnn` for assets and `JI-CML-26-nnnn` for commercial records. Nothing is derived at rest — views compute joins, KPIs and scores at render time.
 
-The store key is `ji_platform_public_v19` (`LS_KEY`). **Bump the version digit whenever a stored shape
+The store key is `ji_platform_public_v20` (`LS_KEY`). **Bump the version digit whenever a stored shape
 changes meaning** — a new collection, a renamed field, a new enum code that old records cannot
 carry — so every browser reseeds instead of reading a half-migrated record. A bump is a one-line
 change plus the note in `README.md`; the current value must be stated there.
@@ -295,7 +295,7 @@ Two pitfalls worth remembering:
 2. `python extract_js.py`, then `node --check check.js`.
 3. Bump `LS_KEY` if the stored shape changed, and update the key in `README.md`.
 4. Local smoke on `8123`: the edited view plus the drawer it opens.
-5. On Overview, check the eight KPIs and ten module rows against `localStorage.ji_platform_public_v19`
+5. On Overview, check the eight KPIs and ten module rows against `localStorage.ji_platform_public_v20`
    counts, confirm all four charts draw, and switch to ID — no literal `d.*` / `nav.*` keys should
    appear and the Demand row must open on its own tab.
 6. `test_dv.html` harness `?t=A` and `?t=B` when the validation page is affected.
@@ -351,7 +351,7 @@ boundary — the data is already readable by anyone who opens the file.
 ## 12. Access log
 
 `localStorage.ji_access_log` holds a flat array, newest first, capped at `ACCESS_MAX = 300` entries.
-It sits beside `ji_platform_public_v19` and is never merged into `STATE`, so `save()`, the JSON export and
+It sits beside `ji_platform_public_v20` and is never merged into `STATE`, so `save()`, the JSON export and
 the import path leave it alone; clearing the register seed does not clear it either.
 
 One entry is `{at, tz, ev, user, role, sid, dur?}`:
@@ -390,10 +390,11 @@ adding an event means a new code there and a row in `ACT_LABEL`.
 - The validation queue's segment preference (`ji_dv_seg`) and the validation records themselves are
   browser-local like the register. Export/import carries the records, but not the UI preference or
   the photos.
-- This repository and the published Pages site ship the public redacted build (`PUBLIC_BUILD = true`):
-  after seed load `scrubState()` replaces owner names with `Owner 001` and clears contact, PIC and
-  service-contact fields. The unredacted internal master must never be committed here; credentials in
-  `ACCOUNTS` are plain text in the static file and are not real authentication (section 11).
+- This repository and the published Pages site ship the internal-review build (`PUBLIC_BUILD = true`):
+  owner and surveyor names are retained, while `scrubState()` still clears contact phone numbers and
+  asset PIC/pic2 fields. Names are shown on a public static site by deliberate decision — re-check the
+  data-protection posture before relying on it; the private contact master must never be committed here.
+  Credentials in `ACCOUNTS` are plain text in the static file and are not real authentication (section 11).
 
 ## 15. Change log — 1 December 2026
 
@@ -755,3 +756,17 @@ built; 17 blanks carry 3,025 m², 53% of the vacant floor. Register-wide 62 of 1
 a month. Portfolio Rp 1.33 bn a month. Verified in headless Chrome, EN and ID, no console errors; the
 `serviceCharge` merge needed `COMM_SEED_VERSION` bumped to `2026-12-03.ipl.r1` so browsers holding the
 old localStorage state pick the new field up.
+
+## 2026-12-03 — Names retained in build; availability column on the validation queue
+
+1. **Owner and surveyor names restored.** The seed now carries real owner names (`REAL_OWNERS.name`,
+   `REAL_COMMERCIAL.ownerName`) and real surveyor names (`srvPic`, backfilled to validation `pic`),
+   joined from the private master by id. `scrubState()` no longer tokenizes names or `srvPic`; it still
+   clears owner/asset contact phones and asset `pic`/`pic2`, which stay private. `LS_KEY` and
+   `CHANGE_KEY` moved to `..._v20` so existing browsers reseed instead of replaying the anonymized
+   v19 state.
+2. **Availability column.** The commercial validation queue table gained an *Availability* column
+   (`c.srv.avail`, value `srvAvail`); the industrial queue has no availability field and is unchanged.
+3. **Compliance note.** Publishing owner names to a public static site is a deliberate posture
+   decision; re-check the data-protection rules before relying on it. Contact phone numbers remain
+   scrubbed, and the private master JSON must not be committed to this repository.

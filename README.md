@@ -9,15 +9,16 @@ Bilingual English (default) and Indonesian, purpose-built for internal operating
 
 A single-page static system. No server, no database; the only account is the local sign-in described
 below. Records live in the browser's
-`localStorage` under the key `ji_platform_public_v19`; the language choice lives under `ji_lang`.
+`localStorage` under the key `ji_platform_public_v20`; the language choice lives under `ji_lang`.
 Data can be exported to a JSON snapshot and re-imported on another device. Validation photos are
 browser-local Blobs in IndexedDB and travel with the browser profile, not with the JSON snapshot.
 
-This repository and the published GitHub Pages site hold the **public redacted build**
-(`PUBLIC_BUILD = true`). After the seed loads, `scrubState()` replaces owner names with `Owner 001`
-and clears contact, PIC and service-contact fields; the full internal master with names and phone
-numbers is kept separately and is never pushed here. Do not commit the unredacted master to this
-repository.
+This repository and the published GitHub Pages site hold the internal-review build
+(`PUBLIC_BUILD = true`). Owner and surveyor names are shown as recorded; `scrubState()` still
+clears contact phone numbers and asset PIC/pic2 fields, which are kept private and are never pushed
+here. Publishing owner names to a public static site is a deliberate posture decision — confirm it
+still complies with the data-protection rules before relying on it. The full contact list remains in
+the private master JSON, which must not be committed to this repository.
 
 **Sign in.** The page opens on a sign-in card and stays locked until the right username and password
 are typed. Two accounts exist, one per role: an Administrator and a Coordinator. The credentials are
@@ -73,8 +74,8 @@ The Overview is a live snapshot, not a narrative cover page. Every number is rec
   validation status by register.
 - A needs-attention panel with three data-quality items: the 188 industrial records still pending
   field visits, 22 commercial plots with source gaps, and industrial records whose source list names
-  no PIC (contact and PIC fields are scrubbed from this public build; the full split lives in the
-  internal master).
+  no on-record PIC (contact-person phone and PIC fields are scrubbed; owner names are retained in
+  this build, and the full contact split lives in the private master).
 
 The old workstream cards, three-phase roadmap and asset-status pie are removed. The snapshot is
 current-state only; plans and marketing copy do not belong on this page.
@@ -192,9 +193,9 @@ Seed register: 188 vacant plots from the 1 Dec 2026 tenant workbook (seven *kawa
 94 rows, KIJ 2 52, KIJ 3 7, KIJ 5 12, KIJ 6 3, KIJ 7 3, UKM 17), matched to 171 unique owner records
 (one owner can hold several plots). Every row is either an empty building (164) or empty land (24);
 billing is active on 184 and on hold on 4. Land area totals 862,796 m² and built-up area 306,549 m²;
-15 plots are recorded at 0 m² built (kavling / empty plot). In this public build the contact and PIC
-fields are scrubbed empty by `scrubState()`; the source-workbook PIC name and phone split is kept
-only in the internal master. Building type, zone and industry category were filled from the 11 ledger
+15 plots are recorded at 0 m² built (kavling / empty plot). Contact phone and asset PIC fields are
+scrubbed empty by `scrubState()`; owner and surveyor names are retained, and the source-workbook PIC
+name and phone split is kept only in the private master. Building type, zone and industry category were filled from the 11 ledger
 screenshots, anchored by block + land area; the reconciliation, anchor exceptions and source-internal
 inconsistencies are listed in `enrich_diff_report.md`. Utility connections, commercial terms,
 compliance, data quality and verification dates remain blank on purpose and are completed during owner
@@ -341,7 +342,7 @@ source register and the answers can be read side by side instead of overwriting 
   entrance or access-road shot saved into each adjacent folder — are left
   where the folder put them rather than deleted, so *Pics* still equals the folder count. Only these
   480 px derivatives are embedded; the originals stay in `Comercial Land Survey` on the Box backup.
-- **Rebuild marker.** `LS_KEY` moved to `ji_platform_public_v19`, so every browser re-seeds once and
+- **Rebuild marker.** `LS_KEY` moved to `ji_platform_public_v20`, so every browser re-seeds once and
   cannot keep an older commercial row set with the earlier photo counts.
 
 ## Estate regulations
@@ -597,7 +598,7 @@ surveyed. It is derived from the register, not a second register:
 - **Storage.** `STATE.validations[]` with one record per register record: `asset_id`, `seg`
   (`ind` or `com`), `plannedDate`, `pic`,
   `outcome`, `checkedAt`, `findings`, `evidence{}`, `photos[]`, `updatedAt`. Local storage key
-  `ji_platform_public_v19`. Photo blobs are browser-local and are not part of the exported JSON, which
+  `ji_platform_public_v20`. Photo blobs are browser-local and are not part of the exported JSON, which
   carries the metadata only.
 
 ## Run locally
