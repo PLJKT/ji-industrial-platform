@@ -6,7 +6,7 @@ must not be broken, and how to test and publish a change.
 
 ## 1. Shape of the build
 
-One file, `index.html` (~613 KB), no build step, no package manager, no server, no test runner in CI.
+One file, `index.html` (~21.7 MB; the size is almost entirely base64 survey photographs embedded as file constants — the CSS, seed and application code stay inline and small), no build step, no package manager, no server, no test runner in CI.
 Everything is inline: CSS in one `<style>` block, data in a JS seed, application code in one
 `<script>` block wrapped in an IIFE. The only external calls are the chart and map libraries
 (ECharts 5.5.0, Leaflet 1.9.4, markercluster 1.5.3) pulled from jsDelivr at runtime.
@@ -33,7 +33,7 @@ Navigate by banner, never by line number.
 | --- | --- |
 | `APP` | The three dictionaries: `STR` string table, `ENUM` code groups, `GLOSS` term definitions |
 | `STATE & HELPERS` | `LS_KEY`, `COMM_SEED_VERSION`, `DV_SEG_KEY`, `LANG`, `STATE`, `VIEW`, `TAB`, `PAGE`, `FILTER`, `dvSegPref`, `setDvSeg`, and `t`, `E`, `tl`, `gl`, `fmt*` (`fmtInt`, `fmtDec`, `fmtArea`, `fmtDate`, `fmtTime`, `fmtStamp`, `fmtDur`), `uid`, `nextAssetId` |
-| `SEED DATA` | `seedData()` — the 188-plot industrial register (`REAL_ASSETS`), the 142-plot commercial register (`REAL_COMMERCIAL`), 171 owners, and four October 2026 service samples (quantities only, no amounts); `deals`, `leads` and `metrics` ship empty |
+| `SEED DATA` | `seedData()` — the 188-plot industrial register (`REAL_ASSETS`), the 142-plot commercial register (`REAL_COMMERCIAL`), 171 owners, and seven October 2026 industrial bill samples (quantities only, no amounts); `deals`, `leads` ship empty and `metrics` feeds the hidden utility view |
 | `STORAGE` | `loadData()`, `save()` — read, migrate, seed-on-first-run |
 | `SHARED UI` | `openDrawer`, `closeDrawer`, `toast`, `chipFor`, `paginate`, `pagerHtml`, `filterRows`, `termLine` |
 | `METRICS` / `DASHBOARD` | `kpis()` (recovery potential from the vacant base) and `viewDashboard()` — the whole-system snapshot: eight computed KPIs, a nine-module table, four comparison charts and the attention list |
@@ -56,7 +56,7 @@ Navigate by banner, never by line number.
 industrial register is never widened by commercial plots, and every join, KPI and queue keys off
 `asset_id`, which is `JI-CKR-26-nnnn` for assets and `JI-CML-26-nnnn` for commercial records. Nothing is derived at rest — views compute joins, KPIs and scores at render time.
 
-The store key is `ji_platform_v14` (`LS_KEY`). **Bump the version digit whenever a stored shape
+The store key is `ji_platform_public_v19` (`LS_KEY`). **Bump the version digit whenever a stored shape
 changes meaning** — a new collection, a renamed field, a new enum code that old records cannot
 carry — so every browser reseeds instead of reading a half-migrated record. A bump is a one-line
 change plus the note in `README.md`; the current value must be stated there.
@@ -67,7 +67,7 @@ latitude/longitude, survey, zone, building type, industry, data-source flags), a
 reference data owned by the estate layer, so it is restored on load rather than treated as a
 user-edited record.
 
-That restore is gated by `COMM_SEED_VERSION` (`2026-11-24.exact`), not by `LS_KEY`. When the stored
+That restore is gated by `COMM_SEED_VERSION` (`2026-12-03.ipl.r1`), not by `LS_KEY`. When the stored
 `commercialVersion` differs, `loadData()` maps every seeded record onto the stored one by `asset_id`
 and copies only the source-derived keys (`asset_id`, `code`, `kawasan`, `sector`, `blok`, `nomor`,
 `alamat`, `ownerName`, `ownership`, `btype`, `land`, `build`, `lat`, `lon`, `geo`, `geoArea`, `oid`,
@@ -295,7 +295,7 @@ Two pitfalls worth remembering:
 2. `python extract_js.py`, then `node --check check.js`.
 3. Bump `LS_KEY` if the stored shape changed, and update the key in `README.md`.
 4. Local smoke on `8123`: the edited view plus the drawer it opens.
-5. On Overview, check the eight KPIs and ten module rows against `localStorage.ji_platform_v14`
+5. On Overview, check the eight KPIs and ten module rows against `localStorage.ji_platform_public_v19`
    counts, confirm all four charts draw, and switch to ID — no literal `d.*` / `nav.*` keys should
    appear and the Demand row must open on its own tab.
 6. `test_dv.html` harness `?t=A` and `?t=B` when the validation page is affected.
@@ -310,12 +310,13 @@ Two pitfalls worth remembering:
 
 ## 11. Sign in gate
 
-`ACCOUNTS` holds the credential pairs and their roles:
+`ACCOUNTS` holds the credential pairs and their roles. Credentials are not written in this document;
+they live only in `index.html` (`ACCOUNTS`) and must be rotated if that file is ever exposed:
 
-| User | Password | Role |
-| --- | --- | --- |
-| `admin` | `admin@123` | Administrator |
-| `coordinator` | `coordinator@1234` | Coordinator |
+| User | Role |
+| --- | --- |
+| `admin` | Administrator |
+| `coordinator` | Coordinator |
 
 `accountFor(u, p)` is the only place that compares credentials; never test a password inline.
 `sessionStorage.ji_session` holds a JSON session record `{user, role, at, sid}` for this tab only
@@ -350,7 +351,7 @@ boundary — the data is already readable by anyone who opens the file.
 ## 12. Access log
 
 `localStorage.ji_access_log` holds a flat array, newest first, capped at `ACCESS_MAX = 300` entries.
-It sits beside `ji_platform_v14` and is never merged into `STATE`, so `save()`, the JSON export and
+It sits beside `ji_platform_public_v19` and is never merged into `STATE`, so `save()`, the JSON export and
 the import path leave it alone; clearing the register seed does not clear it either.
 
 One entry is `{at, tz, ev, user, role, sid, dur?}`:
@@ -389,8 +390,17 @@ adding an event means a new code there and a row in `ACT_LABEL`.
 - The validation queue's segment preference (`ji_dv_seg`) and the validation records themselves are
   browser-local like the register. Export/import carries the records, but not the UI preference or
   the photos.
+- This repository and the published Pages site ship the public redacted build (`PUBLIC_BUILD = true`):
+  after seed load `scrubState()` replaces owner names with `Owner 001` and clears contact, PIC and
+  service-contact fields. The unredacted internal master must never be committed here; credentials in
+  `ACCOUNTS` are plain text in the static file and are not real authentication (section 11).
 
 ## 15. Change log — 1 December 2026
+
+> **Reading note.** The entries below are a dated release history: the counts, rates and photo
+> numbers in each entry describe the build at that date and are kept as a record, not as the current
+> state. Current KPIs, record counts and area totals are recomputed live from `STATE` on the Overview
+> view; treat the Overview screen, not this log, as the source of truth after a rebuild.
 
 Four changes landed together; all of them are visible on Overview as new or re-scoped rows.
 
@@ -546,13 +556,13 @@ Four changes landed together; all of them are visible on Overview as new or re-s
     still reads 75 / 73 / 67 / 266 with 67 actual + 2 attempted + 73 planned; full-site pass and both
     queue passes with no console errors.
 
-Numbers to check after a rebuild: industrial 188 plots / 862,796 m² land / 306,549 m² building;
-commercial 142 / 7,806 m² / 17,865.5 m², of which 67 surveyed (30 Kosong, 28 Sedang Digunakan, 20
-condition A), 73 with a planned visit date, 2 visited but not completed, and 266 photographs on 58
-plots, all 266 embedded at 480 px; owners 171; validation 330 (188 + 142) split 67 surveyed / 73
-scheduled / 190 pending; recovery potential Rp 1.30 bn a month at full use (Rp 1.29 bn industrial + Rp 10.5 m
-commercial), Rp 1.13 bn at the 50% target; estate 82
-clauses in 7 parts.
+Current anchors to check after a rebuild (recompute from the seed; Overview shows the live values):
+industrial 188 plots / 862,796 m² land / 306,549 m² building; commercial 142 / 7,806 m² /
+17,865.5 m²; owners 171; validation queue 330 (188 + 142) — 104 surveyed and 38 scheduled on the
+commercial side, the 188 industrial rows still pending; 468 embedded photographs on 101 commercial
+plots; recovery potential Rp 1.33 bn a month at full use; stock value Rp 3.45 tn; estate 82 clauses
+in 7 parts. The commercial survey carries 104 `Yes` rows, of which 81 state an availability conclusion
+and 23 do not; the other 38 plots hold a planned 2027 visit date.
 
 ## 2026-12-02 — Service revenue rebuilt as a recovery model
 
