@@ -482,6 +482,7 @@ const STR = {
   'nav.utilities': ['Water & waste', 'Air & limbah'],
   'nav.glossary': ['Glossary', 'Glosarium'],
   'nav.settings': ['Settings', 'Pengaturan'],
+  'nav.logs': ['System log', 'Log sistem'],
 
   'c.save': ['Save record', 'Simpan catatan'],
   'c.cancel': ['Cancel', 'Batal'],
@@ -699,7 +700,76 @@ const STR = {
   'v.glossary.title': ['Glossary', 'Glosarium'],
   'v.glossary.sub': ['Regulatory and technical terms used across the platform, in both languages.', 'Istilah regulasi dan teknis yang dipakai di seluruh platform, dalam dua bahasa.'],
   'v.settings.title': ['Settings', 'Pengaturan'],
-  'v.settings.sub': ['Language, data portability and record ownership.', 'Bahasa, portabilitas data, dan kepemilikan catatan.'],
+  'v.settings.sub': ['Language, data portability, record ownership and the local audit trail.', 'Bahasa, portabilitas data, kepemilikan catatan, dan jejak audit lokal.'],
+  'v.logs.title': ['System log', 'Log sistem'],
+  'v.logs.sub': ['Sign-ins, sign-outs and every record change, newest first.', 'Masuk, keluar, dan setiap perubahan catatan, terbaru di atas.'],
+
+  'log.note': ['Browser-local audit trail. Sign-ins are capped at {a} and record changes at {c}; clearing browser data removes both.', 'Jejak audit lokal peramban. Masuk dibatasi {a} dan perubahan catatan {c}; menghapus data peramban akan menghapus keduanya.'],
+  'log.k.signins': ['Sign-ins', 'Masuk'],
+  'log.k.signinsFoot': ['successful sessions in this browser', 'sesi berhasil di peramban ini'],
+  'log.k.changes': ['Record changes', 'Perubahan catatan'],
+  'log.k.changesFoot': ['create, update, delete, import, evidence', 'buat, ubah, hapus, impor, bukti'],
+  'log.k.fail': ['Failed sign-ins', 'Masuk gagal'],
+  'log.k.failFoot': ['wrong user or password', 'pengguna atau sandi salah'],
+  'log.k.last': ['Last activity', 'Aktivitas terakhir'],
+  'log.k.lastFoot': ['{date} · browser-local', '{date} · lokal peramban'],
+  'log.none': ['No activity yet', 'Belum ada aktivitas'],
+  'log.search': ['Search user, record, field or session', 'Cari pengguna, catatan, bidang, atau sesi'],
+  'log.filter': ['Event type', 'Jenis peristiwa'],
+  'log.fAll': ['All events', 'Semua peristiwa'],
+  'log.fAuth': ['Sign-ins & sessions', 'Masuk & sesi'],
+  'log.fChange': ['Record changes', 'Perubahan catatan'],
+  'log.fFail': ['Failed sign-ins', 'Masuk gagal'],
+  'log.col.when': ['Time', 'Waktu'],
+  'log.col.ev': ['Event', 'Peristiwa'],
+  'log.col.who': ['User', 'Pengguna'],
+  'log.col.rec': ['Record', 'Catatan'],
+  'log.col.detail': ['Change', 'Perubahan'],
+  'log.col.sid': ['Session', 'Sesi'],
+  'log.empty': ['No activity matches this filter.', 'Tidak ada aktivitas yang cocok dengan filter ini.'],
+  'log.fields': ['Fields', 'Bidang'],
+  'log.more': ['+{n} more', '+{n} lagi'],
+  'log.renamed': ['ID {old} → {new}', 'ID {old} → {new}'],
+  'log.noFields': ['Saved without field changes', 'Disimpan tanpa perubahan bidang'],
+  'log.detail.in': ['Successful sign-in', 'Masuk berhasil'],
+  'log.detail.out': ['Closed after {d}', 'Ditutup setelah {d}'],
+  'log.detail.fail': ['Wrong user or password', 'Pengguna atau sandi salah'],
+  'log.detail.resume': ['Session reopened in this browser', 'Sesi dibuka kembali di peramban ini'],
+  'log.detail.create': ['New record · {n} fields', 'Catatan baru · {n} bidang'],
+  'log.detail.delete': ['Record deleted', 'Catatan dihapus'],
+  'log.detail.validation': ['Validation updated', 'Validasi diperbarui'],
+  'log.detail.photoAdd': ['{n} photos added', '{n} foto ditambahkan'],
+  'log.detail.photoRemove': ['Photo removed', 'Foto dihapus'],
+  'log.detail.import': ['Dataset replaced · {n} records', 'Dataset diganti · {n} catatan'],
+  'log.detail.reset': ['Built-in register seed restored', 'Data dasar bawaan dimuat ulang'],
+  'log.detail.clear': ['System log cleared', 'Log sistem dihapus'],
+  'log.ev.in': ['Sign in', 'Masuk'],
+  'log.ev.out': ['Sign out', 'Keluar'],
+  'log.ev.fail': ['Failed sign-in', 'Masuk gagal'],
+  'log.ev.resume': ['Session resumed', 'Sesi dilanjutkan'],
+  'log.ev.create': ['Record created', 'Catatan dibuat'],
+  'log.ev.update': ['Record updated', 'Catatan diubah'],
+  'log.ev.delete': ['Record deleted', 'Catatan dihapus'],
+  'log.ev.validation': ['Validation updated', 'Validasi diperbarui'],
+  'log.ev.photoAdd': ['Photos added', 'Foto ditambahkan'],
+  'log.ev.photoRemove': ['Photo removed', 'Foto dihapus'],
+  'log.ev.import': ['Dataset imported', 'Dataset diimpor'],
+  'log.ev.reset': ['Seed restored', 'Data dasar dimuat ulang'],
+  'log.ev.clear': ['Log cleared', 'Log dihapus'],
+  'log.ev.other': ['System event', 'Peristiwa sistem'],
+  'log.ent.asset': ['Industrial plot', 'Kavling industri'],
+  'log.ent.commercial': ['Commercial plot', 'Kavling komersial'],
+  'log.ent.owner': ['Owner', 'Pemilik'],
+  'log.ent.demand': ['Demand', 'Permintaan'],
+  'log.ent.metric': ['Utility metric', 'Metrik utilitas'],
+  'log.ent.plant': ['Plant', 'Instalasi'],
+  'log.ent.validation': ['Validation', 'Validasi'],
+  'log.ent.system': ['System', 'Sistem'],
+  'log.ent.session': ['Session', 'Sesi'],
+  'log.record.session': ['Browser session', 'Sesi peramban'],
+  'log.record.all': ['All registers', 'Semua register'],
+  'log.record.seed': ['Built-in seed', 'Data dasar bawaan'],
+  'log.record.log': ['System log', 'Log sistem'],
 
   'k.assets': ['Registered assets', 'Aset terdaftar'],
   'k.assets.foot': ['{n} active in the register', '{n} aktif dalam daftar'],
@@ -772,7 +842,7 @@ const STR = {
   'd.row.dem': ['{open} open · {matched} matched · {closed} closed', '{open} aktif · {matched} cocok · {closed} ditutup'],
   'd.row.util': ['{plants} plants in the capacity register', '{plants} instalasi dalam daftar kapasitas'],
   'd.row.gloss': ['{terms} terms · {groups} code groups', '{terms} istilah · {groups} grup kode'],
-  'd.row.set': ['access log {n} / {max} · browser-local', 'log akses {n} / {max} · lokal browser'],
+  'd.row.set': ['system log {n} / {max} · browser-local', 'log sistem {n} / {max} · lokal browser'],
 
   'd.attn.val': ['{n} validation records still pending', '{n} catatan validasi masih tertunda'],
   'd.attn.valSub': ['{sched} scheduled · {done} surveyed', '{sched} dijadwalkan · {done} disurvei'],
@@ -1159,7 +1229,7 @@ const STR = {
   'st.reset': ['Reload register seed', 'Muat ulang data dasar'],
   'st.resetDesc': ['Removes local edits and reloads the built-in register.', 'Menghapus perubahan lokal dan memuat ulang data dasar bawaan.'],
   'st.storage': ['Storage status', 'Status penyimpanan'],
-  'st.storageDesc': ['Local browser storage, no server. Records and the access log live in this browser; clearing browser data removes both.', 'Penyimpanan peramban lokal, tanpa server. Catatan dan log akses tersimpan di peramban ini; menghapus data peramban akan menghapus keduanya.'],
+  'st.storageDesc': ['Local browser storage, no server. Records and the system log live in this browser; clearing browser data removes both.', 'Penyimpanan peramban lokal, tanpa server. Catatan dan log sistem tersimpan di peramban ini; menghapus data peramban akan menghapus keduanya.'],
   'st.about': ['About this build', 'Tentang versi ini'],
   'st.aboutDesc': ['Static single-page build for GitHub Pages. Charts use ECharts; no analytics, no external calls except the chart library.', 'Versi statis satu halaman untuk GitHub Pages. Grafik memakai ECharts; tanpa analitik, tanpa panggilan eksternal selain pustaka grafik.'],
   'st.version': ['Version', 'Versi'],
@@ -1170,10 +1240,11 @@ const STR = {
   'st.own.utilities': ['Plant readings and compliance', 'Pembacaan instalasi dan kepatuhan'],
   'st.own.teamAssets': ['Asset management', 'Manajemen aset'],
   'st.own.teamServices': ['One-stop service office', 'Kantor layanan terpadu'],
-  'st.access': ['Access log', 'Log akses'],
-  'st.accessDesc': ['Every sign-in, sign-out, reopened session and failed attempt is stamped here with the account, session id and duration. The log is stored in this browser only, newest first, capped at 300 entries.', 'Setiap masuk, keluar, sesi yang dibuka ulang dan percobaan gagal dicatat di sini dengan akun, id sesi dan durasinya. Log hanya tersimpan di peramban ini, terbaru di atas, maksimal 300 entri.'],
+  'st.access': ['System log', 'Log sistem'],
+  'st.accessDesc': ['Sign-ins, sign-outs, reopened sessions and every record change are stamped here with the account, record and time. Browser-local, newest first; the last 300 sign-ins and 500 changes are kept.', 'Masuk, keluar, sesi yang dibuka ulang, dan setiap perubahan catatan dicatat di sini dengan akun, catatan, dan waktu. Lokal peramban, terbaru di atas; 300 masuk dan 500 perubahan terakhir disimpan.'],
+  'st.accessOpen': ['Open full log', 'Buka log lengkap'],
   'st.accessClear': ['Clear log', 'Hapus log'],
-  'st.accessEmpty': ['No sign-in recorded on this browser yet.', 'Belum ada catatan masuk di peramban ini.'],
+  'st.accessEmpty': ['No activity recorded on this browser yet.', 'Belum ada aktivitas tercatat di peramban ini.'],
   'st.col.when': ['Time', 'Waktu'],
   'st.col.who': ['Account', 'Akun'],
   'st.col.what': ['Event', 'Peristiwa'],
@@ -1183,9 +1254,9 @@ const STR = {
   'st.act.out': ['Signed out', 'Keluar'],
   'st.act.fail': ['Failed attempt', 'Percobaan gagal'],
   'st.act.resume': ['Session reopened', 'Sesi dibuka ulang'],
-  'st.confirmLog': ['Clear the access log on this browser?', 'Hapus log akses di peramban ini?'],
-  'st.logCleared': ['Access log cleared', 'Log akses dihapus'],
-  'st.adminOnly': ['Only an administrator can clear the access log.', 'Hanya administrator yang dapat menghapus log akses.'],
+  'st.confirmLog': ['Clear the system log on this browser?', 'Hapus log sistem di peramban ini?'],
+  'st.logCleared': ['System log cleared', 'Log sistem dihapus'],
+  'st.adminOnly': ['Only an administrator can clear the system log.', 'Hanya administrator yang dapat menghapus log sistem.'],
   'st.own.teamUtilities': ['Plant operations', 'Operasi instalasi'],
   'st.own.edit': ['Edit', 'Ubah'],
   'st.rules.title': ['Data rules', 'Aturan data'],
@@ -1909,7 +1980,7 @@ function viewDashboard() {
   const sectors = new Set(com.map((c) => String(c.sector || '').trim()).filter(Boolean)).size;
   const terms = Object.keys(GLOSS || {}).length;
   const enumGroups = Object.keys(ENUM || {}).length;
-  const accessN = readAccessLog().length;
+  const accessN = readSystemLog().length;
   const totalRecords = ind.length + com.length + own.length + STATE.demands.length
     + STATE.plants.length + val.length + estateClauses;
   const stamp = fmtStamp(new Date().toISOString());
@@ -1932,7 +2003,7 @@ function viewDashboard() {
     snapRow(t('nav.services'), recInd.n + recCom.n, t('d.row.svc', { ind: fmtInt(recInd.n), com: fmtInt(recCom.n), m: fmtRpShort(revenue) }), 'services'),
     snapRow(t('nav.utilities'), STATE.plants.length, t('d.row.util', { plants: fmtInt(STATE.plants.length) }), null),
     snapRow(t('nav.glossary'), terms, t('d.row.gloss', { terms: fmtInt(terms), groups: fmtInt(enumGroups) }), 'glossary'),
-    snapRow(t('nav.settings'), accessN, t('d.row.set', { n: fmtInt(accessN), max: fmtInt(ACCESS_MAX) }), 'settings'),
+    snapRow(t('nav.settings'), accessN, t('d.row.set', { n: fmtInt(accessN), max: fmtInt(ACCESS_MAX + CHANGE_MAX) }), 'settings'),
   ].join('');
 
   el('view').innerHTML = `
@@ -3479,6 +3550,121 @@ function viewGlossary() {
     <div class="card"><div class="gloss-grid">${items}</div></div>`;
 }
 
+/* ================= SYSTEM LOG ================= */
+const LOG_EV = {
+  in: 'log.ev.in', out: 'log.ev.out', fail: 'log.ev.fail', resume: 'log.ev.resume',
+  create: 'log.ev.create', update: 'log.ev.update', delete: 'log.ev.delete', validation: 'log.ev.validation',
+  photoAdd: 'log.ev.photoAdd', photoRemove: 'log.ev.photoRemove', import: 'log.ev.import', reset: 'log.ev.reset', clear: 'log.ev.clear'
+};
+const LOG_ENT = {
+  asset: 'log.ent.asset', commercial: 'log.ent.commercial', owner: 'log.ent.owner', demand: 'log.ent.demand',
+  metric: 'log.ent.metric', plant: 'log.ent.plant', validation: 'log.ent.validation', system: 'log.ent.system'
+};
+function logEventLabel(ev) { return t(LOG_EV[ev] || 'log.ev.other'); }
+function logTone(ev) {
+  if (ev === 'fail' || ev === 'delete' || ev === 'reset' || ev === 'clear') return 'c-red';
+  if (ev === 'out') return 'c-neutral';
+  if (ev === 'in' || ev === 'resume') return 'c-teal';
+  return 'c-amber';
+}
+function logChip(ev) {
+  return '<span class="chip ' + logTone(ev) + '"><i></i>' + esc(logEventLabel(ev)) + '</span>';
+}
+function logFieldList(fields) {
+  const all = fields || [];
+  const list = all.slice(0, 6).join(', ');
+  return list + (all.length > 6 ? ' · ' + t('log.more', { n: all.length - 6 }) : '');
+}
+function logDetail(e) {
+  if (e.kind === 'auth') {
+    if (e.ev === 'out') return t('log.detail.out', { d: fmtDur(e.dur) });
+    if (e.ev === 'fail') return t('log.detail.fail');
+    if (e.ev === 'resume') return t('log.detail.resume');
+    return t('log.detail.in');
+  }
+  if (e.ev === 'create') return t('log.detail.create', { n: (e.fields || []).length });
+  if (e.ev === 'delete') return t('log.detail.delete');
+  if (e.ev === 'import') return t('log.detail.import', { n: fmtInt(e.n || 0) });
+  if (e.ev === 'reset') return t('log.detail.reset');
+  if (e.ev === 'clear') return t('log.detail.clear');
+  if (e.ev === 'photoAdd') return t('log.detail.photoAdd', { n: e.n || 0 });
+  if (e.ev === 'photoRemove') return t('log.detail.photoRemove');
+  if (e.ev === 'validation') {
+    return (e.fields && e.fields.length) ? t('log.detail.validation') + ' · ' + logFieldList(e.fields) : t('log.detail.validation');
+  }
+  if (e.ev === 'update') {
+    const parts = [];
+    if (e.oldId) parts.push(t('log.renamed', { old: e.oldId, new: e.id }));
+    if (e.fields && e.fields.length) parts.push(t('log.fields') + ': ' + logFieldList(e.fields));
+    return parts.length ? parts.join(' · ') : t('log.noFields');
+  }
+  return '—';
+}
+function logRecordText(e) {
+  if (e.label) return e.label;
+  if (e.kind === 'auth') return t('log.record.session');
+  if (e.ev === 'import') return t('log.record.all');
+  if (e.ev === 'reset') return t('log.record.seed');
+  if (e.ev === 'clear') return t('log.record.log');
+  return '—';
+}
+function logRow(e) {
+  const ent = e.entity ? t(LOG_ENT[e.entity] || 'log.ent.system') : '';
+  return '<tr>'
+    + '<td style="white-space:nowrap"><div class="mono" style="font-size:11px">' + esc(fmtDate(e.at)) + '</div><div style="font-size:10.5px;color:var(--muted)">' + esc(fmtTime(e.at)) + ' WIB</div></td>'
+    + '<td>' + logChip(e.ev) + '</td>'
+    + '<td>' + esc(e.user || '—') + '<div class="osub">' + esc(e.role || '—') + '</div></td>'
+    + '<td><div>' + esc(logRecordText(e)) + '</div>' + (ent ? '<div class="osub">' + esc(ent) + '</div>' : '') + '</td>'
+    + '<td style="font-size:11.5px;color:var(--text)">' + esc(logDetail(e)) + '</td>'
+    + '<td class="mono" style="font-size:10.5px">' + esc(e.sid || '—') + '</td></tr>';
+}
+function viewLogs() {
+  const all = readSystemLog();
+  const f = FILTER.logs || {};
+  const fev = f.ev || '';
+  const q = String(f.q || '').toLowerCase();
+  const authEv = ['in', 'out', 'fail', 'resume'];
+  let rows = all.filter((e) => {
+    if (fev === 'auth') return authEv.indexOf(e.ev) >= 0;
+    if (fev === 'change') return e.kind === 'change';
+    if (fev === 'fail') return e.ev === 'fail';
+    return true;
+  });
+  if (q) {
+    rows = rows.filter((e) => [e.user, e.role, e.sid, e.label, e.oldId, e.id, (e.fields || []).join(' ')].join(' ').toLowerCase().indexOf(q) >= 0);
+  }
+  const p = paginate('logs', rows, 15);
+  const cols = [
+    { k: t('log.col.when'), w: 132 },
+    { k: t('log.col.ev'), w: 132 },
+    { k: t('log.col.who'), w: 128 },
+    { k: t('log.col.rec'), w: 248 },
+    { k: t('log.col.detail'), w: 352 },
+    { k: t('log.col.sid'), w: 150 }
+  ];
+  const body = p.slice.map(logRow).join('') || emptyRow(cols.length);
+  const signIns = all.filter((e) => e.kind === 'auth' && e.ev === 'in').length;
+  const changes = all.filter((e) => e.kind === 'change').length;
+  const fails = all.filter((e) => e.ev === 'fail').length;
+  const last = all[0];
+  const sel = (v, k) => '<option value="' + v + '"' + (fev === v ? ' selected' : '') + '>' + esc(t(k)) + '</option>';
+  el('view').innerHTML = `<div class="dv-kpis" style="margin-top:0">
+      ${kpiCard(t('log.k.signins'), fmtInt(signIns), t('log.k.signinsFoot'))}
+      ${kpiCard(t('log.k.changes'), fmtInt(changes), t('log.k.changesFoot'))}
+      ${kpiCard(t('log.k.fail'), fmtInt(fails), t('log.k.failFoot'), fails ? 'r' : '')}
+      ${kpiCard(t('log.k.last'), last ? fmtTime(last.at) : '—', last ? t('log.k.lastFoot', { date: fmtDate(last.at) }) : t('log.none'))}
+    </div>
+    <div class="card flat">
+      <div class="toolbar" style="margin-bottom:12px">
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input data-q="logs" value="${esc(f.q || '')}" placeholder="${esc(t('log.search'))}"></div>
+        <select data-sel="logs" data-f="ev" style="max-width:220px">${sel('', 'log.fAll')}${sel('auth', 'log.fAuth')}${sel('change', 'log.fChange')}${sel('fail', 'log.fFail')}</select>
+        <span class="count">${fmtInt(rows.length)} / ${fmtInt(all.length)}</span>
+      </div>
+      ${tableHtml(cols, body, p.pager, 1180)}
+      <p class="help" style="margin:12px 0 0">${esc(t('log.note', { a: ACCESS_MAX, c: CHANGE_MAX }))}</p>
+    </div>`;
+}
+
 /* ================= SETTINGS ================= */
 function viewSettings() {
   const bytes = new Blob([JSON.stringify(STATE)]).size;
@@ -3512,7 +3698,10 @@ function viewSettings() {
       </div>
       <div class="card">
         <div class="card-head" style="margin-bottom:6px"><h3>${esc(t('st.access'))}</h3>
-          ${isAdmin() ? '<button class="btn ghost" style="flex:0 0 auto" data-act="clearlog">' + esc(t('st.accessClear')) + '</button>' : ''}</div>
+          <div style="display:flex;gap:8px;flex:0 0 auto">
+            <button class="btn ghost" data-goto="logs">${esc(t('st.accessOpen'))}</button>
+            ${isAdmin() ? '<button class="btn ghost" data-act="clearlog">' + esc(t('st.accessClear')) + '</button>' : ''}
+          </div></div>
         <p style="margin:0 0 10px;font-size:11.5px;color:var(--muted)">${esc(t('st.accessDesc'))}</p>
         ${accessHtml()}
       </div>
@@ -3520,13 +3709,13 @@ function viewSettings() {
 }
 const ACT_LABEL = { in: 'st.act.in', out: 'st.act.out', fail: 'st.act.fail', resume: 'st.act.resume' };
 function accessHtml() {
-  const log = readAccessLog().slice(0, 8);
+  const log = readSystemLog().slice(0, 8);
   if (!log.length) return '<p style="margin:0;font-size:12px;color:var(--muted)">' + esc(t('st.accessEmpty')) + '</p>';
   const head = '<tr><th>' + esc(t('st.col.when')) + '</th><th>' + esc(t('st.col.who')) + '</th><th>' + esc(t('st.col.what')) + '</th><th>' + esc(t('st.col.sid')) + '</th><th style="text-align:right">' + esc(t('st.col.dur')) + '</th></tr>';
   const rows = log.map((e) => '<tr>'
     + '<td style="white-space:nowrap"><div class="mono" style="font-size:11px">' + esc(fmtDate(e.at)) + '</div><div style="font-size:10.5px;color:var(--muted)">' + esc(fmtTime(e.at)) + ' WIB</div></td>'
     + '<td>' + esc(e.user || '—') + '<div class="osub">' + esc(e.role || '—') + '</div></td>'
-    + '<td>' + esc(t(ACT_LABEL[e.ev] || 'st.act.in')) + '</td>'
+    + '<td>' + esc(logEventLabel(e.ev)) + (e.label ? '<div class="osub">' + esc(e.label) + '</div>' : '') + '</td>'
     + '<td class="mono" style="font-size:10.5px">' + esc(e.sid || '—') + '</td>'
     + '<td class="num" style="text-align:right">' + esc(e.ev === 'out' ? fmtDur(e.dur) : '—') + '</td></tr>').join('');
   return '<div class="tbl-wrap"><table style="min-width:560px"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
@@ -3847,14 +4036,18 @@ function saveForm(entity) {
       toast(t('c.dupId')); return;
     }
     const idx = (STATE[meta.coll] || []).findIndex((r) => String(r[idKey]) === String(origId));
+    const prev = idx >= 0 ? STATE[meta.coll][idx] : null;
     if (idx >= 0) STATE[meta.coll][idx] = Object.assign({}, STATE[meta.coll][idx], rec);
     else (STATE[meta.coll] = STATE[meta.coll] || []).push(rec);
     /* keep relations pointing at the renamed record */
     if (entity === 'asset') STATE.demands.forEach((d) => { if (String(d.assetLink) === String(origId)) d.assetLink = rec[idKey]; });
     if (entity === 'owner') STATE.assets.forEach((a) => { if (String(a.owner_id) === String(origId)) a.owner_id = rec[idKey]; });
-    save(); closeDrawer(); toast(t('c.saved')); renderView(); return;
+    save();
+    logChange({ ev: 'update', entity: entity, id: rec[idKey], oldId: String(origId), fields: diffFields(prev, rec), label: recTitle(entity, Object.assign({}, prev || {}, rec)) });
+    closeDrawer(); toast(t('c.saved')); renderView(); return;
   }
   const existing = (STATE[meta.coll] || []).findIndex((r) => String(r[idKey]) === String(rec[idKey]));
+  const prev = existing >= 0 ? STATE[meta.coll][existing] : null;
   if (existing >= 0) {
     STATE[meta.coll][existing] = Object.assign({}, STATE[meta.coll][existing], rec);
   } else {
@@ -3862,6 +4055,11 @@ function saveForm(entity) {
   }
   syncValidations(STATE);
   save();
+  logChange({
+    ev: existing >= 0 ? 'update' : 'create', entity: entity, id: rec[idKey],
+    fields: existing >= 0 ? diffFields(prev, rec) : Object.keys(rec),
+    label: recTitle(entity, Object.assign({}, prev || {}, rec))
+  });
   closeDrawer();
   toast(t('c.saved'));
   renderView();
@@ -3871,10 +4069,12 @@ function deleteRecord() {
   const meta = E_TYPES[DRAWER.entity];
   if (!meta) return;
   if (!confirm(t('c.confirmDelete'))) return;
+  const removed = (STATE[meta.coll] || []).find((r) => String(r[meta.idKey]) === String(DRAWER.id));
   STATE[meta.coll] = STATE[meta.coll].filter((r) => String(r[meta.idKey]) !== String(DRAWER.id));
   /* a removed asset cannot keep a validation row behind */
   if (DRAWER.entity === 'asset') STATE.validations = (STATE.validations || []).filter((v) => String(v.asset_id) !== String(DRAWER.id));
   save();
+  logChange({ ev: 'delete', entity: DRAWER.entity, id: DRAWER.id, label: recTitle(DRAWER.entity, removed) });
   closeDrawer();
   toast(t('c.deleted'));
   renderView();
@@ -4167,6 +4367,9 @@ function importJson(file) {
       STATE = parsed;
       syncValidations(STATE);
       save();
+      const total = ['assets', 'owners', 'demands', 'deals', 'leads', 'metrics', 'plants', 'commercial', 'validations']
+        .reduce((n, k) => n + ((STATE[k] || []).length), 0);
+      logChange({ ev: 'import', entity: 'system', n: total });
       toast(t('c.imported'));
       renderView();
     } catch (e) { toast(t('c.badFile')); }
@@ -4186,12 +4389,13 @@ const ICONS = {
   utilities: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
   glossary: '<path d="M4 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H4zM20 5h-4a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h4z"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  logs: '<path d="M7 5h13M7 12h13M7 19h13"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/>',
 };
 function renderNav() {
   const item = (v, k) => `<div class="nav-item ${VIEW === v ? 'active' : ''}" data-view="${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${ICONS[v]}</svg><span>${esc(t(k))}</span></div>`;
   el('nav').innerHTML = '<div class="nav-label">' + esc(t('nav.g1')) + '</div>'
     + item('dashboard', 'nav.dashboard') + item('assets', 'nav.assets') + item('commercial', 'nav.commercial') + item('estate', 'nav.estate') + item('validation', 'nav.validation') + item('services', 'nav.services')
-    + '<div class="nav-label">' + esc(t('nav.g2')) + '</div>' + item('glossary', 'nav.glossary') + item('settings', 'nav.settings');
+    + '<div class="nav-label">' + esc(t('nav.g2')) + '</div>' + item('glossary', 'nav.glossary') + item('settings', 'nav.settings') + item('logs', 'nav.logs');
   el('brandName').textContent = t('app.name');
   el('brandSub').textContent = t('app.brandSub');
   el('sideFoot').textContent = t('app.foot');
@@ -4220,13 +4424,14 @@ function renderView() {
   else if (VIEW === 'utilities') viewUtilities();
   else if (VIEW === 'glossary') viewGlossary();
   else if (VIEW === 'settings') viewSettings();
+  else if (VIEW === 'logs') viewLogs();
   const active = el('nav').querySelector('.nav-item.active');
   if (!active) renderNav();
   else {
     el('nav').querySelectorAll('.nav-item').forEach((n) => n.classList.toggle('active', n.dataset.view === VIEW));
   }
-  el('searchBox').style.display = ['glossary', 'settings', 'validation', 'estate', 'services'].includes(VIEW) ? 'none' : '';
-  el('btnNew').style.display = ['glossary', 'settings', 'validation', 'commercial', 'estate', 'services'].includes(VIEW) ? 'none' : '';
+  el('searchBox').style.display = ['glossary', 'settings', 'logs', 'validation', 'estate', 'services'].includes(VIEW) ? 'none' : '';
+  el('btnNew').style.display = ['glossary', 'settings', 'logs', 'validation', 'commercial', 'estate', 'services'].includes(VIEW) ? 'none' : '';
 }
 
 function go(view) {
@@ -4801,6 +5006,7 @@ function saveValidationInd(assetId) {
   const rec = STATE.validations.find((v) => v.asset_id === assetId);
   const a = STATE.assets.find((x) => x.asset_id === assetId);
   if (!rec) return;
+  const before = Object.assign({}, rec);
   captureValInputs(rec);
   const today = new Date().toISOString().slice(0, 10);
   const d = String(rec.checkedAt || '').trim();
@@ -4813,8 +5019,10 @@ function saveValidationInd(assetId) {
     rec.checkedAt = '';
   }
   rec.updatedAt = today;
+  const fields = diffFields(before, rec);
   applySurvey(STATE);
   save();
+  logChange({ ev: 'validation', entity: 'validation', id: assetId, fields: fields, label: validationLabel(assetId) });
   closeDrawer();
   renderView();
   toast(t('dv.saved'));
@@ -4827,6 +5035,7 @@ function saveValidationCom(assetId) {
   const rec = STATE.validations.find((v) => v.asset_id === assetId);
   const a = (STATE.commercial || []).find((x) => x.asset_id === assetId);
   if (!rec) return;
+  const before = Object.assign({}, rec);
   captureValInputs(rec);
   const today = new Date().toISOString().slice(0, 10);
   const d = String(rec.checkedAt || '').trim();
@@ -4844,8 +5053,10 @@ function saveValidationCom(assetId) {
     if (rec.pic) a.srvPic = rec.pic;
     if (rec.findings) a.srvNotes = rec.findings;
   }
+  const fields = diffFields(before, rec);
   applySurvey(STATE);
   save();
+  logChange({ ev: 'validation', entity: 'validation', id: assetId, fields: fields, label: validationLabel(assetId) });
   closeDrawer();
   renderView();
   toast(t('dv.saved'));
@@ -4929,7 +5140,11 @@ async function addPhotos(assetId, files) {
       added++;
     } catch (e) { rejected++; }
   }
-  if (added) { rec.updatedAt = new Date().toISOString().slice(0, 10); save(); }
+  if (added) {
+    rec.updatedAt = new Date().toISOString().slice(0, 10);
+    save();
+    logChange({ ev: 'photoAdd', entity: 'validation', id: assetId, n: added, label: validationLabel(assetId) });
+  }
   valDrawer(assetId);
   toast(added ? added + ' ' + (added === 1 ? t('dv.photoOne') : t('dv.photoMany')) : (rejected ? t('dv.badType') : t('dv.badFile')));
 }
@@ -4942,6 +5157,7 @@ function removePhoto(assetId, photoId) {
   PH.del(photoId);
   rec.updatedAt = new Date().toISOString().slice(0, 10);
   save();
+  logChange({ ev: 'photoRemove', entity: 'validation', id: assetId, n: 1, label: validationLabel(assetId) });
   valDrawer(assetId);
 }
 
@@ -5045,10 +5261,18 @@ function bindEvents() {
       }
       if (act.dataset.act === 'clearlog') {
         if (!isAdmin()) { toast(t('st.adminOnly')); return; }
-        if (confirm(t('st.confirmLog'))) { try { localStorage.removeItem(ACCESS_KEY); } catch (e) { /* blocked */ } toast(t('st.logCleared')); renderView(); }
+        if (confirm(t('st.confirmLog'))) {
+          try { localStorage.removeItem(ACCESS_KEY); localStorage.removeItem(CHANGE_KEY); } catch (e) { /* blocked */ }
+          logChange({ ev: 'clear', entity: 'system' });
+          toast(t('st.logCleared')); renderView();
+        }
       }
       if (act.dataset.act === 'reset') {
-        if (confirm(t('c.confirmReset'))) { STATE = seedData(); syncValidations(STATE); save(); toast(t('c.resetDone')); renderView(); }
+        if (confirm(t('c.confirmReset'))) {
+          STATE = seedData(); syncValidations(STATE); save();
+          logChange({ ev: 'reset', entity: 'system' });
+          toast(t('c.resetDone')); renderView();
+        }
       }
       return;
     }
@@ -5185,6 +5409,49 @@ function logAccess(ev) {
   return entry;
 }
 const SESSION_KEY = 'ji_session';
+const CHANGE_KEY = 'ji_change_log';
+const CHANGE_MAX = 500;
+function readChangeLog() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHANGE_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) { return []; }
+}
+function logChange(ev) {
+  const ses = session();
+  const entry = Object.assign({
+    at: new Date().toISOString(), tz: 'WIB', kind: 'change', page: VIEW,
+    user: ses ? ses.user : 'system', role: ses ? ses.role : '—', sid: ses ? ses.sid : '—'
+  }, ev);
+  try {
+    const arr = readChangeLog();
+    arr.unshift(entry);
+    localStorage.setItem(CHANGE_KEY, JSON.stringify(arr.slice(0, CHANGE_MAX)));
+  } catch (e) { /* storage blocked or full */ }
+}
+function systemKind(ev) { return ['in', 'out', 'fail', 'resume'].indexOf(ev) >= 0 ? 'auth' : 'change'; }
+function readSystemLog() {
+  const a = readAccessLog().map((e) => Object.assign({}, e, { kind: 'auth' }));
+  const c = readChangeLog().map((e) => Object.assign({}, e, { kind: 'change' }));
+  return a.concat(c).sort((x, y) => String(y.at || '').localeCompare(String(x.at || '')));
+}
+function diffFields(before, after) {
+  const out = [];
+  Object.keys(after || {}).forEach((k) => {
+    const av = (before || {})[k];
+    const bv = after[k];
+    const ax = av == null ? '' : (typeof av === 'object' ? JSON.stringify(av) : String(av));
+    const bx = bv == null ? '' : (typeof bv === 'object' ? JSON.stringify(bv) : String(bv));
+    if (ax !== bx) out.push(k);
+  });
+  return out;
+}
+function validationLabel(id) {
+  const c = (STATE.commercial || []).find((x) => String(x.asset_id) === String(id));
+  if (c) return recTitle('commercial', c);
+  const a = (STATE.assets || []).find((x) => String(x.asset_id) === String(id));
+  return a ? recTitle('asset', a) : String(id);
+}
 
 function session() {
   try {
@@ -5293,7 +5560,7 @@ function init() {
   try {
     const qp = new URLSearchParams(location.search);
     const v = qp.get('v');
-    if (['dashboard', 'assets', 'commercial', 'validation', 'services', 'glossary', 'settings'].includes(v)) VIEW = v;
+    if (['dashboard', 'assets', 'commercial', 'validation', 'services', 'glossary', 'settings', 'logs'].includes(v)) VIEW = v;
     const sg = qp.get('seg');
     if (sg === 'com' || sg === 'ind') setDvSeg(sg);
     const tb = qp.get('tab');
