@@ -448,8 +448,8 @@ sidebar; `.monogram` is `12.5px` and `.gate-brand .monogram` is `12px` so three 
 | JSON export file name | `ji-platform-YYYY-MM-DD.json` | file name only; `importJson()` never reads it |
 | Dated snapshots | `index_after_*`, `index_before_*`, `archive/old-html/*`, `JI Industrial Platform - Verified Asset Register.xlsx`, `index_after_ipl_calibration_2026-12-03.html` | audit trail of older builds — the old name there is a date stamp, not a product claim |
 
-**Renaming again** means: the eight places above, the three size numbers, section 5 of `README.md`'s
-opening (the paragraph explaining the change), the `brand` line and both `FOOT_*` strings in
+**Renaming again** means: the eight places above, the three size numbers, the opening paragraph of
+`README.md` that explains the change, the `brand` line and both `FOOT_*` strings in
 `render_brief.py`, then re-render both PDFs and add a dated entry below. Nothing else in the file
 carries the product name.
 
