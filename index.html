@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JI Industrial Platform — Asset &amp; Service Operations</title>
-<meta name="description" content="Bilingual operations platform for Jababeka Infrastructure: vacant asset register and one-stop service revenue.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E1A2B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23D8A24A' text-anchor='middle'%3EJI%3C/text%3E%3C/svg%3E">
+<title>Jababeka Asset Optimization — Asset &amp; Service Operations</title>
+<meta name="description" content="Bilingual asset-optimization platform for Jababeka Cikarang: JI industrial assets and GBC commercial plots — vacant asset register and one-stop service revenue.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E1A2B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='11' fill='%23D8A24A' text-anchor='middle'%3EJAO%3C/text%3E%3C/svg%3E">
 <script src="https://fastly.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
@@ -33,8 +33,8 @@ h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-0.015em}
 .side{background:var(--ink);color:#E8E6E1;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .brand{padding:26px 22px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
 .brand-mark{display:flex;align-items:center;gap:10px}
-.monogram{width:34px;height:34px;border:1px solid rgba(216,162,74,.55);display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-size:16px;color:#D8A24A;letter-spacing:.02em}
-.brand-name{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#F3F1EC}
+.monogram{width:34px;height:34px;border:1px solid rgba(216,162,74,.55);display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-size:12.5px;color:#D8A24A;letter-spacing:.02em}
+.brand-name{font-size:11.5px;letter-spacing:.1em;line-height:1.35;text-transform:uppercase;color:#F3F1EC}
 .brand-sub{font-size:11px;color:#8C97A6;margin-top:4px;letter-spacing:.02em}
 .nav{padding:14px 0;overflow:auto;flex:1}
 .nav-label{padding:14px 22px 6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#78849A}
@@ -283,7 +283,7 @@ td.date{white-space:nowrap;color:var(--muted);font-size:12px}
 html.locked{overflow:hidden}
 .gate-card{width:100%;max-width:354px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:28px 26px 22px;box-shadow:0 26px 70px rgba(14,26,43,.13)}
 .gate-brand{display:flex;align-items:center;gap:11px;padding-bottom:16px;border-bottom:1px solid var(--line-2);margin-bottom:20px}
-.gate-brand .monogram{border-color:rgba(14,26,43,.28);color:var(--ink);width:32px;height:32px;font-size:15px;background:#FBF9F5}
+.gate-brand .monogram{border-color:rgba(14,26,43,.28);color:var(--ink);width:32px;height:32px;font-size:12px;background:#FBF9F5}
 .gate-name{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
 .gate-sub{font-size:10.5px;color:var(--muted);margin-top:3px}
 .gate-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
@@ -394,10 +394,10 @@ html.locked{overflow:hidden}
 <div class="gate" id="gate">
   <form class="gate-card" id="gateForm" autocomplete="off" novalidate>
     <div class="gate-brand">
-      <div class="monogram">JI</div>
+      <div class="monogram">JAO</div>
       <div>
-        <div class="gate-name" id="gateName">JI Platform</div>
-        <div class="gate-sub" id="gateSub">Industrial operations</div>
+        <div class="gate-name" id="gateName">Jababeka Asset Optimization</div>
+        <div class="gate-sub" id="gateSub">JI + GBC · Cikarang</div>
       </div>
     </div>
     <div class="gate-head">
@@ -417,16 +417,16 @@ html.locked{overflow:hidden}
   <aside class="side">
     <div class="brand">
       <div class="brand-mark">
-        <div class="monogram">JI</div>
+        <div class="monogram">JAO</div>
         <div>
-          <div class="brand-name" id="brandName">JI Platform</div>
-          <div class="brand-sub" id="brandSub">Industrial operations</div>
+          <div class="brand-name" id="brandName">Jababeka Asset Optimization</div>
+          <div class="brand-sub" id="brandSub">JI + GBC · Cikarang</div>
         </div>
       </div>
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
-      <b>Jababeka Infrastructure</b>
+      <b>JI + GBC · Jababeka Cikarang</b>
       <span id="sideFoot">Internal operating system · 2026</span>
     </div>
   </aside>
@@ -467,10 +467,10 @@ html.locked{overflow:hidden}
    Missing translation is structurally impossible, and data values are stored as codes
    so that switching language never leaves a mixed sentence behind. */
 const STR = {
-  'app.name': ['JI Platform', 'JI Platform'],
-  'app.brandSub': ['Industrial operations', 'Operasi kawasan industri'],
-  'app.foot': ['Internal operating system · 2026', 'Sistem operasi internal · 2026'],
-  'app.docTitle': ['JI Industrial Platform — Asset & Service Operations', 'JI Industrial Platform — Operasi Aset & Layanan'],
+  'app.name': ['Jababeka Asset Optimization', 'Jababeka Asset Optimization'],
+  'app.brandSub': ['JI + GBC · Cikarang', 'JI + GBC · Cikarang'],
+  'app.foot': ['Asset optimization · JI + GBC · 2026', 'Optimalisasi aset · JI + GBC · 2026'],
+  'app.docTitle': ['Jababeka Asset Optimization — Asset & Service Operations', 'Jababeka Asset Optimization — Operasi Aset & Layanan'],
 
   'nav.g1': ['Operations', 'Operasional'],
   'nav.g2': ['Reference', 'Referensi'],

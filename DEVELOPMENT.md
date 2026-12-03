@@ -1,4 +1,4 @@
-# JI Industrial Platform — development notes
+# Jababeka Asset Optimization — development notes
 
 Technical companion to `README.md`. The README explains what the console does and what the data
 means; this file explains how the single file is built, where each piece lives, the contracts that

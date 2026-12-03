@@ -1,9 +1,14 @@
-# JI Industrial Platform
+# Jababeka Asset Optimization
 
-Operating console for two Jababeka Infrastructure (JI) strategic programmes: vacant asset matching
-and one-stop service revenue. The water / waste utility register and indicator framework are retained
+Operating console for two Cikarang asset books under one roof: **Jababeka Infrastructure (JI)**
+industrial assets and **Grahabuana Cikarang (GBC)** commercial plots — vacant asset matching and
+one-stop service revenue. The water / waste utility register and indicator framework are retained
 in the data model but hidden from the navigation for this release, so they can be re-enabled later.
 Bilingual English (default) and Indonesian, purpose-built for internal operating use rather than marketing.
+
+The console used to be presented as “Jababeka Infrastructure / JI Platform”. Because it holds both books,
+a name that pointed at one of them misrepresented the other, so it was renamed in December 2026. Record
+prefixes (`JI-CML-…`), the storage keys and the repository name are technical identifiers and were kept.
 
 ## What this is
 
