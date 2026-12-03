@@ -4442,8 +4442,8 @@ const ICONS = {
 function renderNav() {
   const item = (v, k) => `<div class="nav-item ${VIEW === v ? 'active' : ''}" data-view="${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${ICONS[v]}</svg><span>${esc(t(k))}</span></div>`;
   el('nav').innerHTML = '<div class="nav-label">' + esc(t('nav.g1')) + '</div>'
-    + item('dashboard', 'nav.dashboard') + item('assets', 'nav.assets') + item('commercial', 'nav.commercial') + item('estate', 'nav.estate') + item('validation', 'nav.validation') + item('services', 'nav.services')
-    + '<div class="nav-label">' + esc(t('nav.g2')) + '</div>' + item('glossary', 'nav.glossary') + item('settings', 'nav.settings') + item('logs', 'nav.logs');
+    + item('dashboard', 'nav.dashboard') + item('assets', 'nav.assets') + item('commercial', 'nav.commercial') + item('validation', 'nav.validation') + item('services', 'nav.services')
+    + '<div class="nav-label">' + esc(t('nav.g2')) + '</div>' + item('estate', 'nav.estate') + item('glossary', 'nav.glossary') + item('settings', 'nav.settings') + item('logs', 'nav.logs');
   el('brandName').textContent = t('app.name');
   el('brandSub').textContent = t('app.brandSub');
   el('sideFoot').textContent = t('app.foot');

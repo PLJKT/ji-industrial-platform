@@ -770,3 +770,6 @@ old localStorage state pick the new field up.
 3. **Compliance note.** Publishing owner names to a public static site is a deliberate posture
    decision; re-check the data-protection rules before relying on it. Contact phone numbers remain
    scrubbed, and the private master JSON must not be committed to this repository.
+4. **Menu move.** *Estate management* was moved from the *Operations* sidebar group to *Reference*.
+   View routing (`?v=estate`), `viewEstate()` and the Overview row are unchanged; only the grouping in
+   `renderNav()` changed.
