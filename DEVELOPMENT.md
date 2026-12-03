@@ -676,3 +676,32 @@ Numbers to check, industrial: 60,000 / 45,000 / 30,000 / 15,000 per m² per mont
 55.18 / 110.36 / 165.54 bn. Commercial: 45,000 / 33,750 / 22,500 / 11,250; Rp 2.58 bn / 1.93 / 1.29 /
 644.6 m; 3.6 / 2.7 / 1.8 / 0.9%; 28.1 / 37.5 / 56.2 / 112.4 years; given up — / 644.6 m / 1.29 bn /
 1.93 bn. Both languages, both segments, no console errors.
+
+## 2026-12-03 — Service revenue value layer rebuilt as one screen
+
+The two-card layer was honest but long: a sale table, a lease table, a type table, a top-ten and an
+anchor table, all open at once. The rebuild keeps the same arithmetic and cuts the reading to one
+screen.
+
+1. **Order.** Layer switch, tabs, scope line, a one-sentence verdict, three numbers, one table with a
+   sell row and four lease rows, a land-versus-buildings bar, editable assumptions, three method lines,
+   then a single toggle for the detail. Industrial and commercial still swap by tab.
+2. **Net, not gross.** `TX_NETF = 0.90 × 0.92 × 35/36 = 0.805`, applied to gross rent: 10% vacancy,
+   8% operating cost, one month of agent fee amortised over a three-year term. Every lease row now
+   shows net in bold with gross beneath it, gross and net yield side by side, and years computed on net.
+3. **One table.** The sale row carries the value as a one-off before a 3% fee and dashes in the yield
+   and payback columns; the four lease rows share the same columns, so the reader compares sell against
+   each price without switching cards.
+4. **Value split as a bar.** Land and buildings as one stacked bar with two labels and a sentence that
+   says buildings are 25% of industrial value and 53% of commercial — which is why the commercial rent
+   yield looks low against its value.
+5. **Detail behind a toggle.** `TAB.txMore` with `data-txmore` renders the type table, the top ten and
+   the anchors only on request. The page height at default is about 1,370px instead of 2,700px.
+6. **31 retired keys.** The old sale/lease card and comparison keys are gone; 80 `x.*` keys remain, all
+   referenced.
+
+Numbers to check, industrial: sale Rp 3.45 tn (75% land), gross Rp 220.72 bn, net Rp 177.68 bn, net
+yield 5.2%, 19.4 years; 75% → 133.26 bn / 3.9% / 25.9; 50% → 88.84 bn / 2.6% / 38.8; 25% → 44.42 bn /
+1.3% / 77.6; given up 55.18 / 110.36 / 165.54 bn. Commercial: sale Rp 72.48 bn (47% land), gross
+Rp 2.58 bn, net Rp 2.08 bn, 2.9% / 34.9 years; 75% 1.56 bn / 2.1% / 46.6; 50% 1.04 bn / 1.4% / 69.8;
+25% 518.9 m / 0.7% / 139.7. Detail toggle opens three tables; no console errors in either language.

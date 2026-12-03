@@ -37,7 +37,7 @@ password before serving the data.
 | Industrial registry | One asset-centric register: each vacant plot joins its owner name, business industry, contact, zone, building type, building area, location identification, survey status, motive, ask price, pressure and KYC, plus matched demand | assets, owners, demands |
 | Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey of 30 Nov – 1 Dec 2026 (67 plots answered, queue synced) | commercial |
 | Data validation | Field verification queue for every record not yet surveyed — industrial assets and commercial plots on two separate queues: visit date (actual, attempted or planned), person in charge, result and photographs. Both queues are read-only views of what is already recorded — the commercial one of the field survey form, the industrial one of the register — plus the four fields a visit actually produces | assets, commercial, validations |
-| Service revenue | Monetisation view of the vacant stock: bill-now maintenance, activate-on-occupancy utilities, industrial priced and commercial unpriced until a rate exists | assets, commercial, rate calibration |
+| Service revenue | Monetisation view of the vacant stock: bill-now maintenance, activate-on-occupancy utilities, industrial priced and commercial unpriced; second layer prices sale and lease from market anchors | assets, commercial, rate calibration |
 | ~~Water & waste~~ | Hidden from navigation in this release. The plants / metrics register, efficiency indicator framework and readings view are kept in the code and data for future re-enablement | plants, metrics (retained) |
 | Glossary | Regulatory and technical terms with definitions in both languages | 36 entries |
 | Settings | Language, import / export, storage status, record ownership, data rules | — |
@@ -449,21 +449,19 @@ values.
 
 ### Second layer — sale and lease value
 
-**No register price exists.** Every industrial row carries `intent=lease`, `priceUnit=m2mo` and an
-empty `price`; every commercial row carries `priceUnit=tot` and an empty price too. Nothing in the
-system values the stock, so the layer applies market rates to the register areas and prints that
-statement on the page: the value base is external evidence, not the register.
-
-The layer is split in two, because a sale and a lease answer different questions:
+One screen answers two questions: what the stock fetches if sold, and what a lease pays once the costs
+a buyer would carry are in it. Neither register carries a price — every industrial row is `lease` /
+`m2mo` with an empty price, every commercial row is `tot` with an empty price — so the value base is
+market evidence applied to register areas, cited in the page and in this section.
 
 ```
 sale value   = land m² × land Rp/m² + built m² × build Rp/m²
-annual rent  = built m² × rent Rp/m²/month × 12
-gross yield  = annual rent / sale value
-years to pay = sale value / annual rent
+gross rent   = built m² × rent Rp/m²/month × 12
+net rent     = gross × 0.90 occupancy × 0.92 operating × 35/36 agent fee   (= 0.805 × gross)
+net yield    = net rent / sale value
+years        = sale value / net rent
 
-lease at a discount d:  rent d × market, income d × full rent, yield d × full yield,
-                        years to value ÷ d, rent given up (1 − d) × full rent
+lease at a discount d:  net d × full, years ÷ d, rent given up (1 − d) × gross
 ```
 
 **Default rates and their anchors**
@@ -478,51 +476,37 @@ Two calibrations hold the rates in range: 48 m² of land and 80 m² built at Rp 
 Rp 1.504 bn, against the Artha Niaga ruko listing at Rp 1.5 bn; 541 m² of warehouse at Rp 60 k gives
 Rp 389 m a year, against a Rp 380 m listing.
 
-**Result at default rates**
+**One table, sell against four lease prices — industrial**
 
-| | Industrial | Commercial |
-|---|---|---|
-| Units | 188 | 30 |
-| Land / built | 862,796 / 306,549 m² | 1,904.5 / 4,775 m² |
-| Market value | **Rp 3.45 tn** (land 2.59 tn + buildings 0.86 tn) | **Rp 72.48 bn** (land 34.28 + buildings 38.20) |
-| Market rent, a year | Rp 220.72 bn | Rp 2.58 bn |
-| Gross yield | 6.4% | 3.6% |
-| Years of rent to equal value | 15.6 | 28.1 |
-| Average per unit | Rp 18.33 bn | Rp 2.42 bn |
-
-**Sale** is one number per segment — what the stock fetches if sold at market. **Lease** is four
-scenarios, because the deal that fills a vacant unit is rarely done at the asking rent. Each 25-point
-discount is a quarter of the annual rent gone, and the years-to-value stretch in proportion:
-
-| Industrial lease | Rent Rp/m²/mo | Income a year | Gross yield | Years to value | Given up a year |
+| Case | A year, net | Gross yield | Net yield | Years to value | Given up a year |
 |---|---|---|---|---|---|
-| 100% of market | 60,000 | Rp 220.72 bn | 6.4% | 15.6 | — |
-| 75% | 45,000 | Rp 165.54 bn | 4.8% | 20.8 | Rp 55.18 bn |
-| 50% | 30,000 | Rp 110.36 bn | 3.2% | 31.2 | Rp 110.36 bn |
-| 25% | 15,000 | Rp 55.18 bn | 1.6% | 62.5 | Rp 165.54 bn |
+| Sell at market | Rp 3.45 tn once | — | — | — | — |
+| 100% of market rent | Rp 177.68 bn | 6.4% | 5.2% | 19.4 | — |
+| 75% | Rp 133.26 bn | 4.8% | 3.9% | 25.9 | Rp 55.18 bn |
+| 50% | Rp 88.84 bn | 3.2% | 2.6% | 38.8 | Rp 110.36 bn |
+| 25% | Rp 44.42 bn | 1.6% | 1.3% | 77.6 | Rp 165.54 bn |
 
-| Commercial lease | Rent Rp/m²/mo | Income a year | Gross yield | Years to value | Given up a year |
-|---|---|---|---|---|---|
-| 100% of market | 45,000 | Rp 2.58 bn | 3.6% | 28.1 | — |
-| 75% | 33,750 | Rp 1.93 bn | 2.7% | 37.5 | Rp 644.6 m |
-| 50% | 22,500 | Rp 1.29 bn | 1.8% | 56.2 | Rp 1.29 bn |
-| 25% | 11,250 | Rp 644.6 m | 0.9% | 112.4 | Rp 1.93 bn |
+**Commercial**, same construction on 30 units and 4,775 m² built: sale Rp 72.48 bn, gross rent
+Rp 2.58 bn, net Rp 2.08 bn. Net yield 2.9% at market rent, 2.1% at 75%, 1.4% at 50%, 0.7% at 25%;
+years to value 34.9 / 46.6 / 69.8 / 139.7.
 
-The point of the four cases: a discount buys occupancy, it does not add revenue. At a quarter of
-market rent the industrial stock yields 1.6% on a Rp 3.45 tn value — the tenant is being paid to stand
-on the land. Lease income also accrues to the owner, not to the service revenue of the estate.
+**Where the value sits.** Land is 75% of industrial value (Rp 2.59 tn against Rp 0.86 tn of buildings)
+but only 47% of commercial (Rp 34.28 bn against Rp 38.20 bn). That is the whole story: industrial
+value is a land position with sheds on it, commercial value is half building, and both rent yields look
+thin against the value a buyer would pay.
 
-Read as a portfolio: industrial value sits on land, which is 75% of the total, and the rent is thin
-against it. Commercial value is carried by land and frontage, and its rent yield is lower still, so a
-shophouse is a land position rather than a yield position. Both are well below the 8–10% a buyer
-would want from income alone — the spread is the case for selling land rather than holding it for rent.
+**Reading the four prices.** A discount buys occupancy, it does not add revenue. At a quarter of market
+rent the industrial stock yields 1.3% net on Rp 3.45 tn — the tenant is being paid to stand on the
+land — and the years to value stretch to 77.6. Lease income also accrues to the owner, not to the
+service revenue of the estate.
 
-**It is the value of the stock, not a receipt of the estate.** Owners are recorded per plot, so the
-layer sizes the prize and the basis for a fee; a sale of a third-party plot would not accrue to the
-estate. The page states this under the value table.
+**The sale price is before a 3% transaction fee** and is the value of the stock under management, not
+a receivable of the estate: owners are recorded per plot, so a sale of a third-party plot would not
+accrue to the estate. The page states both under the table.
 
 Assumptions (land, build, rent per segment) are editable and kept in this browser only
-(`ji_tx_assump`), with a reset to the defaults above.
+(`ji_tx_assump`), with a reset to the defaults above. The detail — by building type, largest holdings
+and the market anchors with links — sits behind a single toggle.
 
 **Two rate questions stay open.** The waste line prints 3.50 under the US¢ column but bills Rp 56,000
 per m³ (= US$ 3.50, i.e. 350 US¢); the model uses the billed rate. SIB and SFB are billed a 30 m³
