@@ -6,7 +6,7 @@ must not be broken, and how to test and publish a change.
 
 ## 1. Shape of the build
 
-One file, `index.html` (~21.7 MB; the size is almost entirely base64 survey photographs embedded as file constants — the CSS, seed and application code stay inline and small), no build step, no package manager, no server, no test runner in CI.
+One file, `index.html` (~29.9 MB; the size is almost entirely base64 survey photographs embedded as file constants — the CSS, seed and application code stay inline and small), no build step, no package manager, no server, no test runner in CI.
 Everything is inline: CSS in one `<style>` block, data in a JS seed, application code in one
 `<script>` block wrapped in an IIFE. The only external calls are the chart and map libraries
 (ECharts 5.5.0, Leaflet 1.9.4, markercluster 1.5.3) pulled from jsDelivr at runtime.
@@ -67,7 +67,7 @@ latitude/longitude, survey, zone, building type, industry, data-source flags), a
 reference data owned by the estate layer, so it is restored on load rather than treated as a
 user-edited record.
 
-That restore is gated by `COMM_SEED_VERSION` (`2026-12-03.ipl.r1`), not by `LS_KEY`. When the stored
+That restore is gated by `COMM_SEED_VERSION` (`2026-12-03.thamrin.r2`), not by `LS_KEY`. When the stored
 `commercialVersion` differs, `loadData()` maps every seeded record onto the stored one by `asset_id`
 and copies only the source-derived keys (`asset_id`, `code`, `kawasan`, `sector`, `blok`, `nomor`,
 `alamat`, `ownerName`, `ownership`, `btype`, `land`, `build`, `lat`, `lon`, `geo`, `geoArea`, `oid`,
@@ -559,11 +559,11 @@ Four changes landed together; all of them are visible on Overview as new or re-s
 
 Current anchors to check after a rebuild (recompute from the seed; Overview shows the live values):
 industrial 188 plots / 862,796 m² land / 306,549 m² building; commercial 142 / 7,806 m² /
-17,865.5 m²; owners 171; validation queue 330 (188 + 142) — 104 surveyed and 38 scheduled on the
-commercial side, the 188 industrial rows still pending; 468 embedded photographs on 101 commercial
+17,865.5 m²; owners 171; validation queue 330 (188 + 142) — 142 surveyed and 0 scheduled on the
+commercial side, the 188 industrial rows still pending; 624 embedded photographs on 128 commercial
 plots; recovery potential Rp 1.33 bn a month at full use; stock value Rp 3.45 tn; estate 82 clauses
-in 7 parts. The commercial survey carries 104 `Yes` rows, of which 81 state an availability conclusion
-and 23 do not; the other 38 plots hold a planned 2027 visit date.
+in 7 parts. The commercial survey carries 142 `Yes` rows, of which 111 state an availability
+conclusion and 31 do not; no commercial plot holds a planned visit date.
 
 ## 2026-12-02 — Service revenue rebuilt as a recovery model
 
@@ -773,3 +773,39 @@ old localStorage state pick the new field up.
 4. **Menu move.** *Estate management* was moved from the *Operations* sidebar group to *Reference*.
    View routing (`?v=estate`), `viewEstate()` and the Overview row are unchanged; only the grouping in
    `renderNav()` changed.
+
+## 2026-12-03 — 38 new commercial surveys (M. H. THAMRIN + NIAGA RAYA)
+
+1. **Scope.** `Survey form.xlsx` gained rows 106–143: 36 plots on M. H. THAMRIN
+   (B2 001A/B/C, 3; B1 055–058, 006, 068–075; A 001, 018–020, 033, 035, 037, 039, 055, 056,
+   070, 072, 076) and 2 on NIAGA RAYA (CAPITOL 8O and 8I). Every row has `Survey Status = Yes`,
+   `PIC = Ribat`, `Last Verified = 2026-12-03`; coordinates were matched exactly to the register,
+   never by row order or fuzzy address. All 38 `srvPlan` values were cleared.
+2. **Fields copied, not inferred.** Availability, owner intent, condition, power, water,
+   wastewater, price, service charge, notes and verification date were copied into the `srv*`
+   fields. Blank cells remain blank; notably the six B01 006 rows have no availability, intent or
+   condition, and the two NIAGA RAYA rows have only the visit note ("Alamat tidak ditemukan,
+   dokumentasi berdasarkan titik di gmaps").
+3. **Floors anomaly in the source.** The `Floors` column in 30 of the 36 M. H. THAMRIN rows
+   contains `2026-05-02`, a date rather than a floor count. Those values were not written as
+   floors; the field stays blank and the anomaly is recorded here. The six B01 006 rows carry
+   usable text (`2,5 (berdasarkan ruko sudirman boulevard)`) and were copied.
+4. **Photographs.** 27 photo folders map one-to-one to a register id: 12 A, 12 B1, 1 B2
+   (No. 3) and 2 NIAGA RAYA. Each frame was rotated by EXIF, resized to a 480 px long edge and
+   embedded at JPEG quality 72; 156 new frames add 5.29 MB. The two NIAGA RAYA folders are
+   byte-identical copies (same SHA-256), so the `No. 81` folder is used for the form row `8I`.
+5. **Ambiguous numbers deliberately left without photos.** 11 visited records share a base
+   number but have no one-to-one folder: B2 001A/B/C (folder `Blok B2 - No. 1`), five B01 006
+   records (folder `Blok B1 - No. 6` already belongs to `JI-CML-26-0119`), and A 001A/B/C
+   (folder `Blok A - No. 01`). No photo set was copied across those records; they remain
+   surveyed with 0 photographs rather than claiming evidence that cannot be tied to one plot.
+6. **Counts.** 142 of 142 commercial plots surveyed, 0 scheduled, 0 blank. `COMM_PHOTOS` now
+   holds 624 frames across 128 plots; 14 plots have no photo. Four Hollywood Junction records
+   (`JI-CML-26-0052`–`0055`) had two embedded frames but `photos = 0`; the count field was aligned
+   to the array, so register, drawer and queue now agree.
+7. **Seed bump and verification.** `COMM_SEED_VERSION` is `2026-12-03.thamrin.r2`. Headless Chrome
+   loaded the local file: 142 commercial records / 142 surveyed / 142 validation rows; commercial
+   queue reads 0 in queue, 142 surveyed, 624 photographs, 14 without; CAPITOL `JI-CML-26-0001`
+   opens with 8 photos and the correct note; B2 No. 3 opens with 5 photos and its price / power;
+   no console or page errors. Screenshots: `commercial-after-thamrin.png`,
+   `validation-commercial-tab.png`, `capitol-drawer-survey.png`.

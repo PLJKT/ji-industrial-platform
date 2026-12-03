@@ -43,7 +43,7 @@ password before serving the data.
 | --- | --- | --- |
 | Overview | Whole-system data snapshot: eight derived KPIs, a nine-module register table, four comparison charts, and a live attention panel | derived |
 | Industrial registry | One asset-centric register: each vacant plot joins its owner name, business industry, contact, zone, building type, building area, location identification, survey status, motive, ask price, pressure and KYC, plus matched demand | assets, owners, demands |
-| Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey of 30 Nov – 1 Dec 2026 (104 plots surveyed, queue synced) | commercial |
+| Commercial registry | Separate register for the estate's commercial plots (shophouses, resto and kiosk parcels): plot code, sector, street, block / number, land and building area, name on record, ownership (Owner / GBC / Belum BAST), building type, survey status and source gaps, with its own filters, KPI row and estate map, plus a second tab carrying the 142-row field survey through 3 Dec 2026 (all 142 plots visited, queue synced) | commercial |
 | Data validation | Field verification queue for every record not yet surveyed — industrial assets and commercial plots on two separate queues: visit date (actual, attempted or planned), person in charge, result and photographs. Both queues are read-only views of what is already recorded — the commercial one of the field survey form, the industrial one of the register — plus the four fields a visit actually produces | assets, commercial, validations |
 | Service revenue | Monetisation view of the vacant stock: bill-now maintenance, activate-on-occupancy utilities, industrial priced and commercial unpriced; second layer prices sale and lease from market anchors | assets, commercial, rate calibration |
 | ~~Water & waste~~ | Hidden from navigation in this release. The plants / metrics register, efficiency indicator framework and readings view are kept in the code and data for future re-enablement | plants, metrics (retained) |
@@ -61,7 +61,7 @@ The Overview is a live snapshot, not a narrative cover page. Every number is rec
   the service rate card from seven October 2026 sample invoices, kept for the rates and the method only — and no format sample remains.
 - Eight KPIs: industrial plots 188 (862,796 m² land / 306,549 m² building), commercial plots 142
   (7,806 m² land / 17,865.5 m² building), total land 870,602 m² plus 324,414.5 m² building, owners 171
-  with all 188 plots linked, validation coverage 31.5% (104 surveyed of 330), open demand 0, recovery
+  with all 188 plots linked, validation coverage 43.0% (142 surveyed of 330), open demand 0, recovery
   potential Rp 1.33 bn a month at full use — industrial priced, commercial priced on IPL only — and 22
   commercial plots carrying source gaps (47 flags). Exact figures are recomputed live on Overview;
   the numbers above are the last verified anchor, not a hard-coded snapshot.
@@ -242,7 +242,7 @@ collection (`STATE.commercial`), so their count, area totals and survey queue ne
   checked against the source without guessing. `BAST` is *Berita Acara Serah Terima*, the signed
   handover certificate; *Belum BAST* means it has not been signed yet and the plot is still carried
   by the developer. The term is also defined in the glossary.
-- **Rebuild marker.** `COMM_SEED_VERSION` (`2026-12-03.ipl.r1`) refreshes the source-derived fields of
+- **Rebuild marker.** `COMM_SEED_VERSION` (`2026-12-03.thamrin.r2`) refreshes the source-derived fields of
   `STATE.commercial` once per browser: a copy saved under the older rounded build has its code, sector,
   block, number, street, owner, ownership, building type, both areas, centroid and flags replaced from the
   seed, while price, notes, survey and every other hand-entered field are kept. Survey and validation
@@ -269,8 +269,8 @@ source register and the answers can be read side by side instead of overwriting 
 
 - **Source.** `Comercial Land Survey/Survey form.xlsx`, sheet *Data Survey*: 15 columns, 142 rows —
   one row per commercial plot, the same count as the register. The attributed survey photographs are
-  embedded in `COMM_PHOTOS`: 468 frames across 101 plots; estate-level shots and duplicate WhatsApp
-  copies are not attributed to a record. Both files were read on 1 Dec 2026.
+  embedded in `COMM_PHOTOS`: 624 frames across 128 plots; estate-level shots and duplicate WhatsApp
+  copies are not attributed to a record. The workbook was last read on 3 Dec 2026.
 - **Row matching.** Rows were grouped by sector and block first: all 26 groups hold exactly the
   same number of rows as register records, so no row can be left over. Inside each group a unique
   block + number pair is locked first, and the remaining rows — the placeholders `000` / `001` /
@@ -286,9 +286,9 @@ source register and the answers can be read side by side instead of overwriting 
   `Owner Intent`, `Condition`, `Floors`, `Power`, `Water`, `Wastewater`, `Price`, `Service Charge`,
   `Notes`, `PIC` and `Last Verified` are stored as written, in `srv*` fields, and shown in the
   drawer's *Survey findings* card. A blank cell stays blank on screen — a dash means the question
-  could not be answered, not a zero and not a "no". 104 of 142 plots were marked visited (`Yes`);
-  81 of those state an availability conclusion, 23 leave availability blank, and the remaining 38
-  plots hold a planned 2027 visit.
+  could not be answered, not a zero and not a "no". 142 of 142 plots were marked visited (`Yes`);
+  111 of those state an availability conclusion, and 31 leave availability blank. No planned visit
+  remains in the commercial queue.
 - **Two derivations only.** `Condition` is mapped onto the existing code (Good → A, Fair → B,
   Poor → C) so it lines up with the register's condition chip, and `Price` free text is also parsed
   into a range (`50jt - 70jt per tahun` → Rp 50,000,000 – 70,000,000 per year) for sorting; the
@@ -301,21 +301,19 @@ source register and the answers can be read side by side instead of overwriting 
   untouched; the survey note above the table spells out `660k = Rp 660,000 a month`. Prices in
   `jt` (juta) are untouched. No row is converted to a single number.
 - **Survey flag and queue.** For commercial plots the flag follows the form's own status column:
-  `Yes` (104) reads survey = yes. The same import fills the matching Data
+  `Yes` (142) reads survey = yes. The same import fills the matching Data
   validation record — result *Surveyed*, check date, PIC and the field team's own note — so the
-  queue and the dashboard agree: 104 surveyed, 38 scheduled, 188 pending across both registers
+  queue and the dashboard agree: 142 surveyed, 0 scheduled, 188 pending across both registers
   (the pending rows are the industrial assets). Industrial assets keep the stricter rule and are
   untouched.
-- **The other 38 rows are a schedule, not a blank.** `Last Verified` on those rows holds a future
-  date, 4 Jan – 17 Mar 2027, with a blank status and no PIC: the team has planned the visit but not
-  made it. Those dates are stored in `srvPlan` (column *Planned visit*, drawer row *Planned visit*)
-  and pushed into the queue as *Scheduled* with the same `plannedDate`. Earlier only the visited
-  dates survived, which is why the dashboard used to read 0 scheduled.
+- **No scheduled rows remain.** The 38 plots that previously carried a planned 2027 visit were
+  visited on 3 Dec 2026 (M. H. THAMRIN 36, NIAGA RAYA 2). Their `srvPlan` value is cleared and the
+  date shown is the real visit date, 3 Dec 2026.
 - **Incomplete visits kept honest.** The `D16 · 000` records could not be fully interviewed
   (nobody was on site, or the address was incomplete). Their 30 Nov 2026 date is kept and the note is
   preserved; availability is left blank rather than guessed, and the record is not claimed as a
   completed conclusion.
-- **Photos.** 468 photographs belong to 101 plots and are counted in the *Pics* column, one number
+- **Photos.** 624 photographs belong to 128 plots and are counted in the *Pics* column, one number
   per plot taken from the attributed folder. Estate-level shots (street, parking, entrance) and
   duplicate WhatsApp `Salinan …` copies are not attributed to a record. The `Blok B19 - No. 01`
   folder, which the workbook number could not match on its own, is attached to `JI-CML-26-0085` — the
@@ -323,8 +321,8 @@ source register and the answers can be read side by side instead of overwriting 
   exactly what its six exterior frames are. Photograph dates and coordinates were taken from the
   on-image GPS Map Camera watermark where present; the WhatsApp copies carry no EXIF, so no date or
   coordinate was invented for them.
-- **All 468 photographs, inside the file.** Every frame that belongs to a plot is embedded — a
-  480 px long-edge JPEG at quality 70, about 31 KB each — held in the `COMM_PHOTOS` constant as an
+- **All 624 photographs, inside the file.** Every frame that belongs to a plot is embedded — a
+  480 px long-edge JPEG at quality 72, about 34 KB each — held in the `COMM_PHOTOS` constant as an
   ordered list per plot: the first entry is the cover, the rest follow the folder's filename order.
   The drawer shows the *Cover photograph* card first, then an *All photographs* grid of three
   columns, each frame numbered with its pixel size; clicking the cover or any thumbnail opens a
@@ -548,7 +546,7 @@ surveyed. It is derived from the register, not a second register:
   (`srvVerified`, falling back to `checkedAt`), a plot marked No shows the attempted visit labelled
   *visited, not completed*, and an unvisited plot shows the planned 2027 window labelled *planned*.
   Saving writes it back (`srvPlan` or `checkedAt`), so the Commercial register and its Survey results
-  tab show the same value; the 142 rows read 104 actual, 38 planned, 0 blank. The
+  tab show the same value; the 142 rows read 142 actual, 0 planned, 0 blank. The
   industrial queue uses the same three labels from its own record: *Surveyed* and *Access blocked*
   are real dates, anything else is the plan. All 188 rows start blank, because no industrial visit
   has been recorded yet — the queue reports that instead of inventing a schedule.
@@ -559,8 +557,8 @@ surveyed. It is derived from the register, not a second register:
   visits logged (rows with a real visit date).
 - **Photographs (commercial queue).** The *Photos* column is the number of frames actually held
   for that plot in `COMM_PHOTOS`, not a browser upload, so it cannot drift from the photographs the
-  drawer shows: 468 frames across 101 plots, 41 plots with none. The fourth KPI reads *Photographs
-  468* with the foot *101 plots with photographs*, and the third filter is *With photos / Without
+  drawer shows: 624 frames across 128 plots, 14 plots with none. The fourth KPI reads *Photographs
+  624* with the foot *128 plots with photographs*, and the third filter is *With photos / Without
   photos* instead of a completion band.
 - **Commercial drawer.** A read-only *Survey findings* block (status, availability, owner intent,
   condition, floors, quoted price, service charge) read straight from the form, the plot's photo
@@ -568,7 +566,7 @@ surveyed. It is derived from the register, not a second register:
   charge, result and notes. There is no evidence sheet and no upload on this queue, because nothing
   about the visit is typed twice.
 - **Photos.** Neither queue offers an upload. The commercial queue's *Photos* count and grid come
-  from the embedded `COMM_PHOTOS` set (468 frames / 101 plots), and the industrial queue carries no
+  from the embedded `COMM_PHOTOS` set (624 frames / 128 plots), and the industrial queue carries no
   photo column because no industrial survey photographs exist. The IndexedDB photo store and its
   720 px JPEG pipeline remain in the file for old records but have no entry point.
 - **Two queues, one page.** Segment tabs at the top of the page (`Industrial registry 188` /
