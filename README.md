@@ -50,11 +50,11 @@ The Overview is a live snapshot, not a narrative cover page. Every number is rec
 - A snapshot strip records the generation time in WIB, the total count across the stored
   collections, and the commercial seed version. It also states the provenance boundary: every
   collection now carries real records — the two property registers come from the estate workbooks,
-  the service rate card from four October 2026 sample invoices, kept for the rates and the method only — and no format sample remains.
+  the service rate card from seven October 2026 sample invoices, kept for the rates and the method only — and no format sample remains.
 - Eight KPIs: industrial plots 188 (862,796 m² land / 306,549 m² building), commercial plots 142
   (7,806 m² land / 17,865.5 m² building), total land 870,602 m² plus 324,414.5 m² building, owners 171
   with all 188 plots linked, validation coverage 0% (0 surveyed of 330), open demand 0, recovery
-  potential Rp 1.29 bn a month at full use — industrial priced, commercial not yet priced — and 22
+  potential Rp 1.33 bn a month at full use — industrial priced, commercial priced on IPL only — and 22
   commercial plots carrying source gaps (47 flags).
 - A nine-row module table with record counts and a snapshot line per module: Industrial registry,
   Owners, Commercial registry (including the Owner 114 / GBC 20 / Belum BAST 8 split), Data validation,
@@ -368,28 +368,32 @@ revised January 2023** (52 pages), kept clause by clause so every line can be ch
   layer of the same page rather than inside the monthly figure.
 
 The page therefore has two layers, switched at the top and each carrying its own headline
-(Rp 1.29 bn a month against Rp 3.45 tn): **Recurring recovery** models the first two levers,
+(Rp 1.32 bn a month against Rp 3.45 tn): **Recurring recovery** models the first two levers,
 **Sale and lease value** models the third.
 
-**Industrial is priced; commercial is not.** The four October 2026 bills calibrate the industrial rate
-card and the method. No commercial rate card exists yet, so the commercial tab reports only what is
-known — 30 confirmed vacant units over 4,775 m² in 12 building types — and stays outside the portfolio
-total. A planning rate can be typed in, or the industrial rate applied with one click, and the tab then
-prices the block under a visible "planning figure" banner. The Overview carries the same distinction:
-"Rp 1.29 bn industrial — the commercial block is not priced yet".
+**The two blocks are priced on different evidence.** Seven October 2026 bills calibrate the
+industrial rate card and the method. The commercial block is priced from a filed tariff — the Rescom
+Kota Jababeka IPL schedule (`TARIF IURAN PENGELOLAAN LINGKUNGAN (IPL) - RUKO`), per unit per month,
+excluding tax — which covers six clusters and leaves five uncovered. Where the field collections give a range, the higher
+end is kept; where a verified collection differs from the printed tariff, the collection is kept as the
+rate that is actually charged in that cluster; clusters with no line at all are left blank rather than
+proxied. So the industrial block contributes money on two lines (maintenance and
+utilities) while the commercial block contributes on one (the service charge), and the page says so
+on both tabs.
 
 **Evidence grades.** Each revenue line carries a grade, so a reader can see which numbers are hard:
 
 | Grade | Meaning | Lines |
 |---|---|---|
-| A | rate and volume both from invoices | maintenance on building area |
-| B | rate from invoices, volume modelled from the register | maintenance on Kavling land (one invoice, 85% of the base); clean water and wastewater (intensity from four bills) |
-| C | thin sample, two bills — indicative | waste hauling |
-| P | planning input, not measured | commercial lines once a rate is entered |
+| A | rate and volume both from invoices | maintenance on building area; IPL where the schedule and the collection agree |
+| B | rate from a document, volume modelled from the register | maintenance on Kavling land (one invoice, 85% of the base); clean water and wastewater (intensity from seven bills); IPL on clusters carrying only a printed rate |
+| C | thin sample | waste hauling (two of the seven bills); IPL where the printed rate and the collection diverge and the collection is kept |
+| D | no line at all | shophouses outside the schedule — Hollywood Arcade, Education Park, Sudirman Boulevard — left blank by decision |
+| P | planning input, not measured | any line priced by hand in the assumptions card |
 
-**The four October 2026 bills are calibration only.** They fix the unit rates and the calculation
-method; no billed amount is stored in the register and no invoice appears as data. Only the four
-quantities that derive the assumptions are kept:
+**The seven October 2026 bills are calibration only.** They fix the unit rates and the calculation
+method; no billed amount is stored in the register and no invoice appears as data. Every industrial
+type is represented once. Only the quantities that derive the assumptions are kept:
 
 | Sample | Type | Billed area | Clean water | Wastewater | Waste |
 |---|---|---|---|---|---|
@@ -397,32 +401,38 @@ quantities that derive the assumptions are kept:
 | 26/10/0277 | TOB | 864 m² | 58 m³ | 49.3 m³ | 6 m³ |
 | 26/10/1004 | SIB | 700 m² | 30 m³ | 25.5 m³ | — |
 | 26/10/0191 | SFB | 1,741 m² | 30 m³ | 25.5 m³ | — |
+| 26/10/1498 | COB | 1,104 m² | 30 m³ | 25.5 m³ | — |
+| 26/10/2175 | SMH | 718 m² | 30 m³ | 25.5 m³ | — |
+| 26/10/1626 | Bizpark | 500 m² | 30 m³ | 25.5 m³ | — |
 
-Pooled over the four samples: **0.0414 m³** of clean water and **0.00087 m³** of waste per m² built per
-month. The model defaults round down to 0.04 and 0.00087.
+**The 30 m³ floor is the finding, not a rounding.** Five of the seven bills sit at exactly 30 m³ of
+clean water and 25.5 m³ of wastewater, whatever the size of the plot — 500 m² or 1,741 m². That is a
+meter minimum per connection, so the model charges `max(30, built m² × intensity)` and 76 of the 188
+plots land on it. Pooled over the bills, water intensity is 0.041 m³ m²⁻¹ month⁻¹ and waste 0.00087;
+the model defaults round down to 0.04 and 0.00087.
 
 **Rate card**, converted at the Rp 16,000 per US$ printed on the bills:
 
-| Charge item | Unit | Rp | Charged on |
-|---|---|---|---|
-| Maintenance charge | m² | 1,198.4 / m² | billed area × one month |
-| Clean water | m³ | 13,440 / m³ | built m² × intensity |
-| Wastewater treatment | m³ | 13,440 / m³ | water m³ × 0.85 index |
-| Waste hauling | m³ | 56,000 / m³ | TOB and Kavling built area only, as invoiced |
+| Charge item | Unit | Rp | Charged on | Floor |
+|---|---|---|---|---|
+| Maintenance charge | m² | 1,198.4 / m² | billed area × one month | none |
+| Clean water | m³ | 13,440 / m³ | built m² × intensity | 30 m³ per connection, per month |
+| Wastewater treatment | m³ | 13,440 / m³ | water m³ × 0.85 index | none |
+| Waste hauling | m³ | 56,000 / m³ | TOB and Kavling built area only, as invoiced | none |
 
 **The algorithm, per plot**
 
 ```
 potential = billed m² × maintenance rate
-          + built m² × intensity × (water rate + 0.85 × wastewater rate)
+          + max(30, built m² × intensity) × (water rate + 0.85 × wastewater rate)
           + built m² × waste intensity × waste rate
-          with the second and third terms multiplied by occupancy
+          with the utility terms multiplied by occupancy
 ```
 
 - Maintenance = billed area × rate, chargeable while the unit stands empty. Kavling is billed on land
   and every other type on building area, as the invoices show.
-- Utilities follow built floor area, so a plot with no building recovers maintenance only; commercial
-  plots are not invoiced for waste, so that line is absent from the commercial tab.
+- Utilities follow built floor area with the meter floor applied; a plot with no building recovers
+  maintenance only. Commercial plots are not invoiced for waste, so that line is absent there.
 - Occupancy ladder: the maintenance base stays at 100%; the target occupancy applies to the utility
   lines only, so total = base + occupancy × utility. The page never counts money it is already
   collecting as new recovery.
@@ -430,18 +440,22 @@ potential = billed m² × maintenance rate
 **Scope**
 
 - Industrial: all 188 plots are vacant; billing is active on 184 and on hold on 4. Base Rp 974.0 m a
-  month, utilities Rp 315.8 m → **Rp 1.29 bn a month, Rp 15.48 bn a year at full use**, Rp 1.13 bn at
-  the 50% target. Kavling land carries Rp 929.8 m of the base (85%) on a single invoice — the first
-  assumption to test against a second Kavling bill.
-- Commercial: 30 confirmed vacant (4,775 m², 12 types), 29 seen in use excluded, 83 with no answer
-  listed but not valued. **Monthly potential: not priced** — the block contributes area, not money.
-- Portfolio: **Rp 1.29 bn a month priced**, all of it industrial, Rp 1.13 bn at the 50% target.
+  month, utilities **Rp 342.7 m** (water 179.3, wastewater 152.4, waste 10.9) → **Rp 1.32 bn a month,
+  Rp 15.80 bn a year at full use**, Rp 1.15 bn at the 50% target. Kavling land carries Rp 929.8 m of
+  the base (85%) on a single invoice — the first assumption to test against a second Kavling bill.
+- Commercial: 40 confirmed vacant (5,691 m², 15 building types), 41 seen in use excluded, 61 with no
+  answer listed but not valued. **IPL Rp 16.2 m a month, Rp 194.2 m a year**, from 23 of the 40
+  vacant units over 2,666 m² of priced floor; 17 units — Arcade 9, Education Park 7, Sudirman 1 —
+  carry no line and are left blank. Across the register, 62 of 142 records carry a service charge
+  (Rp 47.11 m a month). Water, wastewater, waste and rent on shophouses carry no rate.
+- Portfolio: **Rp 1.33 bn a month priced** — Rp 1.32 bn industrial plus Rp 16.2 m commercial IPL —
+  and Rp 1.15 bn at the 50% target on the industrial base alone.
 
-**What the commercial block needs** before it can be priced like industrial: the commercial
-service-charge schedule (the rate sits in each sale agreement, including the GBC and Belum BAST plots);
-four sample commercial invoices; metered water and waste for shophouses, because the industrial
-0.04 m³/m² does not transfer; and occupancy for the 83 unanswered plots so vacant area is not
-overstated.
+**What the commercial block still needs**: IPL for the five clusters the schedule does not cover
+(Hollywood Arcade, Education Park, Sudirman and Thamrin Boulevard, Hollywood Junction, Capitol —
+80 of 142 records, 17 of them vacant); commercial utility invoices, because IPL is a flat fee and the
+shophouse water and waste lines still borrow the industrial rate with no commercial bill behind them;
+and occupancy for the 61 unanswered plots so vacant area is not overstated.
 
 **Assumptions are editable** — water intensity, waste intensity, wastewater index, target occupancy and
 the commercial planning rate — kept in this browser only (`ji_rec_assump`), with a reset to the sample

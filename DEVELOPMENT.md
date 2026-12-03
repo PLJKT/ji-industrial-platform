@@ -705,3 +705,43 @@ yield 5.2%, 19.4 years; 75% → 133.26 bn / 3.9% / 25.9; 50% → 88.84 bn / 2.6%
 1.3% / 77.6; given up 55.18 / 110.36 / 165.54 bn. Commercial: sale Rp 88.74 bn (49% land), gross
 Rp 3.07 bn, net Rp 2.47 bn, 2.8% / 35.9 years; 75% 1.86 bn / 2.1% / 47.8; 50% 1.24 bn / 1.4% / 71.7;
 25% 618.5 m / 0.7% / 143.5. Detail toggle opens three tables; no console errors in either language.
+
+Entry 35 — Service revenue, calibration finished: seven industrial samples, commercial IPL in the model
+(3 Dec 2026)
+
+**What changed.** The recovery layer had two thin spots: the industrial rate card rested on four bills
+that did not cover every type, and the commercial block had no rate at all, so the whole shop-house
+stock sat outside the portfolio total. Both are now closed — one with more bills, one with a filed
+tariff — and the page copy that said otherwise is gone.
+
+1. **Seven industrial samples.** COB `26/10/1498` (1,104 m²), SMH `26/10/2175` (718 m²) and Bizpark
+   `26/10/1626` (500 m²) join Kavling, TOB, SIB and SFB, so every industrial type now has a bill
+   behind it. Amounts still never enter the register; only the quantities that calibrate the method do.
+2. **The 30 m³ meter floor.** Five of the seven bills bill exactly 30 m³ of clean water and 25.5 m³ of
+   wastewater whether the plot is 500 m² or 1,741 m². That is a per-connection minimum, so `REC_MINW =
+   30` makes the water term `max(30, built m² × intensity)`. 76 of the 188 plots land on it, and total
+   water jumps 12,262 → 13,343.1 m³.
+3. **A rate card the reader can audit.** A table under the method prints the four USCen rates as they
+   appear on the bill, the Rp conversion at 16,000, the charge basis and the floor, so the arithmetic
+   can be followed line by line without reading code.
+4. **Commercial IPL.** The filed schedule (`TARIF IURAN PENGELOLAAN LINGKUNGAN (IPL) - RUKO`, per unit
+   per month, exclude tax) prices six clusters; five have no line and are left blank rather than
+   proxied. 62 of the 142 records now carry a `serviceCharge`, 23 of the 40 vacant units do. The
+   commercial layer gains an IPL KPI — Rp 16.2 m a month, Rp 194.2 m a year, 23 of 40 units priced,
+   17 blank — and the portfolio sentence names it.
+5. **Rulings written into the data.** Hollywood Arcade, Education Park and Sudirman Boulevard stay
+   empty (decision, not an estimate); where field collections span a range the higher end is kept;
+   where a verified collection differs from the printed tariff the collection wins, which is why Trace
+   reads 660 k, Rodeo 700 k, Green Market 660/720 k, Wimbledon and Mekar Indah 1.0 m.
+6. **Copy that no longer contradicts the numbers.** `s.portfolio` no longer says the commercial block
+   has no rate; the "what is missing" list now asks for the five uncovered clusters, commercial utility
+   bills and occupancy for the 61 unanswered plots, instead of a schedule that has since been filed.
+   The dashboard recovery KPI adds the IPL line to its total and says so in the footnote.
+
+Numbers to check, industrial: maintenance Rp 974.0 m unchanged; utilities Rp 342.7 m (water 179.3,
+wastewater 152.4, waste 10.9); total **Rp 1.32 bn a month, Rp 15.80 bn a year**, Rp 1.15 bn at the 50%
+target. Commercial: IPL **Rp 16.18 m a month, Rp 194.16 m a year** from 23 of 40 units over 2,666 m²
+built; 17 blanks carry 3,025 m², 53% of the vacant floor. Register-wide 62 of 142 records, Rp 47.11 m
+a month. Portfolio Rp 1.33 bn a month. Verified in headless Chrome, EN and ID, no console errors; the
+`serviceCharge` merge needed `COMM_SEED_VERSION` bumped to `2026-12-03.ipl.r1` so browsers holding the
+old localStorage state pick the new field up.
