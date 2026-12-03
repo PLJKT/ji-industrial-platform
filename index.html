@@ -539,6 +539,13 @@ const STR = {
   'dv.kpi.queueFoot': ['not yet surveyed in the register', 'belum disurvei pada register'],
   'dv.kpi.scheduled': ['Scheduled', 'Sudah dijadwalkan'],
   'dv.kpi.scheduledFoot': ['with a planned survey date', 'memiliki tanggal rencana survei'],
+  'dv.kpi.queueFootSched': ['all {n} have a planned date', 'semua {n} memiliki tanggal rencana'],
+  'dv.kpi.surveyedPlots': ['Surveyed', 'Sudah disurvei'],
+  'dv.kpi.coverageFoot': ['{pct} of {total} plots', '{pct} dari {total} kavling'],
+  'dv.kpi.noPhoto': ['Plots without photos', 'Kavling tanpa foto'],
+  'dv.kpi.noPhotoFoot': ['{pending} pending + {done} surveyed without photos', '{pending} tertunda + {done} disurvei tanpa foto'],
+  'dv.kpi.landQueue': ['Land in queue', 'Tanah dalam antrean'],
+  'dv.kpi.landQueueFoot': ['{build} m² building', '{build} m² bangunan'],
   'dv.kpi.surveyed': ['Result recorded', 'Hasil tercatat'],
   'dv.kpi.surveyedFoot': ['marked Surveyed so far', 'ditandai Surveyed sejauh ini'],
   'dv.kpi.avg': ['Average completion', 'Rata-rata penyelesaian'],
@@ -567,7 +574,7 @@ const STR = {
   'dv.date.attempted': ['visited, not completed', 'dikunjungi, belum selesai'],
   'dv.date.planned': ['planned', 'rencana'],
   'dv.kpi.photo': ['Photographs', 'Foto'],
-  'dv.kpi.photoFoot': ['plots with photographs', 'unit memiliki foto'],
+  'dv.kpi.photoFoot': ['{n} plots with photographs', '{n} kavling memiliki foto'],
   'dv.com.edit': ['Queue entry', 'Entri antrean'],
   'dv.com.fromForm': ['Read from the survey form. The Commercial register and its Survey results tab show the same answers.',
     'Dibaca dari formulir survei. Register komersial dan tab hasil survei menampilkan jawaban yang sama.'],
@@ -634,7 +641,7 @@ const STR = {
   'c.commBast': ['Awaiting handover', 'Menunggu BAST'],
   'c.commLand': ['Land total', 'Total luas tanah'],
   'c.commBuild': ['Building total', 'Total luas bangunan'],
-  'c.commNote': ['Commercial plots are a separate collection from the 203 industrial assets; survey and validation run on their own queue. Areas are stored exactly as the source layer reports them, including .5 m² fractions.', 'Kavling komersial adalah koleksi terpisah dari 203 aset industri; survei dan validasi berjalan pada antrean sendiri. Luas disimpan persis seperti yang dilaporkan layer sumber, termasuk pecahan ,5 m².'],
+  'c.commNote': ['Commercial plots are a separate collection from the {n} industrial assets; survey and validation run on their own queue. Areas are stored exactly as the source layer reports them, including .5 m² fractions.', 'Kavling komersial adalah koleksi terpisah dari {n} aset industri; survei dan validasi berjalan pada antrean sendiri. Luas disimpan persis seperti yang dilaporkan layer sumber, termasuk pecahan ,5 m².'],
   'dv.noteCom': ['This queue is the same field survey seen from the validation side: the date is the real visit date (or the planned one), the photo count is the number of frames held for that plot, and the answers come from the Commercial register without being copied. Saving a date, a surveyor or a result writes it back, so both pages always agree.', 'Antrean ini adalah survei lapangan yang sama dilihat dari sisi validasi: tanggalnya tanggal kunjungan nyata (atau rencana), jumlah foto adalah jumlah bingkai untuk kavling itu, dan jawabannya berasal dari register komersial tanpa disalin. Menyimpan tanggal, petugas atau hasil akan menuliskannya kembali, sehingga kedua halaman selalu sama.'],
   'c.commFlag': ['Source gap', 'Celah data'],
   'c.commMapAll': ['All commercial plots', 'Semua kavling komersial'],
@@ -670,7 +677,10 @@ const STR = {
   'c.srv.note': ['Every answer below is what the field team wrote between 30 Nov and 1 Dec 2026, word for word. A dash means the question could not be answered — it is not a zero, and it is not a "no". Condition was read as Good = A, Fair = B, Poor = C. IPL amounts are in thousands of rupiah (660k = Rp 660,000 a month). Pics counts the photos held for that plot after dropping duplicate copies and estate-level shots.', 'Setiap jawaban di bawah adalah yang ditulis tim lapangan antara 30 Nov dan 1 Des 2026, apa adanya. Tanda pisah berarti pertanyaan tidak bisa dijawab — bukan nol, dan bukan "tidak". Kondisi dibaca Good = A, Fair = B, Poor = C. Nominal IPL dalam ribuan rupiah (660k = Rp 660.000 per bulan). Foto menghitung jumlah foto milik kavling itu tanpa salinan ganda dan foto kawasan.'],
   'c.srv.kpi.answered': ['Plots with an answer', 'Kavling terjawab'],
   'c.srv.kpi.vacant': ['Answered "Kosong"', 'Menjawab "Kosong"'],
-  'c.srv.kpi.vacantFoot': ['of 142 plots; 83 left it blank', 'dari 142 kavling; 83 kosong'],
+  'c.srv.kpi.vacantFoot': ['of {total} plots · {blank} left it blank', 'dari {total} kavling · {blank} kosong'],
+  'c.srv.kpi.answeredFoot': ['{done} of {total} plots · {sched} scheduled', '{done} dari {total} kavling · {sched} terjadwal'],
+  'c.srv.kpi.photos': ['Photographed plots', 'Kavling difoto'],
+  'c.srv.kpi.photosFoot': ['{n} frames · {plots} of {total} plots', '{n} foto · {plots} dari {total} kavling'],
   'c.srv.kpi.inuse': ['Answered "Sedang Digunakan"', 'Menjawab "Sedang Digunakan"'],
   'c.srv.kpi.inuseFoot': ['in use when the team visited', 'dipakai saat tim berkunjung'],
   'c.srv.kpi.ready': ['Condition A — ready', 'Kondisi A — siap'],
@@ -728,6 +738,8 @@ const STR = {
   'd.k.valFoot': ['{done} surveyed of {total} · {queue} still queued', '{done} disurvei dari {total} · {queue} masih antre'],
   'd.k.dem': ['Open demand', 'Permintaan aktif'],
   'd.k.demFoot': ['{n} linked to a plot', '{n} tertaut ke kavling'],
+  'd.k.sched': ['Scheduled visits', 'Kunjungan terjadwal'],
+  'd.k.schedFoot': ['{com} commercial · {ind} industrial', '{com} komersial · {ind} industri'],
   'd.k.rev': ['Recovery potential, monthly', 'Potensi pemulihan, bulanan'],
   'd.k.revFoot': ['{ind} industrial + {com} commercial at full use', '{ind} industri + {com} komersial saat terpakai penuh'],
   'd.k.revFoot2': ['{ind} industrial — the commercial block is not priced yet', '{ind} industri — blok komersial belum terhitung'],
@@ -911,12 +923,16 @@ const STR = {
   's.k.noprice': ['Monthly potential', 'Potensi bulanan'],
   's.k.nopriceV': ['Not priced', 'Belum terhitung'],
   's.k.nopriceFoot': ['Enter a rate below to price the block', 'Masukkan tarif di bawah untuk menilai blok'],
+  's.k.answered': ['Surveyed', 'Sudah disurvei'],
+  's.k.answeredFoot': ['{pct} of {total} plots', '{pct} dari {total} kavling'],
+  's.k.totalFull': ['Total at full use', 'Total saat terisi penuh'],
+  's.k.totalFullFoot': ['{yr} a year · every plot occupied', '{yr} setahun · seluruh kavling terisi'],
   's.miss': ['What is missing', 'Yang belum ada'],
   's.missNote': ['Four inputs would let this block be priced the way industrial is', 'Empat input membuat blok ini dapat dinilai seperti industri'],
   's.miss.1': ['Commercial service-charge schedule — the rate sits in each sale agreement, including the GBC and Belum BAST plots.', 'Jadwal biaya layanan komersial — tarif ada di tiap perjanjian jual, termasuk kavling GBC dan Belum BAST.'],
   's.miss.2': ['Four sample commercial invoices, the same way the industrial card was built.', 'Empat tagihan komersial contoh, seperti kartu industri dibangun.'],
   's.miss.3': ['Metered water and waste for shophouses — the industrial 0.04 m³/m² does not transfer.', 'Air dan sampah terukur untuk ruko — 0,04 m³/m² industri tidak berlaku otomatis.'],
-  's.miss.4': ['Occupancy for the 83 plots with no answer, so vacant area is not overstated.', 'Okupansi 83 kavling tanpa jawaban, agar luas kosong tidak dilebihkan.'],
+  's.miss.4': ['Occupancy for the {n} plots with no answer, so vacant area is not overstated.', 'Okupansi {n} kavling tanpa jawaban, agar luas kosong tidak dilebihkan.'],
   's.known': ['What is known', 'Yang sudah diketahui'],
   's.col.built': ['Built m²', 'm² terbangun'],
   's.col.ev': ['Evidence', 'Bukti'],
@@ -940,10 +956,12 @@ const STR = {
   'x.layer.tx': ['Sale and lease value', 'Nilai jual dan sewa'],
   'x.layerNote': ['Two layers of one question: what the stock earns each month, and what it is worth if sold or let.', 'Dua lapisan dari satu pertanyaan: apa yang dihasilkan stok tiap bulan, dan berapa nilainya bila dijual atau disewakan.'],
   'x.scope.ind': ['The 188 vacant industrial plots priced at market: land at the Bekasi industrial average, buildings at replacement cost, rent inside the Jababeka warehouse range. No industrial row carries a price, so every rate below is an external anchor.', 'Seluruh 188 kavling industri kosong dinilai dengan harga pasar: tanah memakai rata-rata industri Bekasi, bangunan memakai biaya pengganti, sewa di dalam rentang gudang Jababeka. Tidak ada baris industri yang menyimpan harga, jadi setiap tarif di bawah adalah acuan eksternal.'],
-  'x.scope.com': ['The 30 confirmed vacant commercial units priced at market: land and buildings from ruko sales and rents around Jababeka. The commercial register carries no price either.', 'Tiga puluh unit komersial yang terkonfirmasi kosong dinilai dengan harga pasar: tanah dan bangunan dari transaksi serta sewa ruko di sekitar Jababeka. Register komersial juga tidak menyimpan harga.'],
+  'x.scope.com': ['The {n} confirmed vacant commercial units priced at market: land and buildings from ruko sales and rents around Jababeka. The commercial register carries no price either.', '{n} unit komersial yang terkonfirmasi kosong dinilai dengan harga pasar: tanah dan bangunan dari transaksi serta sewa ruko di sekitar Jababeka. Register komersial juga tidak menyimpan harga.'],
   'x.note.market': ['This is the value of the stock, not a receipt of the estate: every plot has a recorded owner. It sizes the prize and the basis for a fee, not a cash inflow.', 'Ini nilai stok, bukan penerimaan kawasan: setiap kavling punya pemilik tercatat. Angka ini mengukur besar peluang dan dasar penetapan fee, bukan arus kas masuk.'],
   'x.k.val': ['Sale value at market', 'Nilai jual pada harga pasar'],
-  'x.k.valFoot': ['Land {land} + buildings {bld} · {avg} per {u}', 'Tanah {land} + bangunan {bld} · {avg} per {u}'],
+  'x.k.valFoot': ['Land {land} + buildings {bld}', 'Tanah {land} + bangunan {bld}'],
+  'x.k.unit': ['Value per {u}', 'Nilai per {u}'],
+  'x.k.unitFoot': ['{n} records valued at market', '{n} catatan dinilai pada harga pasar'],
   'x.unit.plot': ['plot', 'kavling'],
   'x.unit.unit': ['unit', 'unit'],
   'x.k.rent': ['Lease at market rent, a year', 'Sewa pada harga pasar, setahun'],
@@ -1019,7 +1037,7 @@ const STR = {
   'x.assumpFoot': ['Defaults: Rp 3 m land, Rp 2.8 m build, Rp 60 k rent per m² (industrial); Rp 18 m, Rp 8 m, Rp 45 k (commercial)', 'Default: Rp 3 juta tanah, Rp 2,8 juta bangunan, Rp 60 ribu sewa per m² (industri); Rp 18 juta, Rp 8 juta, Rp 45 ribu (komersial)'],
   'x.compare': ['Industrial stock {iv} yields {iy}% at market rent and {iq}% at a quarter of it; commercial {cv} yields {cy}% and {cq}%. Land, not rent, carries both.', 'Stok industri {iv} memberi {iy}% pada sewa pasar dan {iq}% pada seperempatnya; komersial {cv} memberi {cy}% dan {cq}%. Tanah, bukan sewa, yang menopang keduanya.'],
   's.scope.ind': ['All 188 industrial plots are vacant in the 1 Dec 2026 tenant list; billing is active on 184 and on hold on 4. The maintenance charge follows the area the invoice bills — land on the Kavling line, building on the rest. Water, wastewater and waste follow built floor area, so a plot with no building recovers maintenance only.', 'Seluruh 188 kavling industri kosong pada daftar penyewa 1 Des 2026; tagihan aktif pada 184 dan ditunda pada 4. Biaya pemeliharaan mengikuti luas yang ditagihkan faktur — tanah pada baris Kavling, bangunan pada sisanya. Air, air limbah, dan sampah mengikuti luas lantai terbangun, sehingga kavling tanpa bangunan hanya memulihkan pemeliharaan.'],
-  's.scope.com': ['Only the 30 plots the field team found empty (Kosong) between 30 Nov and 1 Dec 2026 are in the model. The 29 plots seen in use already pay, so their utilities are not new recovery; the 83 plots with no answer sit outside the model and are valued below.', 'Hanya 30 kavling yang ditemukan kosong oleh tim lapangan antara 30 Nov dan 1 Des 2026 yang masuk model. 29 kavling yang terlihat dipakai sudah membayar, sehingga utilitasnya bukan pemulihan baru; 83 kavling tanpa jawaban berada di luar model dan dinilai di bawah.'],
+  's.scope.com': ['Only the {v} plots the field team found empty (Kosong) between 30 Nov and 1 Dec 2026 are in the model. The {i} plots seen in use already pay, so their utilities are not new recovery; the {b} plots with no answer sit outside the model and are valued below.', 'Hanya {v} kavling yang ditemukan kosong oleh tim lapangan antara 30 Nov dan 1 Des 2026 yang masuk model. {i} kavling yang terlihat dipakai sudah membayar, sehingga utilitasnya bukan pemulihan baru; {b} kavling tanpa jawaban berada di luar model dan dinilai di bawah.'],
   's.scope.vacant': ['Confirmed vacant', 'Terkonfirmasi kosong'],
   's.scope.inuse': ['In use — excluded', 'Sedang dipakai — dikecualikan'],
   's.scope.blank': ['No answer', 'Belum dijawab'],
@@ -1461,7 +1479,7 @@ const GLOSS = {
 /* ================= STATE & HELPERS ================= */
 const LS_KEY = 'ji_platform_v18';
 /* bumps once when the seeded commercial collection is refreshed from the source layer */
-const COMM_SEED_VERSION = '2026-12-03.survey.r2';
+const COMM_SEED_VERSION = '2026-12-03.survey.r3';
 let LANG = 'en';
 let STATE = null;
 let VIEW = 'dashboard';
@@ -1877,6 +1895,8 @@ function viewDashboard() {
   const valCom = val.filter((v) => segOf(v) === 'com');
   const surveyed = val.filter((v) => v.outcome === 'surveyed').length;
   const scheduled = val.filter((v) => v.outcome !== 'surveyed' && v.plannedDate).length;
+  const scheduledInd = valInd.filter((v) => v.outcome !== 'surveyed' && v.plannedDate).length;
+  const scheduledCom = valCom.filter((v) => v.outcome !== 'surveyed' && v.plannedDate).length;
   const pending = val.length - surveyed;
   const coverage = val.length ? (100 * surveyed) / val.length : 0;
   const openDem = STATE.demands.filter((d) => OPEN_STAGES.includes(d.stage));
@@ -1929,7 +1949,7 @@ function viewDashboard() {
     ${kpiCard(t('d.k.land'), fmtArea(totalLand) + '<span class="k-unit">m²</span>', t('d.k.landFoot', { build: fmtArea(totalBuild) }), 't')}
     ${kpiCard(t('d.k.owners'), fmtInt(own.length), t('d.k.ownersFoot', { n: fmtInt(linkedPlots), owners: fmtInt(own.length) }), '')}
     ${kpiCard(t('d.k.val'), pct(coverage, 1), t('d.k.valFoot', { done: fmtInt(surveyed), total: fmtInt(val.length), queue: fmtInt(pending) }), 'r')}
-    ${kpiCard(t('d.k.dem'), fmtInt(openDem.length), t('d.k.demFoot', { n: fmtInt(matched) }), '')}
+    ${kpiCard(t('d.k.sched'), fmtInt(scheduled), t('d.k.schedFoot', { ind: fmtInt(scheduledInd), com: fmtInt(scheduledCom) }), '')}
     ${kpiCard(t('d.k.rev'), fmtRpShort(revenue), recM.P.comRate ? t('d.k.revFoot', { ind: fmtRpShort(recInd.total), com: fmtRpShort(recCom.total) }) : t('d.k.revFoot2', { ind: fmtRpShort(recInd.total) }), 't')}
     ${kpiCard(t('d.k.gaps'), fmtInt(gapped), t('d.k.gapsFoot', { n: fmtInt(gaps) }), 'r')}
   </div>
@@ -2218,7 +2238,9 @@ function commSurveyHtml(all, f) {
   const sched = all.filter((c) => c.srvPlan && c.survey !== 'yes').length;
   const vac = all.filter((c) => c.srvAvail === 'Kosong').length;
   const inuse = all.filter((c) => c.srvAvail === 'Sedang Digunakan').length;
-  const ready = all.filter((c) => c.condition === 'A').length;
+  const noAnswer = all.filter((c) => !c.srvAvail).length;
+  const shotUnits = (typeof COMM_PHOTOS !== 'undefined') ? all.filter((c) => COMM_PHOTOS[c.asset_id]).length : 0;
+  const shotTotal = (typeof COMM_PHOTOS !== 'undefined') ? all.reduce((s, c) => s + ((COMM_PHOTOS[c.asset_id] || []).length), 0) : 0;
   const tidy = (v, n) => { const x = String(v == null ? '' : v).trim(); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
   const dash = (v) => { const x = String(v == null ? '' : v).trim(); return x ? esc(x) : '—'; };
   const cols = numberedCols([
@@ -2243,10 +2265,10 @@ function commSurveyHtml(all, f) {
       <td class="num">${fmtInt(c.photos || 0)}</td></tr>`;
   }).join('') || emptyRow(cols.length);
   return `<div class="dv-kpis" style="margin-top:0">
-      ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), fmtInt(all.length) + ' ' + t('c.commTotal') + ' · ' + fmtInt(sched) + ' ' + t('c.srv.scheduled'), '')}
-      ${kpiCard(t('c.srv.kpi.vacant'), fmtInt(vac), t('c.srv.kpi.vacantFoot'), '')}
+      ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), t('c.srv.kpi.answeredFoot', { done: fmtInt(answered), total: fmtInt(all.length), sched: fmtInt(sched) }), '')}
+      ${kpiCard(t('c.srv.kpi.vacant'), fmtInt(vac), t('c.srv.kpi.vacantFoot', { total: fmtInt(all.length), blank: fmtInt(noAnswer) }), '')}
       ${kpiCard(t('c.srv.kpi.inuse'), fmtInt(inuse), t('c.srv.kpi.inuseFoot'), '')}
-      ${kpiCard(t('c.srv.kpi.ready'), fmtInt(ready), t('c.srv.kpi.readyFoot'), '')}
+      ${kpiCard(t('c.srv.kpi.photos'), fmtInt(shotUnits), t('c.srv.kpi.photosFoot', { n: fmtInt(shotTotal), plots: fmtInt(shotUnits), total: fmtInt(all.length) }), 't')}
     </div>
     <div class="sec-head" style="margin:-4px 0 14px"><p style="font-size:11.5px;color:var(--muted)">${esc(t('c.srv.note'))}</p></div>
     <div class="card flat">
@@ -2315,7 +2337,7 @@ function viewCommercial() {
       ${kpiCard(t('c.commSold'), fmtInt(nOwner), fmtInt(all.length ? Math.round(100 * nOwner / all.length) : 0) + '%', 't')}
       ${kpiCard(t('c.commLand'), fmtArea(landSum) + ' m²', fmtArea(buildSum) + ' m² · ' + t('c.commBuild'), '')}
     </div>
-    <div class="sec-head" style="margin:-4px 0 14px"><p style="font-size:11.5px;color:var(--muted)">${esc(t('c.commNote'))}</p><div><button class="btn" data-dvopen="com">${esc(t('nav.validation'))} · ${fmtInt(all.length)}</button></div></div>
+    <div class="sec-head" style="margin:-4px 0 14px"><p style="font-size:11.5px;color:var(--muted)">${esc(t('c.commNote', { n: fmtInt(STATE.assets.length) }))}</p><div><button class="btn" data-dvopen="com">${esc(t('nav.validation'))} · ${fmtInt(all.length)}</button></div></div>
     <div class="card flat">
       <div class="toolbar">
         <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input data-q="commercial" placeholder="${esc(t('c.search'))}" value="${esc(f.q || '')}"></div>
@@ -2523,14 +2545,14 @@ function viewTx(seg) {
   </div>`;
 
   let html = svcLayerBar('tx', seg) + tabs;
-  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 'x.scope.ind' : 'x.scope.com'))}</p></div>`;
+  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 'x.scope.ind' : 'x.scope.com', { n: fmtInt(M.comIdle.length) }))}</p></div>`;
   html += `<div class="help" style="margin:-4px 0 14px">${esc(t('x.note.market'))}</div>`;
 
   html += `<div class="grid g-4" style="margin-bottom:16px">
-    ${kpiCard(t('x.k.val'), fmtRpShort(S.value), t('x.k.valFoot', { land: fmtRpShort(S.landVal), bld: fmtRpShort(S.bldVal), avg: fmtRpShort(S.n ? S.value / S.n : 0), u: t(seg === 'ind' ? 'x.unit.plot' : 'x.unit.unit') }), 't')}
+    ${kpiCard(t('x.k.val'), fmtRpShort(S.value), t('x.k.valFoot', { land: fmtRpShort(S.landVal), bld: fmtRpShort(S.bldVal) }), 't')}
     ${kpiCard(t('x.k.rent'), fmtRpShort(S.rent), t('x.k.rentFoot', { r: fmtInt(seg === 'ind' ? A.indRent : A.comRent), b: fmtArea(S.bld) }), 'r')}
     ${kpiCard(t('x.k.yield'), pct(S.yield, 1), t('x.k.yieldFoot'), '')}
-    ${kpiCard(t('x.k.pay'), pct(S.yield * 0.25, 1), t('x.k.payFoot'), '')}
+    ${kpiCard(t('x.k.unit', { u: t(seg === 'ind' ? 'x.unit.plot' : 'x.unit.unit') }), fmtRpShort(S.n ? S.value / S.n : 0), t('x.k.unitFoot', { n: fmtInt(S.n) }), '')}
   </div>`;
 
   /* value build */
@@ -2677,7 +2699,7 @@ function viewServices() {
   </div>`;
 
   let html = svcLayerBar('rec', seg) + tabs + termLine(['serviceCharge', 'occupancy']);
-  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 's.scope.ind' : 's.scope.com'))}</p></div>`;
+  html += `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'ind' ? 's.scope.ind' : 's.scope.com', { v: fmtInt(M.comIdle.length), i: fmtInt(M.comInUse.length), b: fmtInt(M.comBlank.length) }))}</p></div>`;
   {
     html += `<div class="help" style="margin:-4px 0 14px">${esc(P.comRate ? t('s.portfolio2', { total: fmtRpShort(port), ip: port ? fmtDec(portInd / port * 100, 1) : '0', cp: port ? fmtDec(portCom / port * 100, 1) : '0' }) : t('s.portfolio', { total: fmtRpShort(portInd), cn: fmtInt(M.comIdle.length), ba: fmtArea(recSum(M.comIdle).ba) }))}</div>`;
   }
@@ -2691,28 +2713,18 @@ function viewServices() {
 
   /* ---- unpriced commercial: show the known facts and the missing input ---- */
   if (seg === 'com' && !priced) {
-    const blank = recSum(M.comBlank), inUse = recSum(M.comInUse);
-    const own = {};
-    M.comIdle.forEach((r) => { const k = String(r.a.ownership || '').trim() || '—'; own[k] = (own[k] || 0) + 1; });
-    const ownTxt = Object.keys(own).map((k) => fmtInt(own[k]) + ' ' + tl(k)).join(' · ');
+    const inUse = recSum(M.comInUse);
     const types = recByType(M.comIdle);
-    html += `<div class="card flat" style="padding:14px 20px;margin-bottom:16px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
-      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.vacant'))}</div><div class="k-value">${fmtInt(M.comIdle.length)}</div><div class="k-foot">${esc(t('s.scope.model'))} · ${esc(fmtArea(recSum(M.comIdle).ba))} m²</div></div>
-      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.inuse'))}</div><div class="k-value">${fmtInt(M.comInUse.length)}</div><div class="k-foot">${esc(t('s.scope.out'))} · ${esc(fmtArea(inUse.ba))} m²</div></div>
-      <div><div class="k-label" style="letter-spacing:.03em">${esc(t('s.scope.blank'))}</div><div class="k-value">${fmtInt(M.comBlank.length)}</div><div class="k-foot">${esc(t('s.scope.notvalued'))}</div></div>
-    </div></div>`;
-
-    html += `<div class="grid g-4" style="margin-bottom:16px">
-      ${kpiCard(t('s.k.plots'), fmtInt(M.comIdle.length), t('s.k.plotsFoot', { ba: fmtArea(S.ba), ua: fmtArea(S.ua) }), '')}
-      ${kpiCard(t('s.k.types'), fmtInt(types.length), ownTxt, '')}
-      ${kpiCard(t('s.k.rate'), '—', t('s.k.rateFoot'), '')}
-      ${kpiCard(t('s.k.noprice'), t('s.k.nopriceV'), t('s.k.nopriceFoot'), '')}
+    html += `<div class="dv-kpis" style="margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))">
+      ${kpiCard(t('s.scope.vacant'), fmtInt(M.comIdle.length), t('s.scope.model') + ' · ' + fmtArea(S.ba) + ' m²', '')}
+      ${kpiCard(t('s.scope.inuse'), fmtInt(M.comInUse.length), t('s.scope.out') + ' · ' + fmtArea(inUse.ba) + ' m²', '')}
+      ${kpiCard(t('s.scope.blank'), fmtInt(M.comBlank.length), t('s.scope.notvalued'), '')}
     </div>`;
 
     html += `<div class="card flat" style="margin-bottom:16px">
       <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.miss'))}</h3><span class="hint">${esc(t('s.missNote'))}</span></div>
       <div style="padding:10px 20px 4px"><ol class="hint" style="margin:0;padding-left:18px;line-height:1.9">
-        <li>${esc(t('s.miss.1'))}</li><li>${esc(t('s.miss.2'))}</li><li>${esc(t('s.miss.3'))}</li><li>${esc(t('s.miss.4'))}</li>
+        <li>${esc(t('s.miss.1'))}</li><li>${esc(t('s.miss.2'))}</li><li>${esc(t('s.miss.3'))}</li><li>${esc(t('s.miss.4', { n: fmtInt(M.comBlank.length) }))}</li>
       </ol></div>
       <div style="padding:10px 20px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #EFECE5;margin-top:8px">
         <div class="rng"><b>${esc(t('s.a.comRate'))}</b><input data-num="services" data-f="comRate" type="number" min="0" step="1" value="" placeholder="1,198.4"><span class="u">Rp/m²</span></div>
@@ -2738,7 +2750,7 @@ function viewServices() {
     ${kpiCard(t('s.k.plots'), fmtInt(S.n), t('s.k.plotsFoot', { ba: fmtArea(S.ba), ua: fmtArea(S.ua) }), '')}
     ${kpiCard(t('s.k.base'), fmtRpShort(S.base), t('s.k.baseFoot', { yr: fmtRpShort(S.base * 12) }), 't')}
     ${kpiCard(t('s.k.util'), fmtRpShort(S.util), t('s.k.utilFoot', { w: short(S.water), ww: short(S.ww), s: short(S.waste) }), 'r')}
-    ${kpiCard(t('s.k.fill', { f: fmtInt(P.fill) }), fmtRpShort(S.base + S.util * P.fill / 100), t('s.k.fillFoot', { yr: fmtRpShort((S.base + S.util * P.fill / 100) * 12), full: fmtRpShort(S.total * 12) }), '')}
+    ${kpiCard(t('s.k.totalFull'), fmtRpShort(S.total), t('s.k.totalFullFoot', { yr: fmtRpShort(S.total * 12) }), 't')}
   </div>`;
 
   if (isComPlanning) {
@@ -4474,8 +4486,9 @@ function viewValidationCom() {
   const queued = all.filter((r) => r.a.survey !== 'yes').length;
   const sched = all.filter((r) => r.plan).length;
   const marked = all.filter((r) => r.rec.outcome === 'surveyed').length;
-  const shotUnits = (typeof COMM_PHOTOS !== 'undefined') ? Object.keys(COMM_PHOTOS).length : 0;
-  const shotTotal = (typeof COMM_PHOTOS !== 'undefined') ? Object.keys(COMM_PHOTOS).reduce((s, k) => s + COMM_PHOTOS[k].length, 0) : 0;
+  const shotUnits = (typeof COMM_PHOTOS !== 'undefined') ? all.filter((r) => COMM_PHOTOS[r.a.asset_id]).length : 0;
+  const shotTotal = (typeof COMM_PHOTOS !== 'undefined') ? all.reduce((s, r) => s + ((COMM_PHOTOS[r.a.asset_id] || []).length), 0) : 0;
+  const noPhoto = all.length - shotUnits;
 
   const cols = numberedCols([
     { w: '10%', label: 'ID' }, { w: '13%', label: t('c.code') }, { w: '10%', label: t('c.sector') },
@@ -4500,10 +4513,10 @@ function viewValidationCom() {
 
   el('view').innerHTML = dvSegTabs('com') + `<div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div>${esc(t('dv.noteCom'))}</div></div>
   <div class="dv-kpis">
-    ${kpiCard(t('dv.kpi.queue'), fmtInt(queued), t('dv.kpi.queueFoot'), '')}
-    ${kpiCard(t('dv.kpi.scheduled'), fmtInt(sched), t('dv.kpi.scheduledFoot'), '')}
-    ${kpiCard(t('dv.kpi.surveyed'), fmtInt(marked), t('dv.kpi.surveyedFoot'), 't')}
-    ${kpiCard(t('dv.kpi.photo'), fmtInt(shotTotal), fmtInt(shotUnits) + ' ' + t('dv.kpi.photoFoot'), 't')}
+    ${kpiCard(t('dv.kpi.queue'), fmtInt(queued), t('dv.kpi.queueFootSched', { n: fmtInt(sched) }), '')}
+    ${kpiCard(t('dv.kpi.surveyedPlots'), fmtInt(marked), t('dv.kpi.coverageFoot', { pct: pct(all.length ? marked / all.length * 100 : 0, 1), total: fmtInt(all.length) }), 't')}
+    ${kpiCard(t('dv.kpi.photo'), fmtInt(shotTotal), t('dv.kpi.photoFoot', { n: fmtInt(shotUnits) }), 't')}
+    ${kpiCard(t('dv.kpi.noPhoto'), fmtInt(noPhoto), t('dv.kpi.noPhotoFoot', { pending: fmtInt(queued), done: fmtInt(marked - shotUnits) }), 'r')}
   </div>
   <div class="card flat">
     <div class="toolbar">
@@ -4550,6 +4563,8 @@ function viewValidation() {
   const sched = all.filter((r) => r.dateK === 'planned').length;
   const marked = all.filter((r) => r.rec.outcome === 'surveyed').length;
   const visits = all.filter((r) => r.dateK === 'actual' || r.dateK === 'attempted').length;
+  const landQueued = all.reduce((s, r) => s + (Number(r.a.land) || 0), 0);
+  const buildQueued = all.reduce((s, r) => s + (Number(r.a.build) || 0), 0);
 
   const cols = numberedCols([
     { w: '11%', label: 'ID' }, { w: '11%', label: t('F.blok') }, { w: '16%', label: t('F.name') },
@@ -4575,9 +4590,9 @@ function viewValidation() {
   ${termLine(['fieldverify', 'survey', 'zone', 'btype'])}
   <div class="dv-kpis">
     ${kpiCard(t('dv.kpi.queue'), fmtInt(queued), t('dv.kpi.queueFoot'), '')}
-    ${kpiCard(t('dv.kpi.scheduled'), fmtInt(sched), t('dv.kpi.scheduledFoot'), '')}
-    ${kpiCard(t('dv.kpi.surveyed'), fmtInt(marked), t('dv.kpi.surveyedFoot'), 't')}
-    ${kpiCard(t('dv.kpi.visits'), fmtInt(visits), t('dv.kpi.visitsFoot'), 'r')}
+    ${kpiCard(t('dv.kpi.landQueue'), fmtArea(landQueued) + '<span class="k-unit">m²</span>', t('dv.kpi.landQueueFoot', { build: fmtArea(buildQueued) }), '')}
+    ${kpiCard(t('dv.kpi.surveyedPlots'), fmtInt(marked), t('dv.kpi.coverageFoot', { pct: pct(all.length ? marked / all.length * 100 : 0, 1), total: fmtInt(all.length) }), 't')}
+    ${kpiCard(t('dv.kpi.photo'), fmtInt(0), t('dv.kpi.photoFoot', { n: fmtInt(0) }), 't')}
   </div>
   <div class="card flat">
     <div class="toolbar">
