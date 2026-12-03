@@ -302,6 +302,7 @@ html.locked{overflow:hidden}
 
 /* ---------- data validation ---------- */
 .dv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.dv-kpis.k5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .dv-panel{background:#FFF;border:1px solid var(--line);padding:16px 18px;margin-bottom:16px}
 .dv-panel .dv-big{display:flex;align-items:baseline;gap:9px}
 .dv-panel .dv-big b{font-size:31px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -340,7 +341,7 @@ html.locked{overflow:hidden}
 .derived{display:flex;align-items:center;gap:8px;background:#FCFBF8;border:1px solid var(--line);border-radius:var(--radius);padding:6px 9px;font-size:11.5px;color:var(--muted)}
 @media (max-width:1180px){.dv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dv-row{grid-template-columns:130px minmax(0,1fr) 64px}}
-@media (max-width:560px){.pgrid{grid-template-columns:1fr}.dv-kpis{grid-template-columns:1fr}}
+@media (max-width:560px){.pgrid{grid-template-columns:1fr}.dv-kpis{grid-template-columns:1fr}.dv-kpis.k5{grid-template-columns:1fr}}
 
 @media (max-width:1180px){.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){
@@ -641,6 +642,8 @@ const STR = {
   'c.commBast': ['Awaiting handover', 'Menunggu BAST'],
   'c.commLand': ['Land total', 'Total luas tanah'],
   'c.commBuild': ['Building total', 'Total luas bangunan'],
+  'c.commCov': ['Survey coverage', 'Cakupan survei'],
+  'c.commCovFoot': ['{pct} surveyed', '{pct} disurvei'],
   'c.commNote': ['Commercial plots are a separate collection from the {n} industrial assets; survey and validation run on their own queue. Areas are stored exactly as the source layer reports them, including .5 m² fractions.', 'Kavling komersial adalah koleksi terpisah dari {n} aset industri; survei dan validasi berjalan pada antrean sendiri. Luas disimpan persis seperti yang dilaporkan layer sumber, termasuk pecahan ,5 m².'],
   'dv.noteCom': ['This queue is the same field survey seen from the validation side: the date is the real visit date (or the planned one), the photo count is the number of frames held for that plot, and the answers come from the Commercial register without being copied. Saving a date, a surveyor or a result writes it back, so both pages always agree.', 'Antrean ini adalah survei lapangan yang sama dilihat dari sisi validasi: tanggalnya tanggal kunjungan nyata (atau rencana), jumlah foto adalah jumlah bingkai untuk kavling itu, dan jawabannya berasal dari register komersial tanpa disalin. Menyimpan tanggal, petugas atau hasil akan menuliskannya kembali, sehingga kedua halaman selalu sama.'],
   'c.commFlag': ['Source gap', 'Celah data'],
@@ -2300,6 +2303,7 @@ function viewCommercial() {
   const nOwner = all.filter((c) => c.ownership === 'Owner').length;
   const nGbc = all.filter((c) => c.ownership === 'GBC').length;
   const nBast = all.filter((c) => c.ownership === 'Belum BAST').length;
+  const nSurvey = all.filter((c) => c.survey === 'yes').length;
   const landSum = all.reduce((s, c) => s + (Number(c.land) || 0), 0);
   const buildSum = all.reduce((s, c) => s + (Number(c.build) || 0), 0);
   const located = all.filter((c) => c.lat !== '' && c.lon !== '' && c.lat != null);
@@ -2331,11 +2335,12 @@ function viewCommercial() {
       <td>${flags ? '<span class="chip c-red"><i></i>' + fmtInt(flags) + '</span>' : '—'}</td></tr>`;
   }).join('') || emptyRow(cols.length);
 
-  el('view').innerHTML = tabs + `<div class="dv-kpis" style="margin-top:0">
+  el('view').innerHTML = tabs + `<div class="dv-kpis k5" style="margin-top:0">
       ${kpiCard(t('c.commTotal'), fmtInt(all.length), fmtInt(sectors.length) + ' ' + t('c.sector'), '')}
       ${kpiCard(t('c.commHeld'), fmtInt(nGbc), t('c.commBast') + ' ' + fmtInt(nBast), '')}
       ${kpiCard(t('c.commSold'), fmtInt(nOwner), fmtInt(all.length ? Math.round(100 * nOwner / all.length) : 0) + '%', 't')}
       ${kpiCard(t('c.commLand'), fmtArea(landSum) + ' m²', fmtArea(buildSum) + ' m² · ' + t('c.commBuild'), '')}
+      ${kpiCard(t('c.commCov'), fmtInt(nSurvey) + ' / ' + fmtInt(all.length), t('c.commCovFoot', { pct: pct(all.length ? nSurvey / all.length * 100 : 0, 1) }), 't')}
     </div>
     <div class="sec-head" style="margin:-4px 0 14px"><p style="font-size:11.5px;color:var(--muted)">${esc(t('c.commNote', { n: fmtInt(STATE.assets.length) }))}</p><div><button class="btn" data-dvopen="com">${esc(t('nav.validation'))} · ${fmtInt(all.length)}</button></div></div>
     <div class="card flat">
