@@ -512,7 +512,7 @@ const STR = {
   'c.required': ['Required', 'Wajib'],
   'c.select': ['Select', 'Pilih'],
   'c.demo': ['Live vacant-asset register', 'Daftar aset idle nyata'],
-  'c.demoText': ['188 vacant plots from the 1 Dec 2026 tenant list; commercial, compliance and quality fields stay blank pending verification. Service revenue holds the rate card and the four October 2026 invoices, with no sample rows.', '188 kavling kosong dari daftar penyewa 1 Des 2026; bidang komersial, kepatuhan, dan kualitas dikosongkan menunggu verifikasi. Pendapatan jasa memuat kartu tarif dan empat tagihan Oktober 2026, tanpa baris contoh.'],
+  'c.demoText': ['188 vacant plots from the 1 Dec 2026 tenant list; commercial, compliance and quality fields stay blank pending verification. Service revenue holds the rate card and the seven October 2026 invoices, with no sample rows.', '188 kavling kosong dari daftar penyewa 1 Des 2026; bidang komersial, kepatuhan, dan kualitas dikosongkan menunggu verifikasi. Pendapatan jasa memuat kartu tarif dan empat tagihan Oktober 2026, tanpa baris contoh.'],
   'c.saved': ['Record saved', 'Catatan tersimpan'],
   'c.deleted': ['Record deleted', 'Catatan dihapus'],
   'c.dupId': ['That ID is already in use', 'ID tersebut sudah dipakai'],
@@ -796,7 +796,7 @@ const STR = {
   'd.pipelineValue': ['Weighted pipeline value', 'Nilai alur tertimbang'],
 
   'd.snap': ['System snapshot', 'Snapshot sistem'],
-  'd.snapNote': ['Every register, queue and data set in the console, generated {stamp} WIB from the stored state. No sample rows remain: registers and the rate card carry real records, and the four October bills are kept for the rate and method only.', 'Setiap register, antrean, dan kumpulan data di konsol, dibuat {stamp} WIB dari data tersimpan. Tidak ada baris contoh: register dan kartu tarif memuat catatan nyata, dan empat tagihan Oktober hanya disimpan untuk tarif dan metode.'],
+  'd.snapNote': ['Every register, queue and data set in the console, generated {stamp} WIB from the stored state. No sample rows remain: registers and the rate card carry real records, and the seven October bills are kept for the rate and method only.', 'Setiap register, antrean, dan kumpulan data di konsol, dibuat {stamp} WIB dari data tersimpan. Tidak ada baris contoh: register dan kartu tarif memuat catatan nyata, dan empat tagihan Oktober hanya disimpan untuk tarif dan metode.'],
   'd.snapMeta': ['{n} records in the store · commercial seed {v}', '{n} catatan di penyimpanan · seed komersial {v}'],
 
   'd.k.ind': ['Industrial plots', 'Kavling industri'],
@@ -1001,7 +1001,7 @@ const STR = {
   's.k.totalFull': ['Total at full use', 'Total saat terisi penuh'],
   's.k.totalFullFoot': ['{yr} a year · every plot occupied', '{yr} setahun · seluruh kavling terisi'],
   's.miss': ['What is missing', 'Yang belum ada'],
-  's.missNote': ['Four inputs would let this block be priced the way industrial is', 'Empat input membuat blok ini dapat dinilai seperti industri'],
+  's.missNote': ['Three inputs would let this block be priced the way industrial is', 'Tiga input membuat blok ini dapat dinilai seperti industri'],
   's.miss.1': ['IPL for the five clusters the schedule does not cover — Hollywood Arcade, Education Park, Sudirman and Thamrin Boulevard, Hollywood Junction and Capitol. The filed schedule prices six clusters; 80 of 142 records sit outside it, 17 of them vacant.', 'IPL untuk lima kluster yang tidak tercakup jadwal — Hollywood Arcade, Education Park, Sudirman dan Thamrin Boulevard, Hollywood Junction dan Capitol. Jadwal yang diarsipkan memberi harga enam kluster; 80 dari 142 catatan di luarnya, 17 di antaranya kosong.'],
   's.miss.2': ['Commercial utility invoices — IPL is a flat per-unit fee, but water and waste for shophouses are still modelled on the industrial rate, which no commercial bill supports.', 'Tagihan utilitas komersial — IPL adalah biaya tetap per unit, tetapi air dan sampah ruko masih dimodelkan dengan tarif industri, yang tidak didukung tagihan komersial mana pun.'],
   's.miss.3': ['Metered water and waste for shophouses — the industrial 0.04 m³/m² does not transfer.', 'Air dan sampah terukur untuk ruko — 0,04 m³/m² industri tidak berlaku otomatis.'],
@@ -1122,7 +1122,7 @@ const STR = {
   's.k.fill': ['Total at {f}% use', 'Total pada okupansi {f}%'],
   's.k.fillFoot': ['{yr} a year · {full} at 100%', '{yr} setahun · {full} pada 100%'],
   's.bridge': ['How the monthly figure is built', 'Bagaimana angka bulanan dibentuk'],
-  's.bridgeNote': ['Rates from the four sample invoices; quantities from the vacant register', 'Tarif dari empat tagihan contoh; kuantitas dari register kosong'],
+  's.bridgeNote': ['Rates from the seven sample invoices; quantities from the vacant register', 'Tarif dari tujuh tagihan contoh; kuantitas dari register kosong'],
   's.col.basis': ['Basis', 'Dasar'],
   's.col.monthly': ['Monthly', 'Bulanan'],
   's.col.annual': ['Annual', 'Tahunan'],
@@ -2836,7 +2836,7 @@ function viewServices() {
     html += `<div class="card flat" style="margin-bottom:16px">
       <div class="card-head" style="padding:14px 20px 0"><h3>${esc(t('s.miss'))}</h3><span class="hint">${esc(t('s.missNote'))}</span></div>
       <div style="padding:10px 20px 4px"><ol class="hint" style="margin:0;padding-left:18px;line-height:1.9">
-        <li>${esc(t('s.miss.1'))}</li><li>${esc(t('s.miss.2'))}</li><li>${esc(t('s.miss.3'))}</li><li>${esc(t('s.miss.4', { n: fmtInt(M.comBlank.length) }))}</li>
+        <li>${esc(t('s.miss.1'))}</li><li>${esc(t('s.miss.2'))}</li><li>${esc(t('s.miss.4', { n: fmtInt(M.comBlank.length) }))}</li>
       </ol></div>
       <div style="padding:10px 20px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #EFECE5;margin-top:8px">
         <div class="rng"><b>${esc(t('s.a.comRate'))}</b><input data-num="services" data-f="comRate" type="number" min="0" step="1" value="" placeholder="1,198.4"><span class="u">Rp/m²</span></div>
