@@ -909,8 +909,8 @@ const STR = {
   'a.descOwners': ['Owner terms are stored separately from the asset so that price concessions and decision authority can change without rewriting the physical record. Both price columns are per m²: a sale figure is one-off, a lease figure is monthly.', 'Persyaratan pemilik disimpan terpisah dari aset agar konsesi harga dan kewenangan keputusan dapat berubah tanpa menulis ulang catatan fisik. Kedua kolom harga dihitung per m²: angka jual bersifat sekali bayar, angka sewa bersifat bulanan.'],
   'a.descDemands': ['Demand records carry the matching score and every stage change, so the pipeline can be audited rather than remembered. Only industrial inquiries are counted on this tab.', 'Catatan permintaan memuat skor pencocokan dan setiap perubahan tahap, sehingga alur dapat diaudit, bukan diingat. Hanya permintaan industri yang dihitung pada tab ini.'],
   'c.descDemand': ['Inquiries for shop and office space, on the same pipeline and scoring as industrial demand but counted against the commercial register only.', 'Permintaan untuk ruang toko dan kantor, dengan alur dan skor yang sama seperti permintaan industri tetapi hanya dihitung pada register komersial.'],
-  'a.descSurvey': ['What the field team answered on the industrial validation form, one row per plot. Nothing here is copied from the register: a dash means the question is still open.', 'Apa yang dijawab tim lapangan pada formulir validasi industri, satu baris per kavling. Tidak ada yang disalin dari register: tanda pisah berarti pertanyaan masih terbuka.'],
-  'a.srv.note': ['Answers are read from the validation record of each plot — condition, occupancy, intent, floors, asking price and photo count — not retyped here. A dash means the visit has not answered that question yet; it is not a zero and not a "no".', 'Jawaban dibaca dari catatan validasi tiap kavling — kondisi, keterisian, intensi, jumlah lantai, harga penawaran, dan jumlah foto — bukan diketik ulang di sini. Tanda pisah berarti kunjungan belum menjawab pertanyaan itu; bukan nol dan bukan "tidak".'],
+  'a.descSurvey': ['Only the plots whose validation record holds a result — one row per result, read from that record and not retyped from the register. Plots still pending or scheduled are not results and stay on the Data validation queue.', 'Hanya kavling yang catatan validasinya berisi hasil — satu baris per hasil, dibaca dari catatan itu dan tidak diketik ulang dari register. Kavling yang masih tertunda atau terjadwal bukan hasil dan tetap di antrean Data validation.'],
+  'a.srv.note': ['Condition, occupancy, intent, floors, asking price and photo count come from the validation record; nothing is retyped. A dash means that stop recorded nothing for that question — which is what a gate-only visit does — never a zero and never a "no".', 'Kondisi, keterisian, intensi, jumlah lantai, harga penawaran, dan jumlah foto berasal dari catatan validasi; tidak ada yang diketik ulang. Tanda pisah berarti kunjungan itu tidak mencatat apa pun untuk pertanyaan tersebut — seperti kunjungan yang hanya sampai di gerbang — bukan nol dan bukan "tidak".'],
   'c.seg': ['Register', 'Register'],
   'c.pu.m2mo': ['m²/mo', 'm²/bln'],
   'c.pu.m2': ['m²', 'm²'],
@@ -2233,13 +2233,19 @@ function demandHtml(seg) {
       </div>`;
 }
 
-/* Survey answers for the industrial stock. Built from the validation record of each
-   plot, the same way the commercial tab is built from the field form: one row per plot,
-   the answer as the team wrote it, a dash where the visit has not answered. */
+/* Survey results for the industrial stock. Only the plots whose validation record holds a
+   result appear: pending and scheduled plots are work to do, not results, and they stay on
+   the Data validation queue. One row per plot, the answer as the team wrote it, a dash where
+   the visit recorded nothing. */
+const SURVEY_DONE = ['surveyed', 'blocked', 'mismatch'];
+
 function indSurveyHtml(all, f) {
   const ownerMap = new Map(STATE.owners.map((o) => [o.id, o]));
   const vMap = new Map((STATE.validations || []).map((v) => [v.asset_id, v]));
-  const rows = all.map((a) => {
+  const rows = all.filter((a) => {
+    const v = vMap.get(a.asset_id);
+    return !!v && SURVEY_DONE.includes(v.outcome);
+  }).map((a) => {
     const v = vMap.get(a.asset_id) || null;
     const ev = (v && v.evidence) || {};
     const o = ownerMap.get(a.owner_id) || null;
@@ -2277,7 +2283,7 @@ function indSurveyHtml(all, f) {
   const sched = rows.filter((r) => !r.surveyed && r.date).length;
   const vac = rows.filter((r) => r.ev.status === 'vacant').length;
   const inuse = rows.filter((r) => ['operating', 'partial', 'stopped'].includes(r.ev.status)).length;
-  const noAnswer = rows.filter((r) => !r.ev.status).length;
+  const noAnswer = all.length - rows.filter((r) => r.ev.status).length;
   const shotUnits = rows.filter((r) => r.pics > 0).length;
   const shotTotal = rows.reduce((s, r) => s + r.pics, 0);
   const dash = (v) => { const x = String(v == null ? '' : v).trim(); return x ? esc(x) : '—'; };
@@ -2313,10 +2319,10 @@ function indSurveyHtml(all, f) {
   }).join('') || emptyRow(cols.length);
   return `<div class="sec-head" style="margin-top:0"><p>${esc(t('a.descSurvey'))}</p><div><button class="btn" data-dvopen="ind">${esc(t('nav.validation'))} · ${fmtInt(all.length)}</button></div></div>
     <div class="dv-kpis" style="margin-top:0">
-      ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), t('a.srv.readyFoot', { done: fmtInt(answered), total: fmtInt(rows.length), visits: fmtInt(visits) }), '')}
-      ${kpiCard(t('a.srv.kpi.vacant'), fmtInt(vac), t('a.srv.kpi.vacantFoot', { total: fmtInt(rows.length), blank: fmtInt(noAnswer) }), '')}
+      ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), t('a.srv.readyFoot', { done: fmtInt(answered), total: fmtInt(all.length), visits: fmtInt(visits) }), '')}
+      ${kpiCard(t('a.srv.kpi.vacant'), fmtInt(vac), t('a.srv.kpi.vacantFoot', { total: fmtInt(all.length), blank: fmtInt(noAnswer) }), '')}
       ${kpiCard(t('a.srv.kpi.inuse'), fmtInt(inuse), t('a.srv.kpi.inuseFoot'), '')}
-      ${kpiCard(t('c.srv.kpi.photos'), fmtInt(shotUnits), t('c.srv.kpi.photosFoot', { n: fmtInt(shotTotal), plots: fmtInt(shotUnits), total: fmtInt(rows.length) }), 't')}
+      ${kpiCard(t('c.srv.kpi.photos'), fmtInt(shotUnits), t('c.srv.kpi.photosFoot', { n: fmtInt(shotTotal), plots: fmtInt(shotUnits), total: fmtInt(all.length) }), 't')}
     </div>
     <div class="sec-head" style="margin:-4px 0 14px"><p style="font-size:11.5px;color:var(--muted)">${esc(t('a.srv.note'))}</p></div>
     <div class="card flat">
@@ -4759,7 +4765,7 @@ function resetSurveyOnce(state) {
    here, plus the three plots photographed off-list. There is no "ready to survey" list any
    more — the sheet was a report of the day, not a work order. */
 const SEED_1204 = 'field round 2026-12-04';
-const BUILD_TAG = 'build 2026-12-04e';
+const BUILD_TAG = 'build 2026-12-04f';
 
 function mergeIndRound(state) {
   if (!state || state.indGate1204) return 0;
