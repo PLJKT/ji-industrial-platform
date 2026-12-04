@@ -906,7 +906,19 @@ const STR = {
   'a.addDemand': ['New demand', 'Permintaan baru'],
   'a.descAssets': ['One row per vacant plot from the 1 Dec 2026 tenant list: block, zone, asset type, land and building area, building and billing status, PIC and debtor account. Owner data, price and quality fields stay blank until a visit is recorded.', 'Satu baris per kavling kosong dari daftar penyewa 1 Des 2026: blok, zona, jenis aset, luas tanah dan bangunan, status bangunan dan tagihan, PIC, dan akun debitur. Data pemilik, harga, dan kualitas dikosongkan sampai kunjungan dicatat.'],
   'a.descOwners': ['Owner terms are stored separately from the asset so that price concessions and decision authority can change without rewriting the physical record. Both price columns are per m²: a sale figure is one-off, a lease figure is monthly.', 'Persyaratan pemilik disimpan terpisah dari aset agar konsesi harga dan kewenangan keputusan dapat berubah tanpa menulis ulang catatan fisik. Kedua kolom harga dihitung per m²: angka jual bersifat sekali bayar, angka sewa bersifat bulanan.'],
-  'a.descDemands': ['Demand records carry the matching score and every stage change, so the pipeline can be audited rather than remembered.', 'Catatan permintaan memuat skor pencocokan dan setiap perubahan tahap, sehingga alur dapat diaudit, bukan diingat.'],
+  'a.descDemands': ['Demand records carry the matching score and every stage change, so the pipeline can be audited rather than remembered. Only industrial inquiries are counted on this tab.', 'Catatan permintaan memuat skor pencocokan dan setiap perubahan tahap, sehingga alur dapat diaudit, bukan diingat. Hanya permintaan industri yang dihitung pada tab ini.'],
+  'c.descDemand': ['Inquiries for shop and office space, on the same pipeline and scoring as industrial demand but counted against the commercial register only.', 'Permintaan untuk ruang toko dan kantor, dengan alur dan skor yang sama seperti permintaan industri tetapi hanya dihitung pada register komersial.'],
+  'a.descSurvey': ['What the field team answered on the industrial validation form, one row per plot. Nothing here is copied from the register: a dash means the question is still open.', 'Apa yang dijawab tim lapangan pada formulir validasi industri, satu baris per kavling. Tidak ada yang disalin dari register: tanda pisah berarti pertanyaan masih terbuka.'],
+  'a.srv.note': ['Answers are read from the validation record of each plot — condition, occupancy, intent, floors, asking price and photo count — not retyped here. A dash means the visit has not answered that question yet; it is not a zero and not a "no".', 'Jawaban dibaca dari catatan validasi tiap kavling — kondisi, keterisian, intensi, jumlah lantai, harga penawaran, dan jumlah foto — bukan diketik ulang di sini. Tanda pisah berarti kunjungan belum menjawab pertanyaan itu; bukan nol dan bukan "tidak".'],
+  'c.seg': ['Register', 'Register'],
+  'c.pu.m2mo': ['m²/mo', 'm²/bln'],
+  'c.pu.m2': ['m²', 'm²'],
+  'c.pu.tot': ['total', 'total'],
+  'a.demEmpty': ['No demand records yet. A new record carries the requirement, the matching score and every stage change.', 'Belum ada catatan permintaan. Catatan baru memuat kebutuhan, skor pencocokan, dan setiap perubahan tahap.'],
+  'a.srv.kpi.vacant': ['Answered "Vacant"', 'Menjawab "Kosong"'],
+  'a.srv.kpi.vacantFoot': ['of {total} plots · {blank} not answered yet', 'dari {total} kavling · {blank} belum dijawab'],
+  'a.srv.kpi.inuse': ['Answered in use or idle', 'Menjawab terpakai atau idle'],
+  'a.srv.kpi.inuseFoot': ['occupancy as the team found it', 'keterisian saat tim berkunjung'],
   'a.filterStatus': ['Status', 'Status'],
   'a.filterKawasan': ['Estate', 'Kawasan'],
   'a.filterZone': ['Zone', 'Zona'],
@@ -1314,7 +1326,7 @@ const STR = {
   'f.requiredHint2': ['are required.', 'wajib diisi.'],
   'f.numberHint': ['Numbers only. Water in m³/day, power in kVA, areas in m². Price is read against the basis you select: Rp per m² per month, Rp per m², or Rp total.', 'Angka saja. Air dalam m³/hari, daya dalam kVA, luas dalam m². Harga dibaca sesuai dasar yang Anda pilih: Rp per m² per bulan, Rp per m², atau Rp total.'],
   'f.ownerLink': ['Owner ID must exist in the owner table.', 'ID pemilik harus ada di tabel pemilik.'],
-  'f.assetLink': ['Asset ID must exist in the asset table.', 'ID aset harus ada di tabel aset.'],
+  'f.assetLink': ['Matched asset must be a plot in the industrial or the commercial register.', 'Aset cocok harus kavling di register industri atau komersial.'],
 
   'F.asset_id': ['Asset ID', 'ID aset'],
   'F.kawasan': ['Estate', 'Kawasan'],
@@ -1530,6 +1542,7 @@ const ENUM = {
   willing: { yes: ['Ready to pay', 'Siap membayar'], price: ['Price sensitive', 'Peka harga'], no: ['Not willing', 'Tidak bersedia'] },
   budgetBand: { lt50: ['Below Rp 50 m', 'Di bawah Rp 50 jt'], '50_150': ['Rp 50–150 m', 'Rp 50–150 jt'], '150_500': ['Rp 150–500 m', 'Rp 150–500 jt'], gt500: ['Above Rp 500 m', 'Di atas Rp 500 jt'] },
   decision: { owner: ['Owner', 'Pemilik'], gm: ['General manager', 'Manajer umum'], finance: ['Finance', 'Keuangan'], plant: ['Plant manager', 'Manajer pabrik'] },
+  dseg: { ind: ['Industrial', 'Industri'], com: ['Commercial', 'Komersial'] },
   voutcome: { pending: ['Pending', 'Tertunda'], scheduled: ['Scheduled', 'Dijadwalkan'], surveyed: ['Surveyed', 'Tersurvei'], blocked: ['Access blocked', 'Akses terhalang'], mismatch: ['Data mismatch', 'Data tidak sesuai'] },
 };
 
@@ -2161,15 +2174,152 @@ const ASSET_SORTS = {
   debtorAsc: (a, b) => String(a.debtor || '~').localeCompare(String(b.debtor || '~')),
 };
 
+/* Demand records are one collection serving both registers. A record belongs to the
+   register named in `seg`; records written before that field existed fall back to the
+   prefix of the plot they were matched to, so nothing is counted twice. */
+const demandSeg = (d) => (d.seg === 'com' || d.seg === 'ind') ? d.seg
+  : (String(d.assetLink || '').indexOf('JI-CML-') === 0 ? 'com' : 'ind');
+
+/* One demand table for both registers: same nine columns, same stage filter, same
+   search fields, so an inquiry reads the same way whichever stock it belongs to. */
+function demandHtml(seg) {
+  const key = seg === 'com' ? 'cdemand' : 'demands';
+  FILTER[key] = FILTER[key] || {};
+  const f = FILTER[key];
+  const all = STATE.demands.filter((d) => demandSeg(d) === seg);
+  const cols = numberedCols([
+    { w: '10%', label: 'ID' }, { w: '19%', label: t('F.company') }, { w: '10%', label: t('F.industry') },
+    { w: '8%', label: t('F.area'), align: 'right' }, { w: '10%', label: t('F.stage') },
+    { w: '9%', label: t('F.score'), align: 'right' }, { w: '14%', label: t('F.assetLink') },
+    { w: '9%', label: t('F.offer'), align: 'right' }, { w: '11%', label: t('F.timeline') },
+  ]);
+  const rows = filterRows(all.slice(), key, ['demand_id', 'company', 'industry', 'stage', 'notes', 'assetLink']);
+  const p = paginate(key, rows, 12);
+  /* an empty pipeline is not a filtered table: say so instead of "no match" */
+  const blank = '<tr><td colspan="' + cols.length + '"><div class="empty">' + esc(t('a.demEmpty')) + '</div></td></tr>';
+  const body = p.slice.map((d, idx) => `<tr data-entity="demand" data-id="${esc(d.demand_id)}">
+      <td class="num no">${p.start + idx + 1}</td>
+      <td class="mono">${esc(d.demand_id)}</td><td>${esc(d.company)}</td><td>${esc(E('industry', d.industry))}</td>
+      <td class="num">${fmtInt(d.area)}</td><td>${chipFor('stage', d.stage)}</td>
+      <td class="num">${fmtInt(d.score)}</td><td class="mono">${esc(d.assetLink || '—')}</td>
+      <td class="num">${d.offer ? fmtRpShort(d.offer) : '—'}</td><td>${esc(E('pressure', d.timeline))}</td></tr>`).join('') || (all.length ? emptyRow(cols.length) : blank);
+  const open = all.filter((d) => OPEN_STAGES.includes(d.stage)).length;
+  const matched = all.filter((d) => d.assetLink).length;
+  return `<div class="sec-head" style="margin-top:0"><p>${esc(t(seg === 'com' ? 'c.descDemand' : 'a.descDemands'))}</p><div><button class="btn primary" data-add="demand" data-seg="${seg}">${esc(t('a.addDemand'))}</button></div></div>
+      <div class="card flat">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input data-q="${key}" placeholder="${esc(t('c.search'))}" value="${esc(f.q || '')}"></div>
+          <select data-sel="${key}" data-f="stage"><option value="">${esc(t('F.stage'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.stage).map((s) => `<option value="${s}" ${f.stage === s ? 'selected' : ''}>${esc(E('stage', s))}</option>`).join('')}</select>
+          <span class="count" style="margin-left:auto">${esc(t('d.row.dem', { open: fmtInt(open), matched: fmtInt(matched), closed: fmtInt(all.length - open) }))}</span>
+        </div>
+        ${tableHtml(cols, body, all.length ? p.pager : '', 1000)}
+      </div>`;
+}
+
+/* Survey answers for the industrial stock. Built from the validation record of each
+   plot, the same way the commercial tab is built from the field form: one row per plot,
+   the answer as the team wrote it, a dash where the visit has not answered. */
+function indSurveyHtml(all, f) {
+  const ownerMap = new Map(STATE.owners.map((o) => [o.id, o]));
+  const vMap = new Map((STATE.validations || []).map((v) => [v.asset_id, v]));
+  const rows = all.map((a) => {
+    const v = vMap.get(a.asset_id) || null;
+    const ev = (v && v.evidence) || {};
+    const o = ownerMap.get(a.owner_id) || null;
+    const surveyed = !!v && v.outcome === 'surveyed';
+    return {
+      a, v, ev, o, surveyed,
+      date: surveyed ? (v.checkedAt || '') : ((v && v.plannedDate) || ''),
+      pics: v && Array.isArray(v.photos) ? v.photos.length : 0,
+    };
+  });
+  /* read the list in block order: the walk plan follows the estate, not the import order */
+  const blokKey = (a) => String(a.blok || '').replace(/(\d+)/g, (m) => ('0000' + m).slice(-4));
+  rows.sort((x, y) => blokKey(x.a).localeCompare(blokKey(y.a)) || String(x.a.asset_id).localeCompare(String(y.a.asset_id)));
+  const q = String(f.q || '').trim().toLowerCase();
+  const fcond = f.cond || '', favail = f.avail || '';
+  const seen = rows.filter((r) => {
+    if (f.zone && r.a.zone !== f.zone) return false;
+    if (fcond && (r.ev.condition || '') !== fcond) return false;
+    if (favail && (r.ev.status || '') !== favail) return false;
+    if (q) {
+      const hay = [r.a.asset_id, r.a.blok, r.a.btype, r.ev.findings, r.ev.price, r.v && r.v.pic, r.o && r.o.name]
+        .map((x) => String(x == null ? '' : x)).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const answered = rows.filter((r) => r.surveyed).length;
+  const sched = rows.filter((r) => !r.surveyed && r.date).length;
+  const vac = rows.filter((r) => r.ev.status === 'vacant').length;
+  const inuse = rows.filter((r) => ['operating', 'partial', 'stopped'].includes(r.ev.status)).length;
+  const noAnswer = rows.filter((r) => !r.ev.status).length;
+  const shotUnits = rows.filter((r) => r.pics > 0).length;
+  const shotTotal = rows.reduce((s, r) => s + r.pics, 0);
+  const dash = (v) => { const x = String(v == null ? '' : v).trim(); return x ? esc(x) : '—'; };
+  const PU = { m2mo: t('c.pu.m2mo'), m2: t('c.pu.m2'), tot: t('c.pu.tot') };
+  const cols = numberedCols([
+    { w: '15%', label: t('c.srv.plot') }, { w: '7%', label: t('c.srv.cond') },
+    { w: '10%', label: t('c.srv.avail') }, { w: '13%', label: t('c.srv.intent') },
+    { w: '7%', label: t('c.srv.floors') }, { w: '13%', label: t('c.srv.price') },
+    { w: '27%', label: t('c.srv.surveyDate') }, { w: '8%', label: t('c.srv.pics') },
+  ]);
+  const p = paginate('asurvey', seen, 20);
+  const body = p.slice.map((r, idx) => {
+    const a = r.a, ev = r.ev, v = r.v;
+    const price = ev.price === '' || ev.price == null ? ''
+      : 'Rp ' + fmtInt(ev.price) + (ev.priceUnit ? ' · ' + (PU[ev.priceUnit] || ev.priceUnit) : '');
+    return `<tr data-vrec="${esc(a.asset_id)}">
+      <td class="num no">${p.start + idx + 1}</td>
+      <td><div class="oname">${esc(a.blok || '—')}</div><div class="osub mono">${esc(a.asset_id)} · ${esc(a.btype ? E('btype', a.btype) : '')}</div></td>
+      <td>${ev.condition ? `<span title="${esc(E('condition', ev.condition))}">${esc(ev.condition)}</span>` : '—'}</td>
+      <td>${ev.status ? esc(E('status', ev.status)) : '—'}</td><td>${dash(ev.intent ? E('intent', ev.intent) : '')}</td>
+      <td class="num">${dash(String(ev.floors == null ? '' : ev.floors).replace(/\.0$/, ''))}</td>
+      <td class="num mono" style="font-size:10.5px">${dash(price)}</td>
+      <td class="mono" style="font-size:10.5px;white-space:nowrap">${fmtDate(r.date)}${v && v.outcome !== 'surveyed' ? '<div class="osub">' + esc(E('voutcome', v.outcome)) + '</div>' : ''}</td>
+      <td class="num">${fmtInt(r.pics)}</td></tr>`;
+  }).join('') || emptyRow(cols.length);
+  return `<div class="sec-head" style="margin-top:0"><p>${esc(t('a.descSurvey'))}</p><div><button class="btn" data-dvopen="ind">${esc(t('nav.validation'))} · ${fmtInt(all.length)}</button></div></div>
+    <div class="dv-kpis" style="margin-top:0">
+      ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), t('c.srv.kpi.answeredFoot', { done: fmtInt(answered), total: fmtInt(rows.length), sched: fmtInt(sched) }), '')}
+      ${kpiCard(t('a.srv.kpi.vacant'), fmtInt(vac), t('a.srv.kpi.vacantFoot', { total: fmtInt(rows.length), blank: fmtInt(noAnswer) }), '')}
+      ${kpiCard(t('a.srv.kpi.inuse'), fmtInt(inuse), t('a.srv.kpi.inuseFoot'), '')}
+      ${kpiCard(t('c.srv.kpi.photos'), fmtInt(shotUnits), t('c.srv.kpi.photosFoot', { n: fmtInt(shotTotal), plots: fmtInt(shotUnits), total: fmtInt(rows.length) }), 't')}
+    </div>
+    <div class="sec-head" style="margin:-4px 0 14px"><p style="font-size:11.5px;color:var(--muted)">${esc(t('a.srv.note'))}</p></div>
+    <div class="card flat">
+      <div class="toolbar">
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input data-q="asurvey" placeholder="${esc(t('c.search'))}" value="${esc(f.q || '')}"></div>
+        <select data-sel="asurvey" data-f="cond"><option value="">${esc(t('c.srv.cond'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.condition).map((s) => `<option value="${s}" ${fcond === s ? 'selected' : ''}>${esc(E('condition', s))}</option>`).join('')}</select>
+        <select data-sel="asurvey" data-f="avail"><option value="">${esc(t('c.srv.avail'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.status).map((s) => `<option value="${s}" ${favail === s ? 'selected' : ''}>${esc(E('status', s))}</option>`).join('')}</select>
+        <select data-sel="asurvey" data-f="zone"><option value="">${esc(t('a.filterZone'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.zone).map((s) => `<option value="${s}" ${f.zone === s ? 'selected' : ''}>${esc(E('zone', s))}</option>`).join('')}</select>
+        <span class="count" style="margin-left:auto;font-size:11.5px;color:var(--muted)">${fmtInt(seen.length)} / ${fmtInt(rows.length)}</span>
+      </div>
+      ${tableHtml(cols, body, p.pager, 1180)}
+    </div>`;
+}
+
 function viewAssets() {
-  const tab = TAB.assets;
-  const counts = { assets: STATE.assets.length, owners: STATE.owners.length, demands: STATE.demands.length };
+  const tab = TAB.assets === 'demands' ? 'demands' : TAB.assets === 'survey' ? 'survey' : 'assets';
+  const indDem = STATE.demands.filter((d) => demandSeg(d) === 'ind').length;
+  const counts = { assets: STATE.assets.length, owners: STATE.owners.length, demands: indDem };
+  const surveyedN = STATE.assets.filter((a) => a.survey === 'yes').length;
   const ownerMap = new Map(STATE.owners.map((o) => [o.id, o]));
   const tabs = `<div class="tabs">
     <div class="tab ${tab === 'assets' ? 'active' : ''}" data-tab="assets" data-t="assets">${esc(t('a.tab.assets'))}<span class="n">${fmtInt(counts.assets)}</span></div>
+    <div class="tab ${tab === 'survey' ? 'active' : ''}" data-tab="assets" data-t="survey">${esc(t('c.tab.survey'))}<span class="n">${fmtInt(surveyedN)}</span></div>
     <div class="tab ${tab === 'demands' ? 'active' : ''}" data-tab="assets" data-t="demands">${esc(t('a.tab.demands'))}<span class="n">${fmtInt(counts.demands)}</span></div>
   </div>`;
-  if (tab === 'assets') {
+  if (tab === 'survey') {
+    FILTER.asurvey = FILTER.asurvey || {};
+    el('view').innerHTML = tabs + indSurveyHtml(STATE.assets, FILTER.asurvey);
+    return;
+  }
+  if (tab === 'demands') {
+    el('view').innerHTML = tabs + demandHtml('ind');
+    return;
+  }
+  {
     const cols = numberedCols([
       { w: '9%', label: 'ID' }, { w: '15%', label: t('F.company') }, { w: '5%', label: t('F.zone') },
       { w: '5%', label: t('a.block') }, { w: '6%', label: t('a.filterType') },
@@ -2240,26 +2390,6 @@ function viewAssets() {
         ${tableHtml(cols, body, p.pager, 1200)}
       </div>`;
     el('view').innerHTML = htmlView;
-  } else {
-    const cols = numberedCols([
-      { w: '10%', label: 'ID' }, { w: '19%', label: t('F.company') }, { w: '10%', label: t('F.industry') },
-      { w: '8%', label: t('F.area'), align: 'right' }, { w: '10%', label: t('F.stage') },
-      { w: '9%', label: t('F.score'), align: 'right' }, { w: '14%', label: t('F.assetLink') },
-      { w: '9%', label: t('F.offer'), align: 'right' }, { w: '11%', label: t('F.timeline') },
-    ]);
-    const rows = filterRows(STATE.demands, 'demands', ['demand_id', 'company', 'industry', 'stage', 'notes', 'assetLink']);
-    const p = paginate('demands', rows, 12);
-    const body = p.slice.map((d, idx) => `<tr data-entity="demand" data-id="${esc(d.demand_id)}">
-      <td class="num no">${p.start + idx + 1}</td>
-      <td class="mono">${esc(d.demand_id)}</td><td>${esc(d.company)}</td><td>${esc(E('industry', d.industry))}</td>
-      <td class="num">${fmtInt(d.area)}</td><td>${chipFor('stage', d.stage)}</td>
-      <td class="num">${fmtInt(d.score)}</td><td class="mono">${esc(d.assetLink || '—')}</td>
-      <td class="num">${d.offer ? fmtRpShort(d.offer) : '—'}</td><td>${esc(E('pressure', d.timeline))}</td></tr>`).join('') || emptyRow(cols.length);
-    el('view').innerHTML = tabs + `<div class="sec-head" style="margin-top:0"><p>${esc(t('a.descDemands'))}</p><div><button class="btn primary" data-add="demand">${esc(t('a.addDemand'))}</button></div></div>
-      <div class="card flat">
-        <div class="toolbar"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input data-q="demands" placeholder="${esc(t('c.search'))}" value="${esc((FILTER.demands || {}).q || '')}"></div><span class="count">${fmtInt(rows.length)} ${esc(t('c.total'))}</span></div>
-        ${tableHtml(cols, body, p.pager, 1000)}
-      </div>`;
   }
 }
 
@@ -2359,7 +2489,8 @@ function commSurveyHtml(all, f) {
     { w: '7%', label: t('c.srv.floors') }, { w: '13%', label: t('c.srv.price') },
     { w: '27%', label: t('c.srv.surveyDate') }, { w: '8%', label: t('c.srv.pics') },
   ]);
-  const body = rows.map((c, idx) => {
+  const p = paginate('commercial', rows, 20);
+  const body = p.slice.map((c, idx) => {
     const bn = [c.blok, c.nomor].map((x) => String(x == null ? '' : x).trim()).filter(Boolean).join(' · ');
     /* The register keeps placeholder lot numbers (000) for some blocks; the field
        form carries the number painted on the building. Surface it when it differs. */
@@ -2367,7 +2498,7 @@ function commSurveyHtml(all, f) {
     const nrm = (x) => String(x == null ? '' : x).toUpperCase().replace(/\./g, '').replace(/^0+/, '');
     const showForm = formNo && nrm(formNo) !== nrm(c.nomor);
     return `<tr data-entity="commercial" data-id="${esc(c.asset_id)}">
-      <td class="num no">${idx + 1}</td>
+      <td class="num no">${p.start + idx + 1}</td>
       <td><div class="oname">${esc(c.sector || '—')}</div><div class="osub">${esc(bn || '—')} · ${esc(c.btype || '')}${showForm ? ' · form ' + esc(formNo) : ''}</div></td>
       <td>${dash(c.srvCond)}</td><td>${dash(c.srvAvail)}</td><td>${dash(c.srvIntent)}</td>
       <td class="num">${dash(String(c.srvFloors || '').replace(/\.0$/, ''))}</td><td>${dash(tidy(c.srvPrice, 34))}</td>
@@ -2388,19 +2519,22 @@ function commSurveyHtml(all, f) {
         <select data-sel="commercial" data-f="srvAvail"><option value="">${esc(t('c.srv.avail'))}: ${esc(t('c.all'))}</option>${['Kosong', 'Sedang Digunakan', 'Disewakan'].map((x) => `<option value="${esc(x)}" ${favail === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
         <span class="count" style="margin-left:auto;font-size:11.5px;color:var(--muted)">${fmtInt(rows.length)} / ${fmtInt(all.length)}</span>
       </div>
-      ${tableHtml(cols, body, '', 1180)}
+      ${tableHtml(cols, body, p.pager, 1180)}
     </div>`;
 }
 
 function viewCommercial() {
   const all = STATE.commercial || [];
   const f = FILTER.commercial || {};
-  const tab = TAB.commercial === 'survey' ? 'survey' : 'register';
+  const tab = TAB.commercial === 'survey' ? 'survey' : TAB.commercial === 'demand' ? 'demand' : 'register';
+  const comDem = STATE.demands.filter((d) => demandSeg(d) === 'com').length;
   const tabs = `<div class="tabs">
     <div class="tab ${tab === 'register' ? 'active' : ''}" data-tab="commercial" data-t="register">${esc(t('c.tab.register'))}<span class="n">${fmtInt(all.length)}</span></div>
     <div class="tab ${tab === 'survey' ? 'active' : ''}" data-tab="commercial" data-t="survey">${esc(t('c.tab.survey'))}<span class="n">${fmtInt(all.filter((c) => c.survey === 'yes').length)}</span></div>
+    <div class="tab ${tab === 'demand' ? 'active' : ''}" data-tab="commercial" data-t="demand">${esc(t('a.tab.demands'))}<span class="n">${fmtInt(comDem)}</span></div>
   </div>`;
   if (tab === 'survey') { el('view').innerHTML = tabs + commSurveyHtml(all, f); return; }
+  if (tab === 'demand') { el('view').innerHTML = tabs + demandHtml('com'); return; }
   const sectors = Array.from(new Set(all.map((c) => String(c.sector || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
   const owns = ['Owner', 'GBC', 'Belum BAST'];
   const rows = filterRows(all.slice(), 'commercial', ['asset_id', 'code', 'sector', 'blok', 'nomor', 'alamat', 'ownerName', 'ownership', 'btype']);
@@ -3855,7 +3989,7 @@ const E_TYPES = {
   demand: {
     coll: 'demands', idKey: 'demand_id', prefix: 'DEM-', title: 'f.demand', sub: 'f.demandSub',
     fields: [
-      { k: 'demand_id', t: 'text' }, { k: 'company', t: 'text', req: 1 }, { k: 'industry', t: 'select', g: 'industry' },
+      { k: 'demand_id', t: 'text' }, { k: 'seg', t: 'select', g: 'dseg', req: 1 }, { k: 'company', t: 'text', req: 1 }, { k: 'industry', t: 'select', g: 'industry' },
       { k: 'area', t: 'number' }, { k: 'powerReq', t: 'number' }, { k: 'waterReq', t: 'number' }, { k: 'steam', t: 'text' },
       { k: 'location', t: 'text' }, { k: 'timeline', t: 'select', g: 'pressure' }, { k: 'budget', t: 'number' },
       { k: 'score', t: 'number' }, { k: 'assetLink', t: 'text', hint: 'f.assetLink' }, { k: 'stage', t: 'select', g: 'stage', req: 1 },
@@ -4014,10 +4148,10 @@ function openDetail(entity, id) {
   el('drawer').classList.add('on');
 }
 
-function openForm(entity, id) {
+function openForm(entity, id, preset) {
   const meta = E_TYPES[entity];
   const isEdit = id != null;
-  const rec = isEdit ? (STATE[meta.coll] || []).find((r) => String(r[meta.idKey]) === String(id)) || {} : {};
+  const rec = isEdit ? (STATE[meta.coll] || []).find((r) => String(r[meta.idKey]) === String(id)) || {} : Object.assign({}, preset || {});
   const fullSet = ['alamat', 'permits', 'authority', 'notes', 'pain', 'sku', 'ubo', 'structure', 'liens', 'contact'];
   let lastSec = null;
   const fields = meta.fields.map((f) => {
@@ -4077,7 +4211,9 @@ function saveForm(entity) {
   if (entity === 'asset' && rec.owner_id && !STATE.owners.some((o) => o.id === rec.owner_id)) {
     toast(t('f.ownerLink')); return;
   }
-  if (entity === 'demand' && rec.assetLink && !STATE.assets.some((a) => a.asset_id === rec.assetLink)) {
+  /* a demand may point at either stock, so the link is checked against both registers */
+  if (entity === 'demand' && rec.assetLink && !STATE.assets.some((a) => a.asset_id === rec.assetLink)
+    && !(STATE.commercial || []).some((c) => c.asset_id === rec.assetLink)) {
     toast(t('f.assetLink')); return;
   }
 
@@ -5250,7 +5386,7 @@ function bindEvents() {
       return;
     }
     const add = e.target.closest('[data-add]');
-    if (add) { openForm(add.dataset.add, null); return; }
+    if (add) { openForm(add.dataset.add, null, add.dataset.seg ? { seg: add.dataset.seg } : null); return; }
     const rngc = e.target.closest('[data-rngclear]');
     if (rngc) {
       const k = rngc.dataset.rngclear;
@@ -5398,7 +5534,9 @@ function bindEvents() {
     }
     if (e.target.id === 'globalSearch') {
       const v = e.target.value;
-      const key = VIEW === 'utilities' ? 'metrics' : VIEW === 'services' ? null : VIEW === 'assets' ? TAB.assets : VIEW === 'commercial' ? 'commercial' : null;
+      const key = VIEW === 'utilities' ? 'metrics' : VIEW === 'services' ? null
+        : VIEW === 'assets' ? (TAB.assets === 'survey' ? 'asurvey' : TAB.assets === 'demands' ? 'demands' : 'assets')
+          : VIEW === 'commercial' ? (TAB.commercial === 'demand' ? 'cdemand' : 'commercial') : null;
       if (!key) { if (v.trim()) { go('assets'); FILTER.assets = { q: v }; renderView(); } return; }
       FILTER[key] = FILTER[key] || {};
       FILTER[key].q = v;
@@ -5413,8 +5551,11 @@ function bindEvents() {
   el('btnLogout').addEventListener('click', signOut);
   el('gateForm').addEventListener('submit', (e) => { e.preventDefault(); submitLogin(); });
   el('btnNew').addEventListener('click', () => {
-    const entity = VIEW === 'utilities' ? (TAB.utilities === 'readings' ? 'metric' : 'plant') : VIEW === 'assets' ? (TAB.assets === 'demands' ? 'demand' : 'asset') : 'asset';
-    openForm(entity, null);
+    const entity = VIEW === 'utilities' ? (TAB.utilities === 'readings' ? 'metric' : 'plant')
+      : VIEW === 'assets' ? (TAB.assets === 'demands' ? 'demand' : 'asset')
+        : VIEW === 'commercial' ? (TAB.commercial === 'demand' ? 'demand' : 'commercial') : 'asset';
+    const seg = entity === 'demand' ? (VIEW === 'commercial' ? 'com' : 'ind') : null;
+    openForm(entity, null, seg ? { seg } : null);
   });
 
   /* glossary tooltip, first use only */

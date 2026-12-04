@@ -895,3 +895,38 @@ old localStorage state pick the new field up.
    title, sign-in card, sidebar and footer read the new name in EN and ID; 0 console errors; commercial
    still 142 records / 128 photo units / 20 GBC · 114 Owner · 8 Belum BAST; industrial still 188 rows;
    the Overview KPI row is unchanged, so the rename carried no data side effect.
+
+## 2026-12-04 — Both registers carry the same three tabs
+
+1. **Why.** The industrial registry had *Assets* and *Demand*; the commercial registry had *Register*
+   and *Survey results*. Each page therefore missed the one tab the other already had, and the header
+   buttons behind those tabs still pointed at the industrial record: *New record* on the commercial
+   page opened an asset form, and the global search box wrote into `FILTER.commercial` even when a
+   survey tab was open.
+2. **Survey results, industrial side.** New `indSurveyHtml(all, f)` reads `STATE.validations`
+   (`seg = ind`) and renders the same four KPI cards and the same nine columns as `commSurveyHtml`:
+   plot, condition, availability, owner intent, floors, price quoted, survey date, pics. Nothing is
+   retyped: condition / status / intent / price / floors come from the evidence block, photos from
+   the record's own count. It pages 20 rows at a time in block order, filters by condition,
+   availability and zone, and opens the validation record (`data-vrec`) rather than the asset drawer.
+   Availability uses the register's own vocabulary (`ENUM.status`), so the tab speaks the same words
+   as the register behind it.
+3. **Demand, commercial side.** `demandHtml(seg)` is now one renderer shared by both tabs; the rows
+   are `STATE.demands` filtered by a new `seg` field (`ind` / `com`), with a fallback for records
+   written earlier: an `assetLink` starting `JI-CML-` counts as commercial. `E_TYPES.demand` gained
+   the `seg` field (`dseg` enum), `openForm` accepts a preset so a new commercial demand is born with
+   `seg = com`, and `saveForm` checks *Matched asset* against both collections instead of only the
+   industrial one.
+4. **Wiring.** Header *New record*: `assets`→asset, `assets/survey`→asset, `assets/demands`→demand
+   (`seg = ind`), `commercial/register|survey`→commercial, `commercial/demand`→demand (`seg = com`).
+   Global search writes to the filter of the open tab (`assets`, `asurvey`, `demands`, `commercial`,
+   `cdemand`). Empty demand pipelines show a "no records yet" line instead of a filtered-table
+   message, and no pager.
+5. **Verification.** `node check.py` → blocks 1, rc 0; headless Chrome, EN and ID, 0 console errors:
+   industrial tabs `Assets 188 · Survey results 0 · Demand 0`, survey tab 20 of 188 rows pending,
+   commercial tabs `Register 142 · Survey results 142 · Demand 0`; a test demand saved from the
+   commercial tab appeared there and not on the industrial tab; a bogus `assetLink` was refused;
+   search typed on the demand tab landed in that tab's own box. Browser state cleared afterwards.
+   Shots: `r24-ind-survey-en.png`, `r24-ind-survey-id.png`, `r24-com-demand-en.png`,
+   `r24-com-demand-id.png`.
+

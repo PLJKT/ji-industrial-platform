@@ -350,6 +350,40 @@ source register and the answers can be read side by side instead of overwriting 
 - **Rebuild marker.** `LS_KEY` moved to `ji_platform_public_v20`, so every browser re-seeds once and
   cannot keep an older commercial row set with the earlier photo counts.
 
+### Tabs shared by both registers
+
+Both registries now carry the same three tabs, and each tab reads only its own stock.
+
+| Tab | Industrial registry (`?v=assets`) | Commercial registry (`?v=commercial`) |
+| --- | --- | --- |
+| Register / Assets | 188 industrial plots | 142 commercial plots |
+| Survey results | answers from the industrial validation form, one row per plot | answers from the commercial survey workbook |
+| Demand | industrial inquiries only | commercial inquiries only |
+
+- **Survey results on the industrial side.** The tab is built from `STATE.validations` (`seg = ind`),
+  not from a second copy of the answers: condition, occupancy, owner intent, floors, asking price and
+  photo count are read from the evidence block of each plot's validation record. All 188 rows are
+  *Pending* today, so the four KPIs read zero and every answer column is a dash — a dash means the
+  visit has not answered, never a zero and never a "no". The tab lists 20 plots per page in block
+  order so the list follows the walk plan, and a row opens the validation record itself
+  (`Data validation · <asset id>`) instead of the asset drawer. Condition is shown as the letter
+  read on site (A–D) with the full wording on hover; availability uses the register's own vocabulary
+  (Vacant / Operating / Partially idle / Production stopped) rather than the commercial form's
+  Indonesian answers.
+- **Demand on the commercial side.** Demand records are one collection (`STATE.demands`) serving
+  both registers; each record names its register in a new `seg` field (`ind` / `com`), and records
+  written before that field existed fall back to the prefix of the plot they were matched to
+  (`JI-CML-…` → commercial). Both tabs render the same nine columns, the same stage filter and the
+  same search fields; the stage filter now lives on both, not only on the industrial tab.
+- **Links are checked against both stocks.** A demand's *Matched asset* may point at an industrial
+  or a commercial plot: the save path checks both collections, and the error text says so. A new
+  demand opened from the commercial tab is preset to `seg = com`, so it cannot drift into the
+  industrial pipeline.
+- **Wiring follows the tab, not the page.** The header *New record* button opens the record type of
+  the open tab (asset, commercial plot, or demand with the right `seg`); the global search box writes
+  into the filter of the open tab (`assets`, `asurvey`, `demands`, `commercial`, `cdemand`), so a
+  search typed on the survey tab no longer lands on the register table behind it.
+
 ## Estate regulations
 
 `?v=estate` — menu *Estate management*. A working digest of the **Estate Regulations, English revision,
