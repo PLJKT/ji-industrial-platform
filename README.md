@@ -392,10 +392,15 @@ Both registries now carry the same three tabs, and each tab reads only its own s
   *photo only, no answers* instead of a number. That is why *Plots with an answer* reads 0 while
   the same card's foot reads *7 visited on site · 6 ready to survey*, and why the tab badge (7)
   and the answer count (0) disagree on purpose: one counts visits, the other counts answers.
+- **Finding a plot by its photos.** The survey tab sorts three ways — *Block order* (the walk
+  route, default), *Photos, most first*, *Latest visit* — and filters on `Photos: All / With photos
+  / Without photos`, so the seven plots someone stood in front of today answer in one click.
 - **Ten photographed plots are outside the 188.** C 2 R, C 3 M, C2 A, C2 D-F, A 26, B6 A, U 35 B,
   P 10 G, P 10 H and B2 A have no row in the register, so their 28 frames are not attached to
   anything: putting them on a neighbouring block would file the wrong evidence against the wrong
-  plot. They are listed plot by plot in `survey-round-2026-12-04.csv` beside the tree.
+  plot. They appear under the table as a strip of thumbnails (block, cluster, frame count) that opens
+  all their frames in a drawer, and they are listed plot by plot in
+  `survey-round-2026-12-04.csv` beside the tree. Shown, never attached.
 - **Wiring follows the tab, not the page.** The header *New record* button opens the record type of
   the open tab (asset, commercial plot, or demand with the right `seg`); the global search box writes
   into the filter of the open tab (`assets`, `asurvey`, `demands`, `commercial`, `cdemand`), so a

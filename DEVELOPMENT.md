@@ -896,6 +896,24 @@ old localStorage state pick the new field up.
    still 142 records / 128 photo units / 20 GBC · 114 Owner · 8 Belum BAST; industrial still 188 rows;
    the Overview KPI row is unchanged, so the rename carried no data side effect.
 
+## 2026-12-04 — Second pass: photo sort, photo filter, and the plots with no register row
+
+- **Sort is a filter field, not a tab.** `FILTER.asurvey.sort` picks between `block` (default),
+  `photos` (frame count desc, block as tie-break) and `latest` (visit date desc). The sort runs on
+  the filtered rows before `paginate`, so the pager counts the sorted list.
+- **`FILTER.asurvey.pics`** narrows to `yes` / `no` by `r.pics`, which is `v.photos.length`; a plot
+  with a visit but no frames counts as *Without photos*.
+- **`IND_ORPHAN_2026_12_04`** carries the ten photographed plots that have no row in the 188
+  (28 frames, 480 px). `PH_SEED` indexes them beside the visit frames, so `orphanHtml()` can render a
+  thumbnail and `openOrphan()` can paint the drawer through `PH.get` with no upload step.
+- **Why they are not merged into `STATE.assets`**: the register total, the land and building figures
+  and both revenue layers are derived from the asset rows, and these blocks have no area or owner on
+  record. They are displayed under the table and stay out of every count.
+- **Matching keys, in order:** block name with separators normalised, then building type from the
+  cluster folder. `C 3 A` matches by block but its folder sits under `COB` while the register says
+  `TOB` — kept, but flagged in `survey-round-2026-12-04.md`. GPS was tried and dropped: `lat`/`lon`
+  are empty on all 188 rows, so the watermark coordinates have nothing to compare against.
+
 ## 2026-12-04 — Field round: ready list and the first seven visits
 
 - **Seeds, then ordinary records.** `IND_READY_2026_12_04`, `IND_VISIT_2026_12_04` and
