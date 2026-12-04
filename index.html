@@ -910,7 +910,7 @@ const STR = {
   'a.descDemands': ['Demand records carry the matching score and every stage change, so the pipeline can be audited rather than remembered. Only industrial inquiries are counted on this tab.', 'Catatan permintaan memuat skor pencocokan dan setiap perubahan tahap, sehingga alur dapat diaudit, bukan diingat. Hanya permintaan industri yang dihitung pada tab ini.'],
   'c.descDemand': ['Inquiries for shop and office space, on the same pipeline and scoring as industrial demand but counted against the commercial register only.', 'Permintaan untuk ruang toko dan kantor, dengan alur dan skor yang sama seperti permintaan industri tetapi hanya dihitung pada register komersial.'],
   'a.descSurvey': ['Only the plots whose validation record holds a result — one row per result, read from that record and not retyped from the register, photographs included. Plots the register has no row for are listed too, marked as such. Pending and scheduled plots are not results and stay on the Data validation queue.', 'Hanya kavling yang catatan validasinya berisi hasil — satu baris per hasil, dibaca dari catatan itu dan tidak diketik ulang dari register, termasuk fotonya. Kavling yang tidak punya baris di register juga dicantumkan dengan penanda. Kavling tertunda atau terjadwal bukan hasil dan tetap di antrean Data validation.'],
-  'a.srv.note': ['Every entry below comes from the validation record written on 4 Dec 2026 — the fourteen tenants on the sheet plus three plots photographed on the way; four of the fourteen had no register row and were added, which is why the list reads 17. Nobody was let inside, so a gate stop answers nothing: a dash is "not answered", never a zero and never a "no". Pics counts the photographs held for that plot.', 'Setiap isian di bawah ini berasal dari catatan validasi 4 Des 2026 — empat belas penyewa di lembar ditambah tiga kavling yang difoto dalam perjalanan; empat di antaranya belum punya baris register lalu ditambahkan, karena itu daftarnya 17. Tak ada yang diizinkan masuk, jadi kunjungan dari gerbang tidak menjawab apa pun: tanda hubung berarti "belum dijawab", bukan nol dan bukan "tidak". Kolom Pics menghitung foto yang disimpan untuk kavling itu.'],
+  'a.srv.note': ['Every entry below comes from the validation record written on 4 Dec 2026 — the fourteen tenants on the sheet, ten already in the register and four added from it. Nobody was let inside, so a gate stop answers nothing: a dash is "not answered", never a zero and never a "no". Pics counts the photographs held for that plot.', 'Setiap isian di bawah ini berasal dari catatan validasi 4 Des 2026 — empat belas penyewa di lembar, sepuluh sudah ada di register dan empat ditambahkan dari lembar itu. Tak ada yang diizinkan masuk, jadi kunjungan dari gerbang tidak menjawab apa pun: tanda hubung berarti "belum dijawab", bukan nol dan bukan "tidak". Kolom Pics menghitung foto yang disimpan untuk kavling itu.'],
   'c.seg': ['Register', 'Register'],
   'c.pu.m2mo': ['m²/mo', 'm²/bln'],
   'c.pu.m2': ['m²', 'm²'],
@@ -927,7 +927,7 @@ const STR = {
   'a.srv.photoOnly': ['photo only, no answers', 'foto saja, belum dijawab'],
   'a.srv.sort': ['Sort', 'Urutkan'],
   'a.srv.sort.block': ['Register order', 'Urutan register'],
-    'a.srv.outside': ['{plots} blocks were also photographed on 4 Dec and have no row in the register; their {frames} frames are not part of this list.', '{plots} blok juga difoto pada 4 Des dan belum punya baris di register; {frames} fotonya tidak masuk daftar ini.'],
+    'a.srv.outside': ['Outside the round: {plots} blocks photographed on 4 Dec have no row in the register ({frames} frames, not listed here), and {pass} register plots were shot in passing without a visit record ({pframes} frames).', 'Di luar putaran: {plots} blok yang difoto 4 Des belum punya baris di register ({frames} foto, tidak masuk daftar), dan {pass} kavling register difoto sekilas tanpa catatan kunjungan ({pframes} foto).'],
   'a.srv.sort.photos': ['Photos, most first', 'Foto, terbanyak'],
   'a.srv.sort.latest': ['Latest visit', 'Kunjungan terbaru'],
   'a.srv.photosAll': ['Photos', 'Foto'],
@@ -2323,6 +2323,10 @@ function indSurveyHtml(all, f) {
   }).join('') || emptyRow(cols.length);
   const outside = (typeof IND_ORPHAN_2026_12_04 !== 'undefined' ? IND_ORPHAN_2026_12_04 : []);
   const outFrames = outside.reduce((s, o) => s + ((o.photos || []).length), 0);
+  /* frames that sit on a register plot which was shot in passing, with no visit record */
+  const passIds = Object.keys(IND_PHOTOS_2026_12_04).filter((id) => !IND_VISIT_2026_12_04[id]);
+  const passN = passIds.length;
+  const passFrames = passIds.reduce((s, id) => s + (IND_PHOTOS_2026_12_04[id] || []).length, 0);
   return `<div class="dv-kpis" style="margin-top:0">
       ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), t('a.srv.readyFoot', { done: fmtInt(answered), total: fmtInt(all.length), visits: fmtInt(visits) }), '')}
       ${kpiCard(t('a.srv.kpi.vacant'), fmtInt(vac), t('a.srv.kpi.vacantFoot', { total: fmtInt(all.length), blank: fmtInt(noAnswer) }), '')}
@@ -2341,7 +2345,7 @@ function indSurveyHtml(all, f) {
       </div>
       ${tableHtml(cols, body, p.pager, 1180)}
     </div>
-    <div class="sec-head" style="margin:12px 0 0"><p style="font-size:11px;color:var(--muted)">${esc(t('a.srv.outside', { plots: fmtInt(outside.length), frames: fmtInt(outFrames) }))}</p></div>`;
+    <div class="sec-head" style="margin:12px 0 0"><p style="font-size:11px;color:var(--muted)">${esc(t('a.srv.outside', { plots: fmtInt(outside.length), frames: fmtInt(outFrames), pass: fmtInt(passN), pframes: fmtInt(passFrames) }))}</p></div>`;
 }
 
 function openOrphan(block) {
@@ -4751,19 +4755,27 @@ function resetSurveyOnce(state) {
 }
 
 /* 4 Dec 2026. The sheet lists the fourteen tenants the team surveyed that day, and nobody
-   got inside: each stop ended at the gate with photographs. Those are the visits recorded
-   here, plus the three plots photographed off-list. There is no "ready to survey" list any
-   more — the sheet was a report of the day, not a work order. */
+   got inside: each stop ended at the gate with photographs. Those fourteen are the round —
+   ten were already in the register, four were added from the sheet. Three more register
+   plots were shot in passing; their frames stay on the record but they are not visits.
+   There is no "ready to survey" list any more — the sheet was a report of the day. */
 const SEED_1204 = 'field round 2026-12-04';
-const BUILD_TAG = 'build 2026-12-04m';
+const BUILD_TAG = 'build 2026-12-04n';
 
 function mergeIndRound(state) {
-  if (!state || state.indGate1204b) return 0;
+  if (!state || state.indGate1204c) return 0;
   let n = 0;
   const byId = new Map((state.validations || []).map((v) => [v.asset_id, v]));
-  /* a browser that already loaded yesterday's meaning of this sheet carries ready flags */
+  /* a browser that already loaded an earlier reading of this sheet carries marks this
+     round no longer makes: clear the ready flags, and un-survey anything that is not one
+     of the fourteen stops */
   (state.validations || []).forEach((v) => {
-    if (v && v.seed === SEED_1204) { v.ready = 0; v.readyOn = ''; }
+    if (!v || v.seed !== SEED_1204) return;
+    v.ready = 0; v.readyOn = '';
+    if (!IND_VISIT_2026_12_04[v.asset_id]) {
+      v.outcome = 'pending'; v.checkedAt = ''; v.findings = '';
+      v.gate = 0; v.listed = 0; v.seed = '';
+    }
   });
   Object.keys(IND_VISIT_2026_12_04).forEach((id) => {
     const v = byId.get(id);
@@ -4781,7 +4793,13 @@ function mergeIndRound(state) {
     v.photos = ph.map((p) => ({ id: p.id, w: p.w, h: p.h, bytes: p.b }));
     n++;
   });
-  state.indGate1204b = 1;
+  Object.keys(IND_PHOTOS_2026_12_04).forEach((id) => {
+    if (IND_VISIT_2026_12_04[id]) return;
+    const v = byId.get(id);
+    if (!v) return;
+    v.photos = (IND_PHOTOS_2026_12_04[id] || []).map((p) => ({ id: p.id, w: p.w, h: p.h, bytes: p.b }));
+  });
+  state.indGate1204c = 1;
   state.indRound1204 = 1;
   return n;
 }
@@ -4851,17 +4869,14 @@ const IND_READY_2026_12_04 = {};
 const IND_VISIT_2026_12_04 = {
   "JI-CKR-26-0004": { date: "2026-12-04", frames: 2, listed: 1, where: "KAVLING/W 3-6" },
   "JI-CKR-26-0005": { date: "2026-12-04", frames: 3, listed: 1, where: "KAVLING/W 9" },
-  "JI-CKR-26-0019": { date: "2026-12-04", frames: 2, listed: 0, where: "SFB/J 12 D" },
   "JI-CKR-26-0022": { date: "2026-12-04", frames: 3, listed: 1, where: "SFB/J 5 S" },
   "JI-CKR-26-0043": { date: "2026-12-04", frames: 0, listed: 1, where: "" },
   "JI-CKR-26-0055": { date: "2026-12-04", frames: 0, listed: 1, where: "" },
   "JI-CKR-26-0083": { date: "2026-12-04", frames: 0, listed: 1, where: "" },
-  "JI-CKR-26-0090": { date: "2026-12-04", frames: 3, listed: 0, where: "TOB/P 8 B" },
   "JI-CKR-26-0134": { date: "2026-12-04", frames: 0, listed: 1, where: "" },
   "JI-CKR-26-0154": { date: "2026-12-04", frames: 0, listed: 1, where: "" },
   "JI-CKR-26-0179": { date: "2026-12-04", frames: 2, listed: 1, where: "BIZPARK/A 18" },
   "JI-CKR-26-0180": { date: "2026-12-04", frames: 0, listed: 1, where: "" },
-  "JI-CKR-26-0184": { date: "2026-12-04", frames: 2, listed: 0, where: "COB/C 3 A" },
   "JI-CKR-26-0189": { date: "2026-12-04", frames: 2, listed: 1, where: "SFB/U 35 B" },
   "JI-CKR-26-0190": { date: "2026-12-04", frames: 3, listed: 1, where: "SIB/P 10 H" },
   "JI-CKR-26-0191": { date: "2026-12-04", frames: 0, listed: 1, where: "" },
