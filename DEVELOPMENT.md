@@ -896,6 +896,28 @@ old localStorage state pick the new field up.
    still 142 records / 128 photo units / 20 GBC · 114 Owner · 8 Belum BAST; industrial still 188 rows;
    the Overview KPI row is unchanged, so the rename carried no data side effect.
 
+## 2026-12-04 — Field round: ready list and the first seven visits
+
+- **Seeds, then ordinary records.** `IND_READY_2026_12_04`, `IND_VISIT_2026_12_04` and
+  `IND_PHOTOS_2026_12_04` ship with the build; `mergeIndRound()` copies them into `STATE` once
+  behind `state.indRound1204` and the records behave like anything typed in by hand afterwards.
+- **The one-time zeroing had to learn about them.** `resetSurveyOnce()` clears every non-pending
+  outcome on the first load of an older state, which wiped the seeded visits. Records carrying
+  `seed = 'field round 2026-12-04'` are skipped: a result that shipped with the build is a real
+  visit, not a hand-ticked register row.
+- **Photos without IndexedDB.** `PH_SEED` maps each seeded frame id to its data URL and `PH.get()`
+  answers from it before touching the photo store, so `paintPhotos()` works unchanged. Frames whose
+  id starts with `ind-1204-` render without the delete button — the file is the only copy.
+- **Industrial drawer shows proof.** `valDrawerInd()` gained a read-only photo block (previously the
+  drawer deliberately had none) plus the note that a photograph answers nothing about condition,
+  availability or price.
+- **Counts split into visits and answers.** The survey tab now counts *visited* and *with answers*
+  separately (`valEvidenceN` per record); the queue's photo KPI reads the records instead of the
+  commercial seed table, which had it hard-wired to zero.
+- **Ready is a first-class filter.** `ready` / `readyOn` on the validation record, a `Ready` chip in
+  the queue and in the survey tab's Plot column, a `Ready: All / Ready to survey` select on both, and
+  `· Ready 6` appended to the queue KPI foot.
+
 ## 2026-12-04 — Both registers carry the same three tabs
 
 1. **Why.** The industrial registry had *Assets* and *Demand*; the commercial registry had *Register*

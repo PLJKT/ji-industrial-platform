@@ -379,6 +379,23 @@ Both registries now carry the same three tabs, and each tab reads only its own s
   or a commercial plot: the save path checks both collections, and the error text says so. A new
   demand opened from the commercial tab is preset to `seg = com`, so it cannot drift into the
   industrial pipeline.
+- **Ready to survey, and the visits that followed.** The estate's vacancy list of 4 Dec 2026 named
+  14 tenants that can be surveyed. Ten of them are plots in this register; those ten carry a
+  `Ready` chip and the estate's PIC and phone on their validation record (`ready`, `readyOn`), and
+  the survey tab and the queue both filter on it (`Ready: All / Ready to survey`). The field team
+  photographed seven plots the same afternoon — W 9, W 3-6, J 5 S, BIZ A 18, C 3 A, J 12 D, P 8 B —
+  and those are recorded as visits on 4 Dec 2026 with their frames (17 in total, 520 px JPEG).
+  The frames are seeded in the file (`IND_PHOTOS_2026_12_04`) and read through `PH.get`, so they
+  open on a browser that never uploaded anything, and they carry no delete button.
+- **A photograph is proof of a visit, not an answer.** The seven visits leave condition,
+  availability, intent, floors and price empty; the survey tab shows a dash and the words
+  *photo only, no answers* instead of a number. That is why *Plots with an answer* reads 0 while
+  the same card's foot reads *7 visited on site · 6 ready to survey*, and why the tab badge (7)
+  and the answer count (0) disagree on purpose: one counts visits, the other counts answers.
+- **Ten photographed plots are outside the 188.** C 2 R, C 3 M, C2 A, C2 D-F, A 26, B6 A, U 35 B,
+  P 10 G, P 10 H and B2 A have no row in the register, so their 28 frames are not attached to
+  anything: putting them on a neighbouring block would file the wrong evidence against the wrong
+  plot. They are listed plot by plot in `survey-round-2026-12-04.csv` beside the tree.
 - **Wiring follows the tab, not the page.** The header *New record* button opens the record type of
   the open tab (asset, commercial plot, or demand with the right `seg`); the global search box writes
   into the filter of the open tab (`assets`, `asurvey`, `demands`, `commercial`, `cdemand`), so a
