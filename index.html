@@ -910,7 +910,7 @@ const STR = {
   'a.descDemands': ['Demand records carry the matching score and every stage change, so the pipeline can be audited rather than remembered. Only industrial inquiries are counted on this tab.', 'Catatan permintaan memuat skor pencocokan dan setiap perubahan tahap, sehingga alur dapat diaudit, bukan diingat. Hanya permintaan industri yang dihitung pada tab ini.'],
   'c.descDemand': ['Inquiries for shop and office space, on the same pipeline and scoring as industrial demand but counted against the commercial register only.', 'Permintaan untuk ruang toko dan kantor, dengan alur dan skor yang sama seperti permintaan industri tetapi hanya dihitung pada register komersial.'],
   'a.descSurvey': ['Only the plots whose validation record holds a result — one row per result, read from that record and not retyped from the register, photographs included. Plots the register has no row for are listed too, marked as such. Pending and scheduled plots are not results and stay on the Data validation queue.', 'Hanya kavling yang catatan validasinya berisi hasil — satu baris per hasil, dibaca dari catatan itu dan tidak diketik ulang dari register, termasuk fotonya. Kavling yang tidak punya baris di register juga dicantumkan dengan penanda. Kavling tertunda atau terjadwal bukan hasil dan tetap di antrean Data validation.'],
-  'a.srv.note': ['Every entry below comes from the validation record written on 4 Dec 2026 — the fourteen tenants on the sheet, ten already in the register and four added from it. Nobody was let inside, so a gate stop answers nothing: a dash is "not answered", never a zero and never a "no". Pics counts the photographs held for that plot.', 'Setiap isian di bawah ini berasal dari catatan validasi 4 Des 2026 — empat belas penyewa di lembar, sepuluh sudah ada di register dan empat ditambahkan dari lembar itu. Tak ada yang diizinkan masuk, jadi kunjungan dari gerbang tidak menjawab apa pun: tanda hubung berarti "belum dijawab", bukan nol dan bukan "tidak". Kolom Pics menghitung foto yang disimpan untuk kavling itu.'],
+  'a.srv.note': ['The table is the register, as in the commercial registry: every plot has a row, and the survey columns carry what the visit wrote. Fourteen plots were stopped at on 4 Dec 2026 — the fourteen tenants on the sheet, ten already registered and four added from it — and nobody was let inside, so every answer column is a dash: not answered, never a zero and never a "no". Pics counts the photographs held for that plot.', 'Tabel ini adalah register, seperti di registry komersial: setiap kavling punya baris, dan kolom survei memuat apa yang ditulis kunjungan. Empat belas kavling disinggahi pada 4 Des 2026 — empat belas penyewa di lembar, sepuluh sudah terdaftar dan empat ditambahkan dari lembar itu — dan tak ada yang diizinkan masuk, jadi semua kolom jawaban bertanda hubung: belum dijawab, bukan nol dan bukan "tidak". Kolom Pics menghitung foto yang disimpan untuk kavling itu.'],
   'c.seg': ['Register', 'Register'],
   'c.pu.m2mo': ['m²/mo', 'm²/bln'],
   'c.pu.m2': ['m²', 'm²'],
@@ -927,7 +927,8 @@ const STR = {
   'a.srv.photoOnly': ['photo only, no answers', 'foto saja, belum dijawab'],
   'a.srv.sort': ['Sort', 'Urutkan'],
   'a.srv.sort.block': ['Register order', 'Urutan register'],
-    'a.srv.outside': ['Outside the round: {plots} blocks photographed on 4 Dec have no row in the register ({frames} frames, not listed here), and {pass} register plots were shot in passing without a visit record ({pframes} frames).', 'Di luar putaran: {plots} blok yang difoto 4 Des belum punya baris di register ({frames} foto, tidak masuk daftar), dan {pass} kavling register difoto sekilas tanpa catatan kunjungan ({pframes} foto).'],
+    'a.srv.outside': ['Outside the register: {plots} blocks photographed on 4 Dec have no row in it, and their {frames} frames are not listed here.', 'Di luar register: {plots} blok yang difoto 4 Des tidak punya baris di register, dan {frames} fotonya tidak masuk daftar ini.'],
+    'a.srv.passing': ['shot in passing, no visit', 'difoto sekilas, tanpa kunjungan'],
   'a.srv.sort.photos': ['Photos, most first', 'Foto, terbanyak'],
   'a.srv.sort.latest': ['Latest visit', 'Kunjungan terbaru'],
   'a.srv.photosAll': ['Photos', 'Foto'],
@@ -2246,13 +2247,9 @@ const SURVEY_DONE = ['surveyed', 'blocked', 'mismatch'];
 function indSurveyHtml(all, f) {
   const ownerMap = new Map(STATE.owners.map((o) => [o.id, o]));
   const vMap = new Map((STATE.validations || []).map((v) => [v.asset_id, v]));
-  /* One row per plot that holds a result, the way the commercial tab reads: a server
-     question is answered in the row, a dash is "not answered", and a plot nobody has
-     reached yet is work for the queue, not a result. */
-  const rows = all.filter((a) => {
-    const v = vMap.get(a.asset_id);
-    return !!v && SURVEY_DONE.includes(v.outcome);
-  }).map((a) => {
+  /* Every plot in the register gets a row, the way the commercial tab reads: the survey
+     columns carry whatever the visit wrote, and a plot nobody reached yet is a dash. */
+  const rows = all.map((a) => {
     const v = vMap.get(a.asset_id) || null;
     const ev = (v && v.evidence) || {};
     const o = ownerMap.get(a.owner_id) || null;
@@ -2260,7 +2257,7 @@ function indSurveyHtml(all, f) {
     return {
       a, v, ev, o, surveyed,
       ansN: v ? valEvidenceN(v) : 0,
-      date: surveyed ? (v.checkedAt || '') : ((v && v.plannedDate) || ''),
+      date: surveyed ? (v.checkedAt || '') : '',
       pics: v && Array.isArray(v.photos) ? v.photos.length : 0,
     };
   });
@@ -2282,7 +2279,7 @@ function indSurveyHtml(all, f) {
   const visits = rows.filter((r) => r.surveyed).length;
   const vac = rows.filter((r) => r.ev.status === 'vacant').length;
   const inuse = rows.filter((r) => ['operating', 'partial', 'stopped'].includes(r.ev.status)).length;
-  const noAnswer = all.length - rows.filter((r) => r.ev.status).length;
+  const noAnswer = rows.filter((r) => !r.ev.status).length;
   const shotUnits = rows.filter((r) => r.pics > 0).length;
   const shotTotal = rows.reduce((s, r) => s + r.pics, 0);
   const dash = (v) => { const x = String(v == null ? '' : v).trim(); return x ? esc(x) : '—'; };
@@ -2293,24 +2290,24 @@ function indSurveyHtml(all, f) {
     { w: '7%', label: t('c.srv.floors') }, { w: '13%', label: t('c.srv.price') },
     { w: '27%', label: t('c.srv.surveyDate') }, { w: '8%', label: t('c.srv.pics') },
   ]);
-  /* Register order is the walk order; photos first and latest visit are there for sorting
-     the round itself. All of them run before the page is cut. */
+  /* Register order is the route; photos first puts the day's work on top. */
   const byId = (x, y) => String(x.a.asset_id).localeCompare(String(y.a.asset_id));
   const SORTS = {
     register: (x, y) => rows.indexOf(x) - rows.indexOf(y),
     photos: (x, y) => (y.pics - x.pics) || byId(x, y),
-    latest: (x, y) => String(y.date || '').localeCompare(String(x.date || '')) || byId(x, y),
+    latest: (x, y) => String(y.date || '').localeCompare(String(x.date || '')) || (y.pics - x.pics) || byId(x, y),
   };
   const ordered = seen.slice().sort(SORTS[f.sort] || SORTS.register);
   const p = paginate('asurvey', ordered, 20);
   const body = p.slice.map((r, idx) => {
-    const a = r.a, ev = r.ev, v = r.v;
+    const a = r.a, ev = r.ev;
     const price = ev.price === '' || ev.price == null ? ''
       : 'Rp ' + fmtInt(ev.price) + (ev.priceUnit ? ' · ' + (PU[ev.priceUnit] || ev.priceUnit) : '');
     const sub = `<div class="osub mono">${esc(a.asset_id)} · ${esc(a.btype ? E('btype', a.btype) : '')}</div>`;
+    /* a visit writes a date; a plot only shot in passing keeps its frames but no date */
     const note = r.surveyed
       ? (r.pics ? t('a.srv.photoOnly') : t('a.srv.noPhotoNoAns'))
-      : '';
+      : (r.pics ? t('a.srv.passing') : '');
     return `<tr data-vrec="${esc(a.asset_id)}">
       <td class="num no">${p.start + idx + 1}</td>
       <td><div class="oname">${esc(a.blok || '—')}</div>${sub}</td>
@@ -2323,10 +2320,6 @@ function indSurveyHtml(all, f) {
   }).join('') || emptyRow(cols.length);
   const outside = (typeof IND_ORPHAN_2026_12_04 !== 'undefined' ? IND_ORPHAN_2026_12_04 : []);
   const outFrames = outside.reduce((s, o) => s + ((o.photos || []).length), 0);
-  /* frames that sit on a register plot which was shot in passing, with no visit record */
-  const passIds = Object.keys(IND_PHOTOS_2026_12_04).filter((id) => !IND_VISIT_2026_12_04[id]);
-  const passN = passIds.length;
-  const passFrames = passIds.reduce((s, id) => s + (IND_PHOTOS_2026_12_04[id] || []).length, 0);
   return `<div class="dv-kpis" style="margin-top:0">
       ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), t('a.srv.readyFoot', { done: fmtInt(answered), total: fmtInt(all.length), visits: fmtInt(visits) }), '')}
       ${kpiCard(t('a.srv.kpi.vacant'), fmtInt(vac), t('a.srv.kpi.vacantFoot', { total: fmtInt(all.length), blank: fmtInt(noAnswer) }), '')}
@@ -2345,7 +2338,7 @@ function indSurveyHtml(all, f) {
       </div>
       ${tableHtml(cols, body, p.pager, 1180)}
     </div>
-    <div class="sec-head" style="margin:12px 0 0"><p style="font-size:11px;color:var(--muted)">${esc(t('a.srv.outside', { plots: fmtInt(outside.length), frames: fmtInt(outFrames), pass: fmtInt(passN), pframes: fmtInt(passFrames) }))}</p></div>`;
+    <div class="sec-head" style="margin:12px 0 0"><p style="font-size:11px;color:var(--muted)">${esc(t('a.srv.outside', { plots: fmtInt(outside.length), frames: fmtInt(outFrames) }))}</p></div>`;
 }
 
 function openOrphan(block) {
@@ -2370,7 +2363,7 @@ function viewAssets() {
   const tab = TAB.assets === 'demands' ? 'demands' : TAB.assets === 'survey' ? 'survey' : 'assets';
   const indDem = STATE.demands.filter((d) => demandSeg(d) === 'ind').length;
   const counts = { assets: STATE.assets.length, owners: STATE.owners.length, demands: indDem };
-  const surveyedN = STATE.assets.filter((a) => a.survey === 'yes').length;
+  const surveyedN = STATE.assets.length;
   const ownerMap = new Map(STATE.owners.map((o) => [o.id, o]));
   const tabs = `<div class="tabs">
     <div class="tab ${tab === 'assets' ? 'active' : ''}" data-tab="assets" data-t="assets">${esc(t('a.tab.assets'))}<span class="n">${fmtInt(counts.assets)}</span></div>
@@ -4760,7 +4753,7 @@ function resetSurveyOnce(state) {
    plots were shot in passing; their frames stay on the record but they are not visits.
    There is no "ready to survey" list any more — the sheet was a report of the day. */
 const SEED_1204 = 'field round 2026-12-04';
-const BUILD_TAG = 'build 2026-12-04n';
+const BUILD_TAG = 'build 2026-12-04o';
 
 function mergeIndRound(state) {
   if (!state || state.indGate1204c) return 0;
