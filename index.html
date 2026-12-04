@@ -2357,7 +2357,8 @@ function openOrphan(block) {
   </div>`;
   const head = o.photos.length ? t('a.srv.orphanTitle') : t('a.srv.orphanTitle0');
   const foot = o.photos.length ? o.photos.length + ' ' + t('c.srv.photos') : t('a.srv.orphanNoPhoto');
-  openDrawer(head + ' · ' + block, o.cluster + ' · ' + fmtDate(o.date) + ' · ' + foot, body,
+  const where = o.cluster && o.cluster !== '—' ? o.cluster + ' · ' : '';
+  openDrawer(head + ' · ' + block, where + fmtDate(o.date) + ' · ' + foot, body,
     '<button class="btn" data-close="1">' + esc(t('c.close')) + '</button>');
   o.photos.forEach((ph) => {
     const cell = document.querySelector('[data-vdrawer] [data-ph="' + ph.id + '"] img');
@@ -4758,7 +4759,7 @@ function resetSurveyOnce(state) {
    here, plus the three plots photographed off-list. There is no "ready to survey" list any
    more — the sheet was a report of the day, not a work order. */
 const SEED_1204 = 'field round 2026-12-04';
-const BUILD_TAG = 'build 2026-12-04d';
+const BUILD_TAG = 'build 2026-12-04e';
 
 function mergeIndRound(state) {
   if (!state || state.indGate1204) return 0;
