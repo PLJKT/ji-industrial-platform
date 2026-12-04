@@ -2355,7 +2355,7 @@ function openOrphan(block) {
   if (!o) return;
   const body = `<div data-vdrawer="orphan" style="padding:2px">
     <div class="hint" style="font-size:11.5px;color:var(--muted);margin-bottom:12px">${esc(t('a.srv.orphanBody'))}</div>
-    ${photosHtml({ asset_id: 'orphan', photos: o.photos })}
+    ${photosHtml({ asset_id: 'orphan', photos: o.photos.map((ph) => ({ id: ph.id, w: ph.w, h: ph.h, bytes: ph.b })) })}
   </div>`;
   openDrawer(t('a.srv.orphanTitle') + ' · ' + block, o.cluster + ' · ' + fmtDate(o.date) + ' · ' + o.photos.length + ' ' + t('c.srv.photos'), body,
     '<button class="btn" data-close="1">' + esc(t('c.close')) + '</button>');
