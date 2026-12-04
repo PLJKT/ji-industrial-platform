@@ -4655,7 +4655,7 @@ function renderNav() {
     + '<div class="nav-label">' + esc(t('nav.g2')) + '</div>' + item('estate', 'nav.estate') + item('glossary', 'nav.glossary') + item('settings', 'nav.settings') + item('logs', 'nav.logs');
   el('brandName').textContent = t('app.name');
   el('brandSub').textContent = t('app.brandSub');
-  el('sideFoot').textContent = t('app.foot');
+  el('sideFoot').textContent = t('app.foot') + ' · ' + BUILD_TAG;
   el('btnExportTxt').textContent = t('c.export');
   el('btnNewTxt').textContent = t('c.new');
   el('langSwitch').innerHTML = '<button data-lang="en" class="' + (LANG === 'en' ? 'on' : '') + '">EN</button><button data-lang="id" class="' + (LANG === 'id' ? 'on' : '') + '">ID</button>';
@@ -4759,6 +4759,10 @@ function resetSurveyOnce(state) {
    flag waits for a result, the visits carry their frames and leave the ready list. The
    photo cannot answer condition, price or availability, so the evidence stays empty. */
 const SEED_1204 = 'field round 2026-12-04';
+
+/* Printed in the sidebar footer. When a browser serves a cached copy of this page the tag stays
+   on the old value, which is how a "the new feature is missing" report gets settled in one look. */
+const BUILD_TAG = 'build 2026-12-04c';
 
 function mergeIndRound(state) {
   if (!state || state.indRound1204) return 0;
