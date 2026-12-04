@@ -910,7 +910,7 @@ const STR = {
   'a.descDemands': ['Demand records carry the matching score and every stage change, so the pipeline can be audited rather than remembered. Only industrial inquiries are counted on this tab.', 'Catatan permintaan memuat skor pencocokan dan setiap perubahan tahap, sehingga alur dapat diaudit, bukan diingat. Hanya permintaan industri yang dihitung pada tab ini.'],
   'c.descDemand': ['Inquiries for shop and office space, on the same pipeline and scoring as industrial demand but counted against the commercial register only.', 'Permintaan untuk ruang toko dan kantor, dengan alur dan skor yang sama seperti permintaan industri tetapi hanya dihitung pada register komersial.'],
   'a.descSurvey': ['Only the plots whose validation record holds a result — one row per result, read from that record and not retyped from the register, photographs included. Plots the register has no row for are listed too, marked as such. Pending and scheduled plots are not results and stay on the Data validation queue.', 'Hanya kavling yang catatan validasinya berisi hasil — satu baris per hasil, dibaca dari catatan itu dan tidak diketik ulang dari register, termasuk fotonya. Kavling yang tidak punya baris di register juga dicantumkan dengan penanda. Kavling tertunda atau terjadwal bukan hasil dan tetap di antrean Data validation.'],
-  'a.srv.note': ['Condition, occupancy, intent, floors, asking price and photo count come from the validation record; nothing is retyped. A dash means that stop recorded nothing for that question — which is what a gate-only visit does — never a zero and never a "no".', 'Kondisi, keterisian, intensi, jumlah lantai, harga penawaran, dan jumlah foto berasal dari catatan validasi; tidak ada yang diketik ulang. Tanda pisah berarti kunjungan itu tidak mencatat apa pun untuk pertanyaan tersebut — seperti kunjungan yang hanya sampai di gerbang — bukan nol dan bukan "tidak".'],
+  'a.srv.note': ['Every entry below comes from the validation record written on 4 Dec 2026 — the fourteen tenants on the sheet plus three plots photographed on the way; four of the fourteen had no register row and were added, which is why the list reads 17. Nobody was let inside, so a gate stop answers nothing: a dash is "not answered", never a zero and never a "no". Pics counts the photographs held for that plot.', 'Setiap isian di bawah ini berasal dari catatan validasi 4 Des 2026 — empat belas penyewa di lembar ditambah tiga kavling yang difoto dalam perjalanan; empat di antaranya belum punya baris register lalu ditambahkan, karena itu daftarnya 17. Tak ada yang diizinkan masuk, jadi kunjungan dari gerbang tidak menjawab apa pun: tanda hubung berarti "belum dijawab", bukan nol dan bukan "tidak". Kolom Pics menghitung foto yang disimpan untuk kavling itu.'],
   'c.seg': ['Register', 'Register'],
   'c.pu.m2mo': ['m²/mo', 'm²/bln'],
   'c.pu.m2': ['m²', 'm²'],
@@ -921,12 +921,13 @@ const STR = {
   'a.srv.kpi.inuse': ['Answered in use or idle', 'Menjawab terpakai atau idle'],
   'a.srv.kpi.inuseFoot': ['occupancy as the team found it', 'keterisian saat tim berkunjung'],
   'a.srv.ready': ['Ready', 'Siap'],
-  'a.srv.readyFoot': ['{done} of {total} with answers · {visits} visited on site, all from the gate', '{done} dari {total} sudah dijawab · {visits} dikunjungi, semuanya dari gerbang'],
+  'a.srv.readyFoot': ['{done} of {total} plots · {visits} visited on site', '{done} dari {total} sudah dijawab · {visits} dikunjungi, semuanya dari gerbang'],
   'a.srv.noRow': ['no register row', 'tanpa baris di register'],
   'a.srv.noPhotoNoAns': ['no answers, no photograph', 'tanpa jawaban, tanpa foto'],
   'a.srv.photoOnly': ['photo only, no answers', 'foto saja, belum dijawab'],
   'a.srv.sort': ['Sort', 'Urutkan'],
-  'a.srv.sort.block': ['Block order', 'Urutan blok'],
+  'a.srv.sort.block': ['Register order', 'Urutan register'],
+    'a.srv.outside': ['{plots} blocks were also photographed on 4 Dec and have no row in the register; their {frames} frames are not part of this list.', '{plots} blok juga difoto pada 4 Des dan belum punya baris di register; {frames} fotonya tidak masuk daftar ini.'],
   'a.srv.sort.photos': ['Photos, most first', 'Foto, terbanyak'],
   'a.srv.sort.latest': ['Latest visit', 'Kunjungan terbaru'],
   'a.srv.photosAll': ['Photos', 'Foto'],
@@ -2245,6 +2246,9 @@ const SURVEY_DONE = ['surveyed', 'blocked', 'mismatch'];
 function indSurveyHtml(all, f) {
   const ownerMap = new Map(STATE.owners.map((o) => [o.id, o]));
   const vMap = new Map((STATE.validations || []).map((v) => [v.asset_id, v]));
+  /* One row per plot that holds a result, the way the commercial tab reads: a server
+     question is answered in the row, a dash is "not answered", and a plot nobody has
+     reached yet is work for the queue, not a result. */
   const rows = all.filter((a) => {
     const v = vMap.get(a.asset_id);
     return !!v && SURVEY_DONE.includes(v.outcome);
@@ -2260,38 +2264,22 @@ function indSurveyHtml(all, f) {
       pics: v && Array.isArray(v.photos) ? v.photos.length : 0,
     };
   });
-  /* The gate stops on plots the 188 has no row for are results too, so they sit in the same
-     table as rows marked "no register row" and open their own drawer. */
-  (typeof IND_ORPHAN_2026_12_04 !== 'undefined' ? IND_ORPHAN_2026_12_04 : []).forEach((o) => {
-    rows.push({
-      a: { asset_id: '', blok: o.block, btype: '' }, v: null, ev: {}, o: null,
-      surveyed: true, ansN: 0, date: o.date, pics: (o.photos || []).length, orphan: o,
-    });
-  });
-  /* read the list in block order: the walk plan follows the estate, not the import order */
-  const blokKey = (a) => String(a.blok || '').replace(/(\d+)/g, (m) => ('0000' + m).slice(-4));
-  const byBlock = (x, y) => blokKey(x.a).localeCompare(blokKey(y.a)) || String(x.a.asset_id).localeCompare(String(y.a.asset_id));
-  rows.sort(byBlock);
   const q = String(f.q || '').trim().toLowerCase();
   const fcond = f.cond || '', favail = f.avail || '';
   const seen = rows.filter((r) => {
-    if (f.zone && r.a.zone !== f.zone) return false;
-    if (f.pics === 'yes' && !r.pics) return false;
-    if (f.pics === 'no' && r.pics) return false;
     if (fcond && (r.ev.condition || '') !== fcond) return false;
     if (favail && (r.ev.status || '') !== favail) return false;
+    if (f.pics === 'yes' && !r.pics) return false;
+    if (f.pics === 'no' && r.pics) return false;
     if (q) {
-      const hay = [r.a.asset_id, r.a.blok, r.a.btype, r.ev.findings, r.ev.price, r.v && r.v.pic, r.o && r.o.name]
+      const hay = [r.a.asset_id, r.a.blok, r.a.btype, r.a.alamat, r.ev.findings, r.ev.price, r.v && r.v.pic, r.o && r.o.name]
         .map((x) => String(x == null ? '' : x)).join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
-  /* A visit only counts as answered when the record actually holds an answer; a walk-by
-     with nothing but photos is a visit, not a result. */
-  const answered = rows.filter((r) => r.surveyed && r.ansN > 0).length;
+  const answered = rows.filter((r) => r.ansN > 0).length;
   const visits = rows.filter((r) => r.surveyed).length;
-  const sched = rows.filter((r) => !r.surveyed && r.date).length;
   const vac = rows.filter((r) => r.ev.status === 'vacant').length;
   const inuse = rows.filter((r) => ['operating', 'partial', 'stopped'].includes(r.ev.status)).length;
   const noAnswer = all.length - rows.filter((r) => r.ev.status).length;
@@ -2305,38 +2293,41 @@ function indSurveyHtml(all, f) {
     { w: '7%', label: t('c.srv.floors') }, { w: '13%', label: t('c.srv.price') },
     { w: '27%', label: t('c.srv.surveyDate') }, { w: '8%', label: t('c.srv.pics') },
   ]);
-  /* Photos first puts the plots someone actually stood in front of at the top; the default
-     stays the walk order, because the list is a route, not a ranking. */
+  /* Register order is the walk order; photos first and latest visit are there for sorting
+     the round itself. All of them run before the page is cut. */
+  const byId = (x, y) => String(x.a.asset_id).localeCompare(String(y.a.asset_id));
   const SORTS = {
-    block: byBlock,
-    photos: (x, y) => (y.pics - x.pics) || byBlock(x, y),
-    latest: (x, y) => String(y.date || '').localeCompare(String(x.date || '')) || byBlock(x, y),
+    register: (x, y) => rows.indexOf(x) - rows.indexOf(y),
+    photos: (x, y) => (y.pics - x.pics) || byId(x, y),
+    latest: (x, y) => String(y.date || '').localeCompare(String(x.date || '')) || byId(x, y),
   };
-  const ordered = seen.slice().sort(SORTS[f.sort] || SORTS.block);
+  const ordered = seen.slice().sort(SORTS[f.sort] || SORTS.register);
   const p = paginate('asurvey', ordered, 20);
   const body = p.slice.map((r, idx) => {
     const a = r.a, ev = r.ev, v = r.v;
     const price = ev.price === '' || ev.price == null ? ''
       : 'Rp ' + fmtInt(ev.price) + (ev.priceUnit ? ' · ' + (PU[ev.priceUnit] || ev.priceUnit) : '');
-    const addr = r.orphan ? `data-orphan="${esc(r.orphan.block)}"` : `data-vrec="${esc(a.asset_id)}"`;
-    const sub2 = r.orphan
-      ? `<div class="osub">${esc(r.orphan.cluster && r.orphan.cluster !== '—' ? r.orphan.cluster + ' · ' : '')}${esc(t('a.srv.noRow'))}</div>`
-      : `<div class="osub mono">${esc(a.asset_id)} · ${esc(a.btype ? E('btype', a.btype) : '')}</div>`;
-    return `<tr ${addr}>
+    const sub = `<div class="osub mono">${esc(a.asset_id)} · ${esc(a.btype ? E('btype', a.btype) : '')}</div>`;
+    const note = r.surveyed
+      ? (r.pics ? t('a.srv.photoOnly') : t('a.srv.noPhotoNoAns'))
+      : '';
+    return `<tr data-vrec="${esc(a.asset_id)}">
       <td class="num no">${p.start + idx + 1}</td>
-      <td><div class="oname">${esc(a.blok || '—')}</div>${sub2}</td>
+      <td><div class="oname">${esc(a.blok || '—')}</div>${sub}</td>
       <td>${ev.condition ? `<span title="${esc(E('condition', ev.condition))}">${esc(ev.condition)}</span>` : '—'}</td>
       <td>${ev.status ? esc(E('status', ev.status)) : '—'}</td><td>${dash(ev.intent ? E('intent', ev.intent) : '')}</td>
       <td class="num">${dash(String(ev.floors == null ? '' : ev.floors).replace(/\.0$/, ''))}</td>
       <td class="num mono" style="font-size:10.5px">${dash(price)}</td>
-      <td class="mono" style="font-size:10.5px;white-space:nowrap">${fmtDate(r.date)}${v && v.outcome !== 'surveyed' ? '<div class="osub">' + esc(E('voutcome', v.outcome)) + '</div>' : (r.pics ? '<div class="osub">' + esc(t('a.srv.photoOnly')) + '</div>' : '<div class="osub">' + esc(t('a.srv.noPhotoNoAns')) + '</div>')}</td>
+      <td class="mono" style="font-size:10.5px;white-space:nowrap">${fmtDate(r.date)}${note ? '<div class="osub">' + esc(note) + '</div>' : ''}</td>
       <td class="num">${fmtInt(r.pics)}</td></tr>`;
   }).join('') || emptyRow(cols.length);
+  const outside = (typeof IND_ORPHAN_2026_12_04 !== 'undefined' ? IND_ORPHAN_2026_12_04 : []);
+  const outFrames = outside.reduce((s, o) => s + ((o.photos || []).length), 0);
   return `<div class="dv-kpis" style="margin-top:0">
       ${kpiCard(t('c.srv.kpi.answered'), fmtInt(answered), t('a.srv.readyFoot', { done: fmtInt(answered), total: fmtInt(all.length), visits: fmtInt(visits) }), '')}
       ${kpiCard(t('a.srv.kpi.vacant'), fmtInt(vac), t('a.srv.kpi.vacantFoot', { total: fmtInt(all.length), blank: fmtInt(noAnswer) }), '')}
       ${kpiCard(t('a.srv.kpi.inuse'), fmtInt(inuse), t('a.srv.kpi.inuseFoot'), '')}
-      ${kpiCard(t('c.srv.kpi.photos'), fmtInt(shotUnits), t('c.srv.kpi.photosFoot', { n: fmtInt(shotTotal), plots: fmtInt(shotUnits), total: fmtInt(rows.length) }), 't')}
+      ${kpiCard(t('c.srv.kpi.photos'), fmtInt(shotUnits), t('c.srv.kpi.photosFoot', { n: fmtInt(shotTotal), plots: fmtInt(shotUnits), total: fmtInt(all.length) }), 't')}
     </div>
     <div class="sec-head" style="margin:-4px 0 14px"><p style="font-size:11.5px;color:var(--muted)">${esc(t('a.srv.note'))}</p></div>
     <div class="card flat">
@@ -2345,12 +2336,12 @@ function indSurveyHtml(all, f) {
         <select data-sel="asurvey" data-f="cond"><option value="">${esc(t('c.srv.cond'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.condition).map((s) => `<option value="${s}" ${fcond === s ? 'selected' : ''}>${esc(E('condition', s))}</option>`).join('')}</select>
         <select data-sel="asurvey" data-f="avail"><option value="">${esc(t('c.srv.avail'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.status).map((s) => `<option value="${s}" ${favail === s ? 'selected' : ''}>${esc(E('status', s))}</option>`).join('')}</select>
         <select data-sel="asurvey" data-f="pics"><option value="">${esc(t('a.srv.photosAll'))}: ${esc(t('c.all'))}</option><option value="yes" ${f.pics === 'yes' ? 'selected' : ''}>${esc(t('a.srv.withPhotos'))}</option><option value="no" ${f.pics === 'no' ? 'selected' : ''}>${esc(t('a.srv.noPhotos'))}</option></select>
-        <select data-sel="asurvey" data-f="sort"><option value="block">${esc(t('a.srv.sort'))}: ${esc(t('a.srv.sort.block'))}</option><option value="photos" ${f.sort === 'photos' ? 'selected' : ''}>${esc(t('a.srv.sort'))}: ${esc(t('a.srv.sort.photos'))}</option><option value="latest" ${f.sort === 'latest' ? 'selected' : ''}>${esc(t('a.srv.sort'))}: ${esc(t('a.srv.sort.latest'))}</option></select>
-        <select data-sel="asurvey" data-f="zone"><option value="">${esc(t('a.filterZone'))}: ${esc(t('c.all'))}</option>${Object.keys(ENUM.zone).map((s) => `<option value="${s}" ${f.zone === s ? 'selected' : ''}>${esc(E('zone', s))}</option>`).join('')}</select>
+        <select data-sel="asurvey" data-f="sort"><option value="register">${esc(t('a.srv.sort'))}: ${esc(t('a.srv.sort.block'))}</option><option value="photos" ${f.sort === 'photos' ? 'selected' : ''}>${esc(t('a.srv.sort'))}: ${esc(t('a.srv.sort.photos'))}</option><option value="latest" ${f.sort === 'latest' ? 'selected' : ''}>${esc(t('a.srv.sort'))}: ${esc(t('a.srv.sort.latest'))}</option></select>
         <span class="count" style="margin-left:auto;font-size:11.5px;color:var(--muted)">${fmtInt(seen.length)} / ${fmtInt(rows.length)}</span>
       </div>
       ${tableHtml(cols, body, p.pager, 1180)}
-    </div>`;
+    </div>
+    <div class="sec-head" style="margin:12px 0 0"><p style="font-size:11px;color:var(--muted)">${esc(t('a.srv.outside', { plots: fmtInt(outside.length), frames: fmtInt(outFrames) }))}</p></div>`;
 }
 
 function openOrphan(block) {
@@ -2375,7 +2366,7 @@ function viewAssets() {
   const tab = TAB.assets === 'demands' ? 'demands' : TAB.assets === 'survey' ? 'survey' : 'assets';
   const indDem = STATE.demands.filter((d) => demandSeg(d) === 'ind').length;
   const counts = { assets: STATE.assets.length, owners: STATE.owners.length, demands: indDem };
-  const surveyedN = STATE.assets.filter((a) => a.survey === 'yes').length + (typeof IND_ORPHAN_2026_12_04 !== 'undefined' ? IND_ORPHAN_2026_12_04.length : 0);
+  const surveyedN = STATE.assets.filter((a) => a.survey === 'yes').length;
   const ownerMap = new Map(STATE.owners.map((o) => [o.id, o]));
   const tabs = `<div class="tabs">
     <div class="tab ${tab === 'assets' ? 'active' : ''}" data-tab="assets" data-t="assets">${esc(t('a.tab.assets'))}<span class="n">${fmtInt(counts.assets)}</span></div>
@@ -4764,7 +4755,7 @@ function resetSurveyOnce(state) {
    here, plus the three plots photographed off-list. There is no "ready to survey" list any
    more — the sheet was a report of the day, not a work order. */
 const SEED_1204 = 'field round 2026-12-04';
-const BUILD_TAG = 'build 2026-12-04k';
+const BUILD_TAG = 'build 2026-12-04m';
 
 function mergeIndRound(state) {
   if (!state || state.indGate1204b) return 0;
