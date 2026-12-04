@@ -930,6 +930,8 @@ const STR = {
   'a.srv.photosAll': ['Photos', 'Foto'],
   'a.srv.withPhotos': ['With photos', 'Ada foto'],
   'a.srv.noPhotos': ['Without photos', 'Tanpa foto'],
+  'a.srv.orphanTitle0': ['Field visit, no register row', 'Kunjungan lapangan, tanpa baris di register'],
+  'a.srv.orphanNoPhoto': ['no photograph', 'tidak ada foto'],
   'a.srv.orphanNote': ['{plots} more plots were surveyed from the gate on 4 Dec 2026 and have no row in the register, so their {frames} photos sit here rather than in the table above — filing them under a neighbouring block would put the evidence on the wrong plot. C 3 N left no photograph.', '{plots} kavling lain disurvei dari gerbang pada 4 Des 2026 dan tidak punya baris di register, jadi {frames} fotonya ditaruh di sini, bukan di tabel atas — menempelkannya ke blok sebelah akan menaruh bukti pada kavling yang salah. C 3 N tidak ada fotonya.'],
   'a.srv.orphanTitle': ['Field photos, no register row', 'Foto lapangan, belum ada baris register'],
   'a.srv.orphanBody': ['Folder name, cluster and date as they came from the field. Ask the estate whether these blocks belong in the 188, or which plot each one should be filed under.', 'Nama folder, kluster dan tanggal apa adanya dari lapangan. Tanyakan ke estate apakah blok ini masuk daftar 188, atau harus ditempel ke kavling mana.'],
@@ -2353,7 +2355,9 @@ function openOrphan(block) {
     <div class="hint" style="font-size:11.5px;color:var(--muted);margin-bottom:12px">${esc(t('a.srv.orphanBody'))}</div>
     ${photosHtml({ asset_id: 'orphan', photos: o.photos.map((ph) => ({ id: ph.id, w: ph.w, h: ph.h, bytes: ph.b })) })}
   </div>`;
-  openDrawer(t('a.srv.orphanTitle') + ' · ' + block, o.cluster + ' · ' + fmtDate(o.date) + ' · ' + o.photos.length + ' ' + t('c.srv.photos'), body,
+  const head = o.photos.length ? t('a.srv.orphanTitle') : t('a.srv.orphanTitle0');
+  const foot = o.photos.length ? o.photos.length + ' ' + t('c.srv.photos') : t('a.srv.orphanNoPhoto');
+  openDrawer(head + ' · ' + block, o.cluster + ' · ' + fmtDate(o.date) + ' · ' + foot, body,
     '<button class="btn" data-close="1">' + esc(t('c.close')) + '</button>');
   o.photos.forEach((ph) => {
     const cell = document.querySelector('[data-vdrawer] [data-ph="' + ph.id + '"] img');
