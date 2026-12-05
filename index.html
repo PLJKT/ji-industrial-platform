@@ -519,7 +519,7 @@ const STR = {
   'c.required': ['Required', 'Wajib'],
   'c.select': ['Select', 'Pilih'],
   'c.demo': ['Live vacant-asset register', 'Daftar aset idle nyata'],
-  'c.demoText': ['188 vacant plots from the 1 Dec 2026 tenant list; commercial, compliance and quality fields stay blank pending verification. Service revenue holds the rate card and the seven October 2026 invoices, with no sample rows.', '188 kavling kosong dari daftar penyewa 1 Des 2026; bidang komersial, kepatuhan, dan kualitas dikosongkan menunggu verifikasi. Pendapatan jasa memuat kartu tarif dan empat tagihan Oktober 2026, tanpa baris contoh.'],
+  'c.demoText': ["200 plots in the register: 188 vacant plots from the 1 Dec 2026 tenant list plus twelve added from the 4 Dec 2026 round; commercial, compliance and quality fields stay blank pending verification.", "200 kavling di register: 188 kavling kosong dari daftar penyewa 1 Des 2026 ditambah dua belas dari ronde 4 Des 2026; bidang komersial, kepatuhan, dan kualitas dikosongkan menunggu verifikasi."],
   'c.saved': ['Record saved', 'Catatan tersimpan'],
   'c.deleted': ['Record deleted', 'Catatan dihapus'],
   'c.dupId': ['That ID is already in use', 'ID tersebut sudah dipakai'],
@@ -905,7 +905,7 @@ const STR = {
   'a.addAsset': ['New asset', 'Aset baru'],
   'a.addOwner': ['New owner', 'Pemilik baru'],
   'a.addDemand': ['New demand', 'Permintaan baru'],
-  'a.descAssets': ['One row per vacant plot: the 188 from the 1 Dec 2026 tenant list plus four added from the 4 Dec survey sheet and marked so. Block, zone, asset type, land and building area, building and billing status, PIC and debtor account. Owner data, price and quality fields stay blank until a visit is recorded.', 'Satu baris per kavling kosong dari daftar penyewa 1 Des 2026: blok, zona, jenis aset, luas tanah dan bangunan, status bangunan dan tagihan, PIC, dan akun debitur. Data pemilik, harga, dan kualitas dikosongkan sampai kunjungan dicatat.'],
+  'a.descAssets': ["One row per vacant plot, the whole register: 200 plots — 188 from the 1 Dec 2026 tenant list, four added from the 4 Dec survey sheet and eight added from the field photo folders, each marked as added. Block, zone, asset type, areas, building and billing status, survey state, PIC and debtor account sit on one line.", "Satu baris per kavling kosong, seluruh register: 200 kavling — 188 dari daftar penyewa 1 Des 2026, empat ditambahkan dari lembar survei 4 Des dan delapan ditambahkan dari folder foto lapangan, masing-masing ditandai sebagai tambahan. Blok, zona, tipe aset, luas, status bangunan dan tagihan, status survei, PIC dan akun debitur berada pada satu baris."],
   'a.descOwners': ['Owner terms are stored separately from the asset so that price concessions and decision authority can change without rewriting the physical record. Both price columns are per m²: a sale figure is one-off, a lease figure is monthly.', 'Persyaratan pemilik disimpan terpisah dari aset agar konsesi harga dan kewenangan keputusan dapat berubah tanpa menulis ulang catatan fisik. Kedua kolom harga dihitung per m²: angka jual bersifat sekali bayar, angka sewa bersifat bulanan.'],
   'a.descDemands': ['Demand records carry the matching score and every stage change, so the pipeline can be audited rather than remembered. Only industrial inquiries are counted on this tab.', 'Catatan permintaan memuat skor pencocokan dan setiap perubahan tahap, sehingga alur dapat diaudit, bukan diingat. Hanya permintaan industri yang dihitung pada tab ini.'],
   'c.descDemand': ['Inquiries for shop and office space, on the same pipeline and scoring as industrial demand but counted against the commercial register only.', 'Permintaan untuk ruang toko dan kantor, dengan alur dan skor yang sama seperti permintaan industri tetapi hanya dihitung pada register komersial.'],
@@ -1098,7 +1098,7 @@ const STR = {
   'x.layer.rec': ['Recurring recovery', 'Pemulihan berkala'],
   'x.layer.tx': ['Sale and lease value', 'Nilai jual dan sewa'],
   'x.layerNote': ['Two layers of one question: what the stock earns each month, and what it is worth if sold or let.', 'Dua lapisan dari satu pertanyaan: apa yang dihasilkan stok tiap bulan, dan berapa nilainya bila dijual atau disewakan.'],
-  'x.scope.ind': ['The 188 vacant industrial plots priced at market: land at the Bekasi industrial average, buildings at replacement cost, rent inside the Jababeka warehouse range. No industrial row carries a price, so every rate below is an external anchor.', 'Seluruh 188 kavling industri kosong dinilai dengan harga pasar: tanah memakai rata-rata industri Bekasi, bangunan memakai biaya pengganti, sewa di dalam rentang gudang Jababeka. Tidak ada baris industri yang menyimpan harga, jadi setiap tarif di bawah adalah acuan eksternal.'],
+  'x.scope.ind': ["The 200 industrial plots in the register priced at market: land at the Bekasi industrial average, buildings at replacement cost, rent at the Jababeka warehouse range. No industrial row carries a price, so every rate below is an external anchor.", "Seluruh 200 kavling industri di register dinilai dengan harga pasar: tanah memakai rata-rata industri Bekasi, bangunan memakai biaya penggantian, sewa memakai kisaran gudang Jababeka. Tidak ada baris industri yang memuat harga, jadi semua tarif di bawah adalah acuan eksternal."],
   'x.scope.com': ['The {n} confirmed vacant commercial units priced at market: land and buildings from ruko sales and rents around Jababeka. The commercial register carries no price either.', '{n} unit komersial yang terkonfirmasi kosong dinilai dengan harga pasar: tanah dan bangunan dari transaksi serta sewa ruko di sekitar Jababeka. Register komersial juga tidak menyimpan harga.'],
   'x.unit.plot': ['plot', 'kavling'],
   'x.unit.unit': ['unit', 'unit'],
@@ -1144,7 +1144,7 @@ const STR = {
   'x.a.bld': ['Build cost', 'Biaya bangunan'],
   'x.a.rent': ['Market rent', 'Sewa pasar'],
   'x.assumpFoot': ['Defaults: Rp 3 m land, Rp 2.8 m build, Rp 60 k rent per m² (industrial); Rp 18 m, Rp 8 m, Rp 45 k (commercial)', 'Default: Rp 3 juta tanah, Rp 2,8 juta bangunan, Rp 60 ribu sewa per m² (industri); Rp 18 juta, Rp 8 juta, Rp 45 ribu (komersial)'],
-  's.scope.ind': ['All 188 industrial plots are vacant in the 1 Dec 2026 tenant list; billing is active on 184 and on hold on 4. The maintenance charge follows the area the invoice bills — land on the Kavling line, building on the rest. Water, wastewater and waste follow built floor area, so a plot with no building recovers maintenance only.', 'Seluruh 188 kavling industri kosong pada daftar penyewa 1 Des 2026; tagihan aktif pada 184 dan ditunda pada 4. Biaya pemeliharaan mengikuti luas yang ditagihkan faktur — tanah pada baris Kavling, bangunan pada sisanya. Air, air limbah, dan sampah mengikuti luas lantai terbangun, sehingga kavling tanpa bangunan hanya memulihkan pemeliharaan.'],
+  's.scope.ind': ["All 200 plots in the register are vacant, 188 of them from the 1 Dec 2026 tenant list; billing is active on 196 and on hold on 4. The maintenance layer prices only what the estate actually pays for: water, wastewater and waste follow built floor area, so a plot with no building recovers maintenance only.", "Seluruh 200 kavling di register kosong, 188 di antaranya dari daftar penyewa 1 Des 2026; tagihan aktif pada 196 dan ditunda pada 4. Lapisan pemeliharaan hanya menghitung yang benar-benar dibayar estate: air, air limbah, dan sampah mengikuti luas lantai terbangun, sehingga kavling tanpa bangunan hanya memulihkan biaya pemeliharaan."],
   's.scope.com': ['Only the {v} plots the field team found empty (Kosong) between 30 Nov and 1 Dec 2026 are in the model. The {i} plots seen in use already pay, so their utilities are not new recovery; the {b} plots with no answer sit outside the model and are valued below.', 'Hanya {v} kavling yang ditemukan kosong oleh tim lapangan antara 30 Nov dan 1 Des 2026 yang masuk model. {i} kavling yang terlihat dipakai sudah membayar, sehingga utilitasnya bukan pemulihan baru; {b} kavling tanpa jawaban berada di luar model dan dinilai di bawah.'],
   's.scope.vacant': ['Confirmed vacant', 'Terkonfirmasi kosong'],
   's.scope.inuse': ['In use — excluded', 'Sedang dipakai — dikecualikan'],
@@ -1613,6 +1613,8 @@ const LS_KEY = 'ji_platform_public_v20';
 const PUBLIC_BUILD = true;
 /* bumps once when the seeded commercial collection is refreshed from the source layer */
 const COMM_SEED_VERSION = '2026-12-03.thamrin.r2';
+/* bumped when the industrial register grows: browsers on an older copy pick the new rows up */
+const IND_SEED_VERSION = '2026-12-04.round3';
 let LANG = 'en';
 let STATE = null;
 let VIEW = 'dashboard';
@@ -1813,6 +1815,17 @@ function loadData() {
           if (a.btype == null) a.btype = '';
         });
         parsed.owners.forEach((o) => { if (o.industry == null) o.industry = ''; });
+        /* The industrial register is generated from the source layer, not typed in the browser:
+           when this build carries a newer register, its rows replace the rows on file, while a row
+           that only exists in this browser is kept. */
+        if (parsed.indVersion !== IND_SEED_VERSION) {
+          const seedAssets = seedData().assets;
+          const seedIds = new Set(seedAssets.map((a) => a.asset_id));
+          const extra = parsed.assets.filter((a) => !seedIds.has(a.asset_id));
+          parsed.assets = seedAssets.concat(extra);
+          parsed.indVersion = IND_SEED_VERSION;
+          try { localStorage.setItem(LS_KEY, JSON.stringify(parsed)); } catch (e) { /* quota */ }
+        }
         /* commercial register rides in its own collection; seed it on the first load of this build */
         if (!Array.isArray(parsed.commercial)) parsed.commercial = seedData().commercial;
         if (parsed.commercialVersion !== COMM_SEED_VERSION) {
@@ -4752,7 +4765,7 @@ function resetSurveyOnce(state) {
    round is the seventeen photographed plots, all surveyed from the gate by Sarah; the
    sheet's seven remaining stops were planned and never reached, so they stay pending. */
 const SEED_1204 = 'field round 2026-12-04';
-const BUILD_TAG = 'build 2026-12-04q';
+const BUILD_TAG = 'build 2026-12-04s';
 
 function mergeIndRound(state) {
   if (!state || state.indGate1204e) return 0;
